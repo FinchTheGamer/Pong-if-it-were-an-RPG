@@ -28,17 +28,6 @@
             "bindings": [
                 {
                     "name": "",
-                    "id": "118119f3-4cab-4457-a598-a74b0aa58c01",
-                    "path": "<Keyboard>/downArrow",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";Player2",
-                    "action": "Down",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "e0621f7e-5c06-4d2f-a500-cbfd5a496374",
                     "path": "<Keyboard>/s",
                     "interactions": "",
@@ -50,23 +39,60 @@
                 },
                 {
                     "name": "",
-                    "id": "4a2effb6-56c0-48bc-857b-412b74055519",
-                    "path": "<Keyboard>/upArrow",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";Player2",
-                    "action": "Up",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "e1557da8-6cf6-4c40-9dfc-489e59b86447",
                     "path": "<Keyboard>/w",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Player1",
                     "action": "Up",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        },
+        {
+            "name": "Player2Movement",
+            "id": "666e3e9d-ddf8-47cf-9f50-9cddcf3892b9",
+            "actions": [
+                {
+                    "name": "Up",
+                    "type": "Button",
+                    "id": "e4edeec9-48bc-46da-a322-e668a9a3adb2",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Down",
+                    "type": "Button",
+                    "id": "fda1adbd-d610-42d9-a2fa-1a512ca45c30",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "81f6effd-4a1c-4c00-a118-4aec697d91bd",
+                    "path": "<Keyboard>/upArrow",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Up",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "7b6dbdc4-8090-45f5-8dfc-d1a0ddcbca7a",
+                    "path": "<Keyboard>/downArrow",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Player2",
+                    "action": "Down",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

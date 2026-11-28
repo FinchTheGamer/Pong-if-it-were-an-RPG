@@ -167,14 +167,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3bbc558752d16ad4bb2e80ce4b767ae6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  up: {fileID: 7497625873038391455, guid: 5c3f7db56244b784e8c86262d8572749, type: 3}
-  down: {fileID: 7893802360713577705, guid: 5c3f7db56244b784e8c86262d8572749, type: 3}
+  up: {fileID: 0}
+  down: {fileID: 0}
+  thisPlayerControlSchemeName: alalalala
   MoveUp:
     m_PersistentCalls:
       m_Calls: []
   MoveDown:
     m_PersistentCalls:
       m_Calls: []
+  playerInput: {fileID: 0}
 --- !u!114 &4250766745744355329
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -187,7 +189,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInput
-  m_Actions: {fileID: -944628639613478452, guid: 5c3f7db56244b784e8c86262d8572749, type: 3}
+  m_Actions: {fileID: 0}
   m_NotificationBehavior: 2
   m_UIInputModule: {fileID: 0}
   m_DeviceLostEvent:
@@ -232,6 +234,14 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: 5e15cc0f-1b0d-48b1-84a1-4eb1a667a59d
     m_ActionName: 'PlayerMovement/Down[/Keyboard/s]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: e4edeec9-48bc-46da-a322-e668a9a3adb2
+    m_ActionName: 'Player2Movement/Up[/Keyboard/upArrow]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: fda1adbd-d610-42d9-a2fa-1a512ca45c30
+    m_ActionName: 'Player2Movement/Down[/Keyboard/downArrow]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: Keyboard
   m_DefaultActionMap: PlayerMovement

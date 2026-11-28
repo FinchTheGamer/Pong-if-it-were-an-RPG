@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using UnityEngine.Events;
+using System;
 
 public class PlayerControllerScript : MonoBehaviour
 {
@@ -9,20 +10,32 @@ public class PlayerControllerScript : MonoBehaviour
     private PlayerMovementScript playerMovementScript;
     private Rigidbody2D playerRigidbody2D;
     private GameObject player;
+    
 
     
-    public InputActionReference up; //what even is move?
-    public InputActionReference down;
+    [SerializeField] private InputActionReference up; //what even is move?
+    //I think because both were public, the two were sharing an InputActionReference which was causing the input problems
+    [SerializeField] private InputActionReference down;
+    //that wasn't it at all
+    private InputAction thisPlayerUp;
+    private InputAction thisPlayerDown;
+
+
+    //Warning! The problem here that I spent five hours on was InputActionReference. This points directly to the file in hard drive, not any component or copy or thing
     private bool lastUp;
     private bool lastDown;
 
-    [SerializeField] private string thisPlayerControlSchemeName; //terrible practice
+    [SerializeField] private string thisPlayerControlSchemeName = "alalalala"; //terrible practice
     public delegate void PlayerMoveDirection(int upOrdown, bool isPressed); //1 up, 0 stasis, -1 down
     public PlayerMoveDirection OnPlayerMoveDirectionSet;
     public UnityEvent MoveUp;
     public UnityEvent MoveDown;
 
     [SerializeField] private PlayerInput playerInput;
+
+    private bool isUpPressed;
+    private bool isDownPressed;
+
 
 
     //Input.GetKeyDown = action.WasPressedThisFrame(); true for a single frame after being pressed
@@ -31,14 +44,20 @@ public class PlayerControllerScript : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        ConnectInput();
+        this.ConnectInput();
         ConnectReferences();
         ConnectEvents();
+        Debug.Log($"This player is {thisPlayerControlSchemeName}");
+
+        
+
         //I might not even need this script
     }
     void Update()
     {
         KeyboardInputHandler();
+        
+
     }
 
     /*WARNING! I'm aware that I probably could be using BroadcastMessages instead of sending unecessary events. 
@@ -50,9 +69,14 @@ public class PlayerControllerScript : MonoBehaviour
     }
     private void ConnectInput()
     {
+        thisPlayerUp = playerInput.actions.FindAction(up.action.id);
+        thisPlayerDown = playerInput.actions.FindAction(down.action.id);
+        
         playerInput.SwitchCurrentControlScheme(thisPlayerControlSchemeName, Keyboard.current);
-        Debug.Log($"This player is {thisPlayerControlSchemeName}");
-        //now both are listening for player 2??
+        
+
+        //now both are listening for player 2 ?? and if I set it manually, both listen to player one? that points to thisPlayerControlScheme being the same or they lead to the same
+        //I need to get all of the control schemes
     }
     private void ConnectReferences()
     {
@@ -63,30 +87,34 @@ public class PlayerControllerScript : MonoBehaviour
     }
     private void KeyboardInputHandler()
     {
-        if(up.action.IsPressed() && up.action.IsPressed() != lastUp) //if a new input is detected and the up button is pressed
+        isUpPressed = thisPlayerUp.IsPressed();
+        isDownPressed = thisPlayerDown.IsPressed();
+        if(isUpPressed && isUpPressed != lastUp) //if a new input is detected and the up button is pressed
         {
-            Debug.Log($"up.action.IsPressed() = {up.action.IsPressed()}");
-            OnPlayerMoveDirectionSet.Invoke(1, up.action.IsPressed());
+            Debug.Log($"up.action.IsPressed() = {isUpPressed}");
+            OnPlayerMoveDirectionSet.Invoke(1, isUpPressed);
         }
-        else if (!up.action.IsPressed() && up.action.IsPressed() != lastUp)
+        else if (!isUpPressed && isUpPressed != lastUp)
         {
-            Debug.Log($"up.action.IsPressed() = {up.action.IsPressed()}");
-            OnPlayerMoveDirectionSet.Invoke(0, up.action.IsPressed());
+            Debug.Log($"up.action.IsPressed() = {isUpPressed}");
+            OnPlayerMoveDirectionSet.Invoke(0, isUpPressed);
 
         }
-        if (down.action.IsPressed() && down.action.IsPressed() != lastDown) //if a new input is detected and the down button is pressed
+        
+        if (isDownPressed && isDownPressed != lastDown) //if a new input is detected and the down button is pressed
         {
-            Debug.Log($"down.action.IsPressed() = {down.action.IsPressed()}");
-            OnPlayerMoveDirectionSet.Invoke(-1, down.action.IsPressed());
+            Debug.Log($"down.action.IsPressed() = {isDownPressed}");
+            OnPlayerMoveDirectionSet.Invoke(-1, isDownPressed);
         }
-        else if (!down.action.IsPressed() && down.action.IsPressed() != lastDown)
+        else if (!isDownPressed && isDownPressed != lastDown)
         {
             //if a new input is detected and the down button isn't pressed
-            Debug.Log($"down.action.IsPressed() = {down.action.IsPressed()}");
-            OnPlayerMoveDirectionSet.Invoke(0, down.action.IsPressed());
+            Debug.Log($"down.action.IsPressed() = {isDownPressed}");
+            OnPlayerMoveDirectionSet.Invoke(0, isDownPressed);
         }
-        lastUp = up.action.IsPressed();
-        lastDown = down.action.IsPressed();
+
+        lastUp = isUpPressed;
+        lastDown = isDownPressed;
     }
     public void OnUp(InputAction.CallbackContext dos) //I'm not quite sure what an InputActionMap is
     {
