@@ -9,15 +9,17 @@ public class PlayerScript : MonoBehaviour
 
     private Color playerTint;
     public Color PlayerTint { get { return playerTint; } private set { playerTint = value; } }
+    private GameObject GAME_Manager;
     private GameManagerScript GAME;
     public delegate void UpdatePlayerScoreOrHealth(GameObject thePlayer, int theHealth, int theScore);
     public static UpdatePlayerScoreOrHealth OnUpdatePlayerScoreOrHealth;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        GAME = GameObject.FindGameObjectWithTag("GameController").GetComponent<GameManagerScript>();
-        OnUpdatePlayerScoreOrHealth.Invoke(gameObject, PlayerHealth, PlayerScore);
+        GAME_Manager = GameObject.FindGameObjectWithTag("GameController");
+        GAME = GAME_Manager.GetComponent<GameManagerScript>();
         BossScript.OnBestowScore += AddOrSubtractToScore;
+        GoalScript.OnDamagePlayer += AddOrSubtractToHealth;
         transform.localScale = new Vector3(1.5f, 1, 1);
         if (playerID == 1)
         {
@@ -27,19 +29,28 @@ public class PlayerScript : MonoBehaviour
         {
             playerTint = Color.red;
         }
+
+
     }
     private void AddOrSubtractToScore(int howMuch, GameObject player)
     {
-        PlayerScore += howMuch;
         if (player == gameObject)
         {
+            PlayerScore += howMuch;
             OnUpdatePlayerScoreOrHealth.Invoke(gameObject, PlayerHealth, PlayerScore);
         }
     }
-    private void AddOrSubtractToHealth(int howMuch)
+    private void AddOrSubtractToHealth(int howMuch, GameObject who)
     {
-        PlayerHealth += howMuch;
-        OnUpdatePlayerScoreOrHealth.Invoke(gameObject, PlayerHealth, PlayerScore);
+        if (who == gameObject)
+        {
+            PlayerHealth += howMuch;
+            OnUpdatePlayerScoreOrHealth.Invoke(gameObject, PlayerHealth, PlayerScore);
+        }
     }
-    
+    private void OnDestroy()
+    {
+        BossScript.OnBestowScore -= AddOrSubtractToScore;
+        GoalScript.OnDamagePlayer -= AddOrSubtractToHealth;
+    }
 }

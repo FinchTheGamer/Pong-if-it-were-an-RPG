@@ -31,4 +31,8 @@ public class CanvasScript : MonoBehaviour
             player2panel.GetComponentInChildren<Text>().text = $"Player 2 Health: {newHealth}\r\nPlayer 2 Score: {newScore}";
         }
     }
+    private void OnDestroy()
+    {
+        gameManagerScript.OnUpdatePlayerUI -= UpdatePlayerUI; 
+    }
 }
