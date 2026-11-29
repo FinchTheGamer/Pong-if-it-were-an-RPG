@@ -2,21 +2,42 @@ using UnityEngine;
 
 public class BallScript : MonoBehaviour
 {
-    [SerializeField] private int ballSpeed = 10;
+    [SerializeField] private int ballSpeed = 6;
     private Rigidbody2D ballRigidbody2D;
-    private GameObject playerWhoLastHit;
+    private GameObject playerWhoWasLastHit;
+    public int BallDamage { get; private set; }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        ballRigidbody2D = gameObject.GetComponent<Rigidbody2D>();
-        ballRigidbody2D.linearVelocity = new Vector2(ballSpeed, 0);
+        ConnectReferences();
+        NewGameSetup();
+        
     }
 
     private void OnCollisionEnter2D(Collision2D collision2D)
     {
         if (collision2D.gameObject.CompareTag("Player"))
         {
-            playerWhoLastHit = collision2D.gameObject;
+            playerWhoWasLastHit = collision2D.gameObject;
         }
+        Debug.Log($"The player who was last hit was {playerWhoWasLastHit}");
+    }
+    private void ConnectReferences()
+    {
+        ballRigidbody2D = gameObject.GetComponent<Rigidbody2D>();
+        BossScript.OnSpeedUpBall += IncreaseSpeed;
+    }
+    public void NewGameSetup()
+    {
+        transform.position = Vector2.zero;
+        ballRigidbody2D.linearVelocity = new Vector2(ballSpeed, ballSpeed);
+    }
+    private void IncreaseSpeed(float speedIncrease)
+    {
+        ballRigidbody2D.linearVelocity *= speedIncrease;
+    }
+    private void OnDestroy()
+    {
+        BossScript.OnSpeedUpBall -= IncreaseSpeed;
     }
 }
