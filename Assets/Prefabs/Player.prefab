@@ -49,6 +49,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f2533631b59510840a66c121afa313d5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  playerID: 0
 --- !u!50 &8042650324415333405
 Rigidbody2D:
   serializedVersion: 5
@@ -74,7 +75,7 @@ Rigidbody2D:
     m_Bits: 0
   m_Interpolate: 0
   m_SleepingMode: 1
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
   m_Constraints: 5
 --- !u!61 &6531176787399750963
 BoxCollider2D:

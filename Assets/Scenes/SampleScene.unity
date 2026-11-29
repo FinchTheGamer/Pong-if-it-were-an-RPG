@@ -411,7 +411,7 @@ Rigidbody2D:
     m_Bits: 0
   m_Interpolate: 0
   m_SleepingMode: 1
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
   m_Constraints: 4
 --- !u!58 &646370794
 CircleCollider2D:
@@ -2012,6 +2012,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2048691979}
     - target: {fileID: 994203505273984622, guid: 5ce51de4739eeef458765afe6bf3995b, type: 3}
+      propertyPath: myGoal
+      value: 
+      objectReference: {fileID: 1715625367}
+    - target: {fileID: 994203505273984622, guid: 5ce51de4739eeef458765afe6bf3995b, type: 3}
       propertyPath: playerID
       value: 2
       objectReference: {fileID: 0}
@@ -2510,6 +2514,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2048691979}
     - target: {fileID: 994203505273984622, guid: 5ce51de4739eeef458765afe6bf3995b, type: 3}
+      propertyPath: myGoal
+      value: 
+      objectReference: {fileID: 1671195904}
+    - target: {fileID: 994203505273984622, guid: 5ce51de4739eeef458765afe6bf3995b, type: 3}
       propertyPath: playerID
       value: 1
       objectReference: {fileID: 0}
@@ -2624,7 +2632,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5633195209020524752, guid: a47fbbd368664a64d9b10f3cb37e01c5, type: 3}
       propertyPath: thisPowerupSpeed
-      value: 100
+      value: 1.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

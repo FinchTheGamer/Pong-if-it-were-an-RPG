@@ -8,7 +8,7 @@ public class GoalScript : MonoBehaviour
 
     void UpdatePlayerHealth(int damage)
     {
-        OnDamagePlayer(damage, myPlayer);
+        OnDamagePlayer.Invoke(damage, myPlayer);
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {

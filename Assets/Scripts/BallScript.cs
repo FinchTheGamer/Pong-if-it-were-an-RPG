@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.ShaderGraph.Internal;
 public class BallScript : MonoBehaviour
 {
     [SerializeField] private int ballSpeed = 6;
@@ -67,7 +68,6 @@ public class BallScript : MonoBehaviour
     }
     private void CollectPowerup(float duration, int damageBoost, float speedMultiplier)
     {
-        StopCoroutine(ActivePowerup(duration, damageBoost, speedMultiplier));
         StartCoroutine(ActivePowerup(duration, damageBoost, speedMultiplier));
     }
     private IEnumerator ActivePowerup(float dur, int dmg, float spe)

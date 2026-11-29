@@ -9,11 +9,13 @@ public class GameManagerScript : MonoBehaviour
     private void Awake()
     {
         PlayerScript.OnUpdatePlayerScoreOrHealth += UpdatePlayerUI;
+        PlayerScript.OnDie += PlayerDies;
     }
     void Start()
     {
         
         players.AddRange(GameObject.FindGameObjectsWithTag("Player"));
+
         Debug.Log($"{gameObject} has ran!");
         NewGame();
     }
@@ -30,7 +32,6 @@ public class GameManagerScript : MonoBehaviour
     {
         //just update all of them lols
         OnUpdatePlayerUI.Invoke(player, health, score);
-        Debug.Log("Updated Player UI");
     }
     public void UPDATEPLAYERUI(GameObject p, int h, int s)
     {
@@ -39,6 +40,14 @@ public class GameManagerScript : MonoBehaviour
     private void OnDestroy()
     {
         PlayerScript.OnUpdatePlayerScoreOrHealth -= UpdatePlayerUI;
+    }
+    private void PlayerDies(GameObject playerThatDied)
+    {
+        Debug.Log("Received! killing goal...");
+        Destroy(playerThatDied.GetComponent<PlayerScript>().myGoal);
+        Debug.Log(playerThatDied.GetComponent<PlayerScript>().myGoal);
+
+  
     }
 
 }
