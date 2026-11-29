@@ -21,6 +21,11 @@ public class PowerupScript : MonoBehaviour
     }
     private void OnTriggerEnter2D(Collider2D collider2D)
     {
+        CollectThisPowerup();
+    }
+    protected void CollectThisPowerup()
+    {
         OnCollectPowerup.Invoke(thisPowerupDuration, thisPowerupDamageBoost, thisPowerupSpeed);
+        Destroy(gameObject);
     }
 }
