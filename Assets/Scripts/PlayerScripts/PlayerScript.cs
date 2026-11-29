@@ -17,6 +17,7 @@ public class PlayerScript : MonoBehaviour
     {
         GAME = GameObject.FindGameObjectWithTag("GameController").GetComponent<GameManagerScript>();
         OnUpdatePlayerScoreOrHealth.Invoke(gameObject, PlayerHealth, PlayerScore);
+        BossScript.OnBestowScore += AddOrSubtractToScore;
         transform.localScale = new Vector3(1.5f, 1, 1);
         if (playerID == 1)
         {
@@ -27,10 +28,13 @@ public class PlayerScript : MonoBehaviour
             playerTint = Color.red;
         }
     }
-    private void AddOrSubtractToScore(int howMuch)
+    private void AddOrSubtractToScore(int howMuch, GameObject player)
     {
         PlayerScore += howMuch;
-        OnUpdatePlayerScoreOrHealth.Invoke(gameObject, PlayerHealth, PlayerScore);
+        if (player == gameObject)
+        {
+            OnUpdatePlayerScoreOrHealth.Invoke(gameObject, PlayerHealth, PlayerScore);
+        }
     }
     private void AddOrSubtractToHealth(int howMuch)
     {

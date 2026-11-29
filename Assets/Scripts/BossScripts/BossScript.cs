@@ -10,6 +10,7 @@ public class BossScript : MonoBehaviour
     protected int enemySpeed = 1;
     protected int enemyDirection = 1;
     protected Color enemyOriginalColor;
+    protected int scoreThisEnemyBestows = 100;
 
     protected Vector2 enemySpawnLocation = new Vector2(0, 3);
 
@@ -19,6 +20,8 @@ public class BossScript : MonoBehaviour
     
     public delegate void SpeedUpBallAction(float byHowMuch);
     public static SpeedUpBallAction OnSpeedUpBall;
+    public delegate void BestowScoreAction(int howmuch, GameObject toWho);
+    public static BestowScoreAction OnBestowScore;
     protected float ballSpeedIncrease = 1.06f;
     //should everything be protected??
     
@@ -78,11 +81,16 @@ public class BossScript : MonoBehaviour
         yield return new WaitForSeconds(0.1f);
         enemySpriteRenderer.color = enemyOriginalColor;
     }
-    protected void OnDamage(int damage)
+    protected void OnDamage(int damage, GameObject player)
     {
         EnemyHealth -= damage;
+        BestowScore(player);
         StartCoroutine(DamageFlash());
         
+    }
+    protected void BestowScore(GameObject playerToGive)
+    {
+        OnBestowScore?.Invoke(scoreThisEnemyBestows, playerToGive);
     }
     protected void GenerateRandomSpawnLocation()
     {
@@ -101,7 +109,7 @@ public class BossScript : MonoBehaviour
         TurnAround();
         if (collision.gameObject.CompareTag("BallTag"))
         {
-            OnDamage(collision.gameObject.GetComponent<BallScript>().BallDamage);
+            OnDamage(collision.gameObject.GetComponent<BallScript>().BallDamage, collision.gameObject.GetComponent<BallScript>().playerWhoWasLastHit);
             OnSpeedUpBall?.Invoke(ballSpeedIncrease);
         }
     }

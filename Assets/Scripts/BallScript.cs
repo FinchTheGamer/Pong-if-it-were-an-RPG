@@ -5,7 +5,7 @@ public class BallScript : MonoBehaviour
     [SerializeField] private int ballSpeed = 6;
     private Rigidbody2D ballRigidbody2D;
     private SpriteRenderer ballSpriteRenderer;
-    private GameObject playerWhoWasLastHit;
+    public GameObject playerWhoWasLastHit;
     public int BallDamage { get; private set; }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()

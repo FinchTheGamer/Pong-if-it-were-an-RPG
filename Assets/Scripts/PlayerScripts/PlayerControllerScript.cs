@@ -35,7 +35,7 @@ public class PlayerControllerScript : MonoBehaviour
 
     private bool isUpPressed;
     private bool isDownPressed;
-
+    
 
 
     //Input.GetKeyDown = action.WasPressedThisFrame(); true for a single frame after being pressed
