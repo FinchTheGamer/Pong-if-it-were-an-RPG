@@ -2,11 +2,13 @@ using UnityEngine;
 
 public class PlayerScript : MonoBehaviour
 {
+    [SerializeField] int playerID;
     public int PlayerSpeed { get; private set; } = 10;
     public int PlayerHealth { get; private set; } = 5;
     public int PlayerScore { get; private set; } = 0;
 
-    public Color playerTint;
+    private Color playerTint;
+    public Color PlayerTint { get { return playerTint; } private set { playerTint = value; } }
     private GameManagerScript GAME;
     public delegate void UpdatePlayerScoreOrHealth(GameObject thePlayer, int theHealth, int theScore);
     public static UpdatePlayerScoreOrHealth OnUpdatePlayerScoreOrHealth;
@@ -16,6 +18,14 @@ public class PlayerScript : MonoBehaviour
         GAME = GameObject.FindGameObjectWithTag("GameController").GetComponent<GameManagerScript>();
         OnUpdatePlayerScoreOrHealth.Invoke(gameObject, PlayerHealth, PlayerScore);
         transform.localScale = new Vector3(1.5f, 1, 1);
+        if (playerID == 1)
+        {
+            playerTint = Color.blue;
+        }
+        else if (playerID == 2)
+        {
+            playerTint = Color.red;
+        }
     }
     private void AddOrSubtractToScore(int howMuch)
     {

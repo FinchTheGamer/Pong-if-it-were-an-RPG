@@ -12,7 +12,7 @@ public class BallScript : MonoBehaviour
     {
         ConnectReferences();
         NewGameSetup();
-        
+        ballSpriteRenderer.color = Color.red;
     }
     void Update()
     {
@@ -20,7 +20,7 @@ public class BallScript : MonoBehaviour
         {
             ballRigidbody2D.linearVelocity *= 1.06f;
         }
-        Debug.Log(GetCurrentSpeed());
+        Debug.Log(ballSpriteRenderer.color);
         if (ballSpriteRenderer.color == Color.clear)
         {
             ballSpriteRenderer.color = Color.white;
@@ -31,7 +31,7 @@ public class BallScript : MonoBehaviour
         if (collision2D.gameObject.CompareTag("Player"))
         {
             playerWhoWasLastHit = collision2D.gameObject;
-            ballSpriteRenderer.color = playerWhoWasLastHit.GetComponent<PlayerScript>().playerTint;
+            ballSpriteRenderer.color = playerWhoWasLastHit.GetComponent<PlayerScript>().PlayerTint;
         }
     }
     private void ConnectReferences()

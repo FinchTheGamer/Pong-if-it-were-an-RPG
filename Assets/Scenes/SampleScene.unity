@@ -1752,8 +1752,16 @@ PrefabInstance:
       value: 90
       objectReference: {fileID: 0}
     - target: {fileID: 994203505273984622, guid: 5ce51de4739eeef458765afe6bf3995b, type: 3}
+      propertyPath: playerID
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 994203505273984622, guid: 5ce51de4739eeef458765afe6bf3995b, type: 3}
+      propertyPath: playerTint.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 994203505273984622, guid: 5ce51de4739eeef458765afe6bf3995b, type: 3}
       propertyPath: playerTint.b
-      value: 0
+      value: 0.10980393
       objectReference: {fileID: 0}
     - target: {fileID: 994203505273984622, guid: 5ce51de4739eeef458765afe6bf3995b, type: 3}
       propertyPath: playerTint.g
@@ -2177,6 +2185,10 @@ PrefabInstance:
     - target: {fileID: 548548142294524774, guid: 5ce51de4739eeef458765afe6bf3995b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 994203505273984622, guid: 5ce51de4739eeef458765afe6bf3995b, type: 3}
+      propertyPath: playerID
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 994203505273984622, guid: 5ce51de4739eeef458765afe6bf3995b, type: 3}
       propertyPath: playerTint.b
