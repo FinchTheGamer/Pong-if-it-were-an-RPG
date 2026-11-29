@@ -11,6 +11,7 @@ public class BossScript : MonoBehaviour
     protected int enemyDirection = 1;
     protected Color enemyOriginalColor;
     protected int scoreThisEnemyBestows = 100;
+    //This ^ is score PER HIT
 
     protected Vector2 enemySpawnLocation = new Vector2(0, 3);
 
@@ -31,7 +32,9 @@ public class BossScript : MonoBehaviour
     void Start()
     {
         
-        GenerateRandomSpawnLocation();
+        enemySpawnLocation = GenerateRandomSpawnLocation();
+
+        transform.position = enemySpawnLocation;
         ConnectReferences();
     }
 
@@ -84,15 +87,15 @@ public class BossScript : MonoBehaviour
     protected void OnDamage(int damage, GameObject player)
     {
         EnemyHealth -= damage;
-        BestowScore(player);
+        BestowScore(player, damage);
         StartCoroutine(DamageFlash());
         
     }
-    protected void BestowScore(GameObject playerToGive)
+    protected void BestowScore(GameObject playerToGive, int damage)
     {
-        OnBestowScore?.Invoke(scoreThisEnemyBestows, playerToGive);
+        OnBestowScore?.Invoke(scoreThisEnemyBestows * damage, playerToGive);
     }
-    protected void GenerateRandomSpawnLocation()
+    protected Vector2 GenerateRandomSpawnLocation()
     {
         //gotta generate a random spot for the boss to spawn
         //4 to -4
@@ -102,7 +105,7 @@ public class BossScript : MonoBehaviour
             randomY = Random.Range(-4, 4);
             //if You pass integers, then max is exclusive. Otherwise, max is inclusive
         }
-        enemySpawnLocation = new Vector2(0, randomY);
+        return new Vector2(0, randomY);
     }
     private void OnCollisionEnter2D(Collision2D collision)
     {
