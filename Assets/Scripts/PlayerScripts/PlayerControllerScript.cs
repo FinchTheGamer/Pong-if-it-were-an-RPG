@@ -47,7 +47,7 @@ public class PlayerControllerScript : MonoBehaviour
         this.ConnectInput();
         ConnectReferences();
         ConnectEvents();
-        Debug.Log($"This player is {thisPlayerControlSchemeName}");
+        
 
         
 
@@ -91,25 +91,25 @@ public class PlayerControllerScript : MonoBehaviour
         isDownPressed = thisPlayerDown.IsPressed();
         if(isUpPressed && isUpPressed != lastUp) //if a new input is detected and the up button is pressed
         {
-            Debug.Log($"up.action.IsPressed() = {isUpPressed}");
+            
             OnPlayerMoveDirectionSet.Invoke(1, isUpPressed);
         }
         else if (!isUpPressed && isUpPressed != lastUp)
         {
-            Debug.Log($"up.action.IsPressed() = {isUpPressed}");
+            
             OnPlayerMoveDirectionSet.Invoke(0, isUpPressed);
 
         }
         
         if (isDownPressed && isDownPressed != lastDown) //if a new input is detected and the down button is pressed
         {
-            Debug.Log($"down.action.IsPressed() = {isDownPressed}");
+            
             OnPlayerMoveDirectionSet.Invoke(-1, isDownPressed);
         }
         else if (!isDownPressed && isDownPressed != lastDown)
         {
             //if a new input is detected and the down button isn't pressed
-            Debug.Log($"down.action.IsPressed() = {isDownPressed}");
+            
             OnPlayerMoveDirectionSet.Invoke(0, isDownPressed);
         }
 

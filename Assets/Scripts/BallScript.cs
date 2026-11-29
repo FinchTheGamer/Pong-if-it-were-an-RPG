@@ -4,6 +4,7 @@ public class BallScript : MonoBehaviour
 {
     [SerializeField] private int ballSpeed = 6;
     private Rigidbody2D ballRigidbody2D;
+    private SpriteRenderer ballSpriteRenderer;
     private GameObject playerWhoWasLastHit;
     public int BallDamage { get; private set; }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -13,18 +14,30 @@ public class BallScript : MonoBehaviour
         NewGameSetup();
         
     }
-
+    void Update()
+    {
+        if (GetCurrentSpeed() <= ballSpeed - 1 )
+        {
+            ballRigidbody2D.linearVelocity *= 1.06f;
+        }
+        Debug.Log(GetCurrentSpeed());
+        if (ballSpriteRenderer.color == Color.clear)
+        {
+            ballSpriteRenderer.color = Color.white;
+        }
+    }
     private void OnCollisionEnter2D(Collision2D collision2D)
     {
         if (collision2D.gameObject.CompareTag("Player"))
         {
             playerWhoWasLastHit = collision2D.gameObject;
+            ballSpriteRenderer.color = playerWhoWasLastHit.GetComponent<PlayerScript>().playerTint;
         }
-        Debug.Log($"The player who was last hit was {playerWhoWasLastHit}");
     }
     private void ConnectReferences()
     {
         ballRigidbody2D = gameObject.GetComponent<Rigidbody2D>();
+        ballSpriteRenderer = gameObject.GetComponent<SpriteRenderer>();
         BossScript.OnSpeedUpBall += IncreaseSpeed;
     }
     public void NewGameSetup()
@@ -39,5 +52,13 @@ public class BallScript : MonoBehaviour
     private void OnDestroy()
     {
         BossScript.OnSpeedUpBall -= IncreaseSpeed;
+    }
+    private float GetCurrentSpeed()
+    {
+        float x, y, speed;
+        x = ballRigidbody2D.linearVelocityX;
+        y = ballRigidbody2D.linearVelocityY;
+        speed = Mathf.Sqrt((x * x) + (y * y)); //ily pythagoras
+        return speed;
     }
 }
