@@ -1,3 +1,4 @@
+Play now at : https://finchthegamer.github.io/Pong-if-it-were-an-RPG/
 Pong if it were an RPG!
 For spellings, see Note 1
 Concept:
