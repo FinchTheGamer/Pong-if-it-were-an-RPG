@@ -13,3 +13,4 @@ Notes:
  - The powerup will not respawn
 Note 1:
  - This project mixes American and British spellings. I'm not personally a Briton, but I find they spell a lot of things cooler: "armour", "colour", "traveller". I am aware Commonwealth English exists, but a majority of people would understand "British English" over "Commonwealth English". 
+
