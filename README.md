@@ -1,0 +1,14 @@
+Pong if it were an RPG!
+For spellings, see Note 1
+Concept:
+I was thinking to myself while lying down that arcade games were pretty fun, but it'd be nice if they could have some flair to them. That got me thinking; what is a good upgrade to a classic arcade/retro game. What other than Pong! Arguably the first video game, it is very recognizable. My mind began racing. My favourite genre of video games has to be RPGs. Do I actually care for deep character building? Or do I like watching colourful explosions and numbers go up? That's for you to decide, but in my head, I felt a game fusing these two topics could be playable. Then I remembered that I, in fact, knew how to code, and leaped out of bed to build it.
+Picture:
+<img width="957" height="577" alt="Screenshot 2026-11-29 200649" src="https://github.com/user-attachments/assets/dfe358a2-f432-46a9-af4a-a445fc7ed806" />
+Game:
+Click the Play! Button to start the game! Player 1, the blue paddle, may move with the keys W and S for up and down respectively. Player 2, the red paddle, may move with keys Up Arrow and Down Arrow for up and down respectively. The red lines on either side of the arena are "goals". If the ball touches a goal, the player on the respective side matching that goal will lose a health point. Losing all health points causes a player to die, so avoid this. Strike the paddle with the ball to deflect it. The ball will track who last hit it with a colour corresponding to the player who last hit it. If the ball hits the boss, the player who last deflected the ball will be awarded points. Work with your opponent to keep the ball moving, compete with your opponent for more score, and above all else, survive! When both players die, the game will end, and the winner shall be the one with more score. If the ball passes through a cheese powerup, it will gain speed for a duration and revert back to normal. Be careful! The ball slowly increases in speed as it strikes the boss more and more.
+Notes:
+ - The boss is currently unkillable. This level is a survival challenge, so both players will go on to the end of both of their lives.
+ - The winner is not currently declared by the UI.
+ - The powerup will not respawn
+Note 1:
+ - This project mixes American and British spellings. I'm not personally a Briton, but I find they spell a lot of things cooler: "armour", "colour", "traveller". I am aware Commonwealth English exists, but a majority of people would understand "British English" over "Commonwealth English". 
