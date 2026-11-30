@@ -4,9 +4,12 @@ Play now at : https://finchthegamer.github.io/Pong-if-it-were-an-RPG/
 
 For spellings, see Note 1
 
-## Concept:
+## Why this was made:
 
 I was thinking to myself while lying down that arcade games were pretty fun, but it'd be nice if they could have some flair to them. That got me thinking; what is a good upgrade to a classic arcade/retro game. What other than Pong! Arguably the first video game, it is very recognizable. My mind began racing. My favourite genre of video games has to be RPGs. Do I actually care for deep character building? Or do I like watching colourful explosions and numbers go up? That's for you to decide, but in my head, I felt a game fusing these two topics could be playable. Then I remembered that I, in fact, knew how to code, and leaped out of bed to build it.
+
+## Tools used:
+I used the Unity game engine to construct this project, using the C# programming language. Personally, for editing, I chose to use Visual Studio 2026 instead of Notepad.
 
 ## Picture:
 
