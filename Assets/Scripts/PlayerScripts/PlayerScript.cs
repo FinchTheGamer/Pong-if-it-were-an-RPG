@@ -15,7 +15,7 @@ public class PlayerScript : MonoBehaviour
         private set 
         {
             //someone is directly setting this to 3...
-            Debug.Log($"Health changed: [{playerHealth}] - > [{value}]");
+            Debug.Log($"{gameObject.name}'s health changed: [{playerHealth}] - > [{value}]");
             playerHealth = value;
         } 
     }
@@ -78,8 +78,10 @@ public class PlayerScript : MonoBehaviour
     }
     private void AddOrSubtractToHealth(int howMuch, GameObject who)
     {
+        
         if (who == gameObject)
         {
+            Debug.Log($"{gameObject.name} was damaged! By how much you ask? I believe by {howMuch}.");
             PlayerHealth += howMuch;
             OnUpdatePlayerScoreOrHealth.Invoke(gameObject, PlayerHealth, PlayerScore);
         }
@@ -99,8 +101,7 @@ public class PlayerScript : MonoBehaviour
         PlayerHealth = database.BASEPLAYERHEALTH;
         PlayerScore = database.BASEPLAYERSCORE;
         inAfterLife = false;
-        Debug.Log($"{PlayerHealth}");
-        Debug.Log($"{PlayerScore}");
+
         
     }
     private void OnDestroy()

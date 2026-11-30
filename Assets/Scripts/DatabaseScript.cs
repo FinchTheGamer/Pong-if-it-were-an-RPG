@@ -6,7 +6,7 @@ public class DatabaseScript : ScriptableObject
 {
 
     //stuff was removed because unity won't serialize structs or arrays
-    public  int BASEPLAYERHEALTH = 3;
+    public  int BASEPLAYERHEALTH = 5;
     public  int BASEPLAYERSCORE = 0;
 
 }

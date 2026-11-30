@@ -10,6 +10,7 @@ public class GoalScript : MonoBehaviour
     void UpdatePlayerHealth(int damage)
     {
         OnDamagePlayer.Invoke(damage, myPlayer);
+        Debug.Log($"I, {gameObject.name}, have updated {myPlayer.name}'s health by {damage}, more or less");
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
