@@ -6,6 +6,7 @@ public class GoalScript : MonoBehaviour
     public delegate void DamagePlayer(int byHowMuch, GameObject who);
     public static DamagePlayer OnDamagePlayer;
 
+
     void UpdatePlayerHealth(int damage)
     {
         OnDamagePlayer.Invoke(damage, myPlayer);
@@ -17,4 +18,5 @@ public class GoalScript : MonoBehaviour
             UpdatePlayerHealth(collision.gameObject.GetComponent<BallScript>().BallDamage * -1);
         }
     }
+
 }

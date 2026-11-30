@@ -4,16 +4,19 @@ using System.Collections.Generic;
 using UnityEditor.ShaderGraph.Internal;
 public class BallScript : MonoBehaviour
 {
+    private GameManagerScript GAME;
     [SerializeField] private int ballSpeed = 6;
     private Rigidbody2D ballRigidbody2D;
     private SpriteRenderer ballSpriteRenderer;
     public GameObject playerWhoWasLastHit;
-    public int BallDamage { get; private set; } = 1;
+    [SerializeField] private int ballDamage = 1;
+    public int BallDamage { get { return ballDamage; } private set { ballDamage = value; } }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        DontDestroyOnLoad(gameObject);
         ConnectReferences();
-        NewGameSetup();
+
         ballSpriteRenderer.color = Color.red;
     }
     void Update()
@@ -34,19 +37,29 @@ public class BallScript : MonoBehaviour
         {
             playerWhoWasLastHit = collision2D.gameObject;
             ballSpriteRenderer.color = playerWhoWasLastHit.GetComponent<PlayerScript>().PlayerTint;
+
         }
     }
     private void ConnectReferences()
     {
         ballRigidbody2D = gameObject.GetComponent<Rigidbody2D>();
         ballSpriteRenderer = gameObject.GetComponent<SpriteRenderer>();
+        GAME = GameObject.FindGameObjectWithTag("GameController").GetComponent<GameManagerScript>();
         BossScript.OnSpeedUpBall += IncreaseSpeed;
         PowerupScript.OnCollectPowerup += CollectPowerup;
+        GAME.OnGameOver += EndGameCleanup;
+        GAME.OnNewGame += NewGameSetup;
     }
     public void NewGameSetup()
     {
+    
         transform.position = Vector2.zero;
         ballRigidbody2D.linearVelocity = new Vector2(ballSpeed, ballSpeed);
+    }
+    private void EndGameCleanup()
+    {
+        ballRigidbody2D.linearVelocity = Vector2.zero;
+        transform.position = new Vector2(20, 20); //we go off screen
     }
     private void IncreaseSpeed(float speedIncrease)
     {
@@ -57,6 +70,7 @@ public class BallScript : MonoBehaviour
     {
         BossScript.OnSpeedUpBall -= IncreaseSpeed;
         PowerupScript.OnCollectPowerup -= CollectPowerup;
+        GAME.OnNewGame -= NewGameSetup;
     }
     private float GetCurrentSpeed()
     {
@@ -78,4 +92,5 @@ public class BallScript : MonoBehaviour
         IncreaseSpeed((1/spe)); //woah! math! this should just reverse the speed boost given
         BallDamage -= dmg;
     }
+    
 }

@@ -50,6 +50,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   playerID: 0
+  myGoal: {fileID: 0}
+  thisPlayerSpawnLocation: {x: -8, y: 0}
+  database: {fileID: 11400000, guid: dcd8ae314d93efe4cbf749999e08681f, type: 2}
 --- !u!50 &8042650324415333405
 Rigidbody2D:
   serializedVersion: 5
