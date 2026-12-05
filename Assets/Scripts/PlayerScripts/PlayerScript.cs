@@ -1,0 +1,113 @@
+using UnityEngine;
+
+public class PlayerScript : MonoBehaviour
+{
+    [SerializeField] int playerID;
+    [SerializeField] public GameObject myGoal;
+    public int PlayerSpeed { get; private set; } = 10;
+    private int playerHealth = 5;
+    public int PlayerHealth 
+    {
+        get 
+        { 
+            return playerHealth; 
+        } 
+        private set 
+        {
+            //someone is directly setting this to 3...
+            Debug.Log($"{gameObject.name}'s health changed: [{playerHealth}] - > [{value}]");
+            playerHealth = value;
+        } 
+    }
+    public int PlayerScore { get; private set; } = 0;
+    private bool inAfterLife = false;
+    [SerializeField ]private Vector2 thisPlayerSpawnLocation = new Vector2(-8, 0);
+    private Color playerTint;
+    public Color PlayerTint { get { return playerTint; } private set { playerTint = value; } }
+    private GameObject GAME_Manager;
+    private GameManagerScript GAME;
+    public delegate void UpdatePlayerScoreOrHealth(GameObject thePlayer, int theHealth, int theScore);
+    public static UpdatePlayerScoreOrHealth OnUpdatePlayerScoreOrHealth;
+    public delegate void DieAction(GameObject who);
+    public static DieAction OnDie;
+
+
+    [SerializeField] DatabaseScript database;
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        DontDestroyOnLoad(gameObject);
+        ConnectReferences();
+        
+        GAME.OnNewGame += NewGame;
+
+        BossScript.OnBestowScore += AddOrSubtractToScore;
+        GoalScript.OnDamagePlayer += AddOrSubtractToHealth;
+        transform.localScale = new Vector3(1.5f, 1, 1);
+        if (playerID == 1)
+        {
+            playerTint = Color.blue;
+        }
+        else if (playerID == 2)
+        {
+            playerTint = Color.red;
+        }
+        
+
+    }
+    void Update()
+    {
+        if (PlayerHealth <= 0 && !inAfterLife)
+        {
+            Die();
+        }
+    }
+    private void ConnectReferences()
+    {
+        GAME_Manager = GameObject.FindGameObjectWithTag("GameController");
+        GAME = GAME_Manager.GetComponent<GameManagerScript>();
+    }
+    private void AddOrSubtractToScore(int howMuch, GameObject player)
+    {
+        if (player == gameObject)
+        {
+            PlayerScore += howMuch;
+            OnUpdatePlayerScoreOrHealth.Invoke(gameObject, PlayerHealth, PlayerScore);
+        }
+    }
+    private void AddOrSubtractToHealth(int howMuch, GameObject who)
+    {
+        
+        if (who == gameObject)
+        {
+            Debug.Log($"{gameObject.name} was damaged! By how much you ask? I believe by {howMuch}.");
+            PlayerHealth += howMuch;
+            OnUpdatePlayerScoreOrHealth.Invoke(gameObject, PlayerHealth, PlayerScore);
+        }
+    }
+    private void Die()
+    {
+
+        OnDie.Invoke(gameObject);
+        inAfterLife = true;
+        transform.position = new Vector2(100, 100);
+    }
+    public void NewGame()
+    {
+        
+        transform.position = thisPlayerSpawnLocation;
+        ConnectReferences();
+        PlayerHealth = database.BASEPLAYERHEALTH;
+        PlayerScore = database.BASEPLAYERSCORE;
+        inAfterLife = false;
+
+        
+    }
+    private void OnDestroy()
+    {
+        BossScript.OnBestowScore -= AddOrSubtractToScore;
+        GoalScript.OnDamagePlayer -= AddOrSubtractToHealth;
+        GAME.OnNewGame -= NewGame;
+    }
+}

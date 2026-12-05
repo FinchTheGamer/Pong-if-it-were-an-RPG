@@ -1,0 +1,144 @@
+using UnityEngine;
+
+using System.Collections;
+using System.Collections.Generic;
+using System.Security.Cryptography;
+
+public class BossScript : MonoBehaviour
+{
+    protected float snapDistance = 0.1f;
+    protected int enemySpeed = 1;
+    protected int enemyDirection = 1;
+    protected Color enemyOriginalColor;
+    protected int scoreThisEnemyBestows = 100;
+    //This ^ is score PER HIT
+
+    protected Vector2 enemySpawnLocation = new Vector2(0, 3);
+
+    protected bool shouldAttack = true;
+    protected float attackCooldownDuration = 1;
+    protected Vector2 WHEREMYPROJECTILESSPAWN;
+    [SerializeField] private GameObject[] myProjectiles;
+    //I can't serializeField a protected GameObject[] myProjectiles;
+
+    public int EnemyHealth { get; protected set; } = 10;
+    protected Rigidbody2D enemyRigidbody2D;
+    protected SpriteRenderer enemySpriteRenderer;
+    
+    public delegate void SpeedUpBallAction(float byHowMuch);
+    public static SpeedUpBallAction OnSpeedUpBall;
+    public delegate void BestowScoreAction(int howmuch, GameObject toWho);
+    public static BestowScoreAction OnBestowScore;
+    protected float ballSpeedIncrease = 1.06f;
+    //should everything be protected??
+    
+    
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        
+        enemySpawnLocation = GenerateRandomSpawnLocation();
+        WHEREMYPROJECTILESSPAWN = new Vector2(2, 0); //RISKY RISKY RISKY RISKY?
+        transform.position = enemySpawnLocation;
+        ConnectReferences();
+        StartCoroutine(AttackCycle(1)); //phase isn't used for now
+    }
+
+    
+    void Update()
+    {
+        enemyRigidbody2D.linearVelocityY = enemySpeed * enemyDirection;
+        if (transform.position.x != 0)
+        {
+            StartCoroutine(ReturnToCenter()); //expensive?
+        }
+        else
+        {
+            StopCoroutine(ReturnToCenter());
+        }
+
+    }
+    protected virtual void ConnectReferences() //why make this virtual? I have a spidey sense
+    {
+        enemyRigidbody2D = gameObject.GetComponent<Rigidbody2D>();
+        enemySpriteRenderer = gameObject.GetComponent<SpriteRenderer>();
+        enemyOriginalColor = enemySpriteRenderer.color;
+    }
+    protected void TurnAround()
+    {
+        enemyDirection *= -1;
+        enemySpriteRenderer.flipX = !enemySpriteRenderer.flipX; //so it'll flip!
+    }
+    protected virtual IEnumerator AttackCycle(int phase)
+    {
+        while(shouldAttack)
+        {
+            Debug.Log($"Fired: {myProjectiles[phase - 1]}");
+            ShootProjectile(myProjectiles[phase - 1], new Vector2(WHEREMYPROJECTILESSPAWN.x * enemyDirection, WHEREMYPROJECTILESSPAWN.y + transform.position.y));
+            yield return new WaitForSeconds(attackCooldownDuration);
+        }
+        Debug.Log("Attack Cycle Ended!");
+
+    }
+    protected IEnumerator ReturnToCenter()
+    {
+        /* so this is going to begin stepping the boss back to the middle of the screen. The idea is that it is going to hit the ball 
+           after being struck and try to pathfind back to the centre ( i love mixing british and american spellings) */
+        while ((transform.position.x != 0) ) //while we aren't in the middle and not within snap distance
+        {
+            if (Mathf.Abs(0 - transform.position.x) > snapDistance)
+            {
+                transform.position = new Vector2(0, transform.position.y);
+                break;
+            }
+            transform.position = Vector2.MoveTowards(transform.position, new Vector2(0, transform.position.y), enemySpeed); //moves us toward the center
+            yield return null;
+        }
+        
+    }
+    protected IEnumerator DamageFlash()
+    {
+        enemySpriteRenderer.color = Color.red;
+        yield return new WaitForSeconds(0.1f);
+        enemySpriteRenderer.color = enemyOriginalColor;
+    }
+    protected void OnDamage(int damage, GameObject player)
+    {
+        EnemyHealth -= damage;
+        BestowScore(player, damage);
+        StartCoroutine(DamageFlash());
+        
+    }
+    protected void BestowScore(GameObject playerToGive, int damage)
+    {
+        OnBestowScore?.Invoke(scoreThisEnemyBestows * damage, playerToGive);
+    }
+    protected void ShootProjectile(GameObject projectile, Vector2 at)
+    {
+        GameObject newProjectile = Instantiate(projectile, at, Quaternion.identity);
+        newProjectile.GetComponent<ProjectileScript>().OnBirth(enemyDirection);
+        Debug.Log("Shot projectile");
+    }
+    protected Vector2 GenerateRandomSpawnLocation()
+    {
+        //gotta generate a random spot for the boss to spawn
+        //4 to -4
+        int randomY = 0;
+        while (randomY == 0 || Mathf.Abs(randomY) == 1 )
+        {
+            randomY = Random.Range(-4, 4);
+            //if You pass integers, then max is exclusive. Otherwise, max is inclusive
+        }
+        return new Vector2(0, randomY);
+    }
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        TurnAround();
+        if (collision.gameObject.CompareTag("BallTag"))
+        {
+            OnDamage(collision.gameObject.GetComponent<BallScript>().BallDamage, collision.gameObject.GetComponent<BallScript>().playerWhoWasLastHit);
+            OnSpeedUpBall?.Invoke(ballSpeedIncrease);
+        }
+    }
+}
