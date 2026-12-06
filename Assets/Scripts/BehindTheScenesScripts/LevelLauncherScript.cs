@@ -8,6 +8,7 @@ public class LevelLauncherScript : MonoBehaviour
     {
         DontDestroyOnLoad(gameObject);
         ReturnToMenu();
+        BossLevelButtonScript.OnStartLevel += LaunchLevel;
     }
 
     private void LaunchLevel(string LevelToLaunch)
@@ -25,6 +26,10 @@ public class LevelLauncherScript : MonoBehaviour
     private void OnSceneLoaded(Scene scene, LoadSceneMode loadSceneMode)
     {
         startGameCanvasScript = GameObject.FindGameObjectWithTag("StartGameCanvasTag").GetComponent<StartGameCanvasScript>();
+    }
+    void OnDisable()
+    {
+        BossLevelButtonScript.OnStartLevel -= LaunchLevel;
     }
     
 }

@@ -78,6 +78,10 @@ public class BossScript : MonoBehaviour
         enemyDirection *= -1;
         enemySpriteRenderer.flipX = !enemySpriteRenderer.flipX; //so it'll flip!
     }
+    protected virtual void Die()
+    {
+        Debug.Log($"{gameObject.name} is dead!");
+    }
     protected virtual IEnumerator AttackCycle(int phase)
     {
         while(shouldAttack)
@@ -111,11 +115,20 @@ public class BossScript : MonoBehaviour
         yield return new WaitForSeconds(0.1f);
         enemySpriteRenderer.color = enemyOriginalColor;
     }
-    protected void OnDamage(int damage, GameObject player)
+    protected virtual void OnDamage(int damage, GameObject player)
     {
         EnemyHealth -= damage;
-        BestowScore(player, damage);
         StartCoroutine(DamageFlash());
+        if (EnemyHealth <= 0)
+        {
+            BestowScore(player, damage*2);
+            Die();
+        }
+        else
+        {
+            BestowScore(player, damage);
+        }
+
         
     }
     protected void BestowScore(GameObject playerToGive, int damage)
