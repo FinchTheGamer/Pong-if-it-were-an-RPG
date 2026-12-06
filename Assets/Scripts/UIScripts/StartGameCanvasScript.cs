@@ -13,7 +13,7 @@ public class StartGameCanvasScript : MonoBehaviour
         playButton.onClick.AddListener(GameObject.FindGameObjectWithTag("LevelLauncherTag").GetComponent<LevelLauncherScript>().LaunchMainGame);
         playButton.onClick.AddListener(GameObject.FindGameObjectWithTag("GameController").GetComponent<GameManagerScript>().NewGame);
         BossSelectScreenActivate.onClick.AddListener(ChangeToBossSelectScreen);
-        BossSelectScreenActivate.onClick.AddListener(GameObject.FindGameObjectWithTag("GameController").GetComponent<GameManagerScript>().NewGame);
+        //BossSelectScreenActivate.onClick.AddListener(GameObject.FindGameObjectWithTag("GameController").GetComponent<GameManagerScript>().NewGame);
         ChangeToStartScreen();
     }
     void ChangeToBossSelectScreen()

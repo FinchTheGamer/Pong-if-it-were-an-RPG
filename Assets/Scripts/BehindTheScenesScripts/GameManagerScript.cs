@@ -32,6 +32,7 @@ public class GameManagerScript : MonoBehaviour
         DontDestroyOnLoad(gameObject);
         PlayerScript.OnUpdatePlayerScoreOrHealth += UpdatePlayerUI;
         PlayerScript.OnDie += PlayerDies;
+        BossLevelButtonScript.OnStartLevel += NEWGAME;
     }
     void Start()
     {
@@ -56,7 +57,12 @@ public class GameManagerScript : MonoBehaviour
         {
             goal.SetActive(true);
         }
-
+    }
+    private void NEWGAME(string str)
+    {
+        //i love useless encapsulation someone gon hate me for this
+        Debug.Log($"Useless encapsulation! NEWGAME, a simple wrapper for NewGame, was made and ran because BossLevelButton has a string args. This args is discarded here. Maybe fix it?");
+        NewGame();
     }
     private void Update()
     {
