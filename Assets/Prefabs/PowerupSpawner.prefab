@@ -45,4 +45,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   cooldownBetweenPowerupSpawns: 10
-  powerupSpawned: {fileID: 0}
+  powerupSpawned: {fileID: 3711263080808613771, guid: a47fbbd368664a64d9b10f3cb37e01c5, type: 3}

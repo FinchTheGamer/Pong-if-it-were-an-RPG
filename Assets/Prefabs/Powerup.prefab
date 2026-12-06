@@ -145,4 +145,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   thisPowerupDuration: 10
   thisPowerupDamageBoost: 0
-  thisPowerupSpeed: 3
+  thisPowerupSpeed: 1.5

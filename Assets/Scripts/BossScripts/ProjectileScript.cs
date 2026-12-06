@@ -3,7 +3,7 @@ using UnityEngine;
 public class ProjectileScript : MonoBehaviour
 {
     private Rigidbody2D rigidbody2D;
-    private SpriteRenderer spriteRenderer;
+    [SerializeField] private SpriteRenderer spriteRenderer;
     private const int DAMAGE = 2; //temp
     protected int speed = 5;
     public delegate void DamagePlayerFromBossAttack(int damageToBeDealt);
@@ -12,7 +12,7 @@ public class ProjectileScript : MonoBehaviour
     void Start()
     {
         rigidbody2D = gameObject.GetComponent<Rigidbody2D>();
-        spriteRenderer = gameObject.GetComponent<SpriteRenderer>();
+
     }
     private void Update()
     {
@@ -33,7 +33,7 @@ public class ProjectileScript : MonoBehaviour
     }
     protected void Flip(int dir)
     {
-        spriteRenderer.flipX = (dir == 1);
+        spriteRenderer.flipX = !(dir == 1); //so if dir is 1, it'll be true, and if dir is -1, it'll be false
     }
     protected virtual void CollisionBehavior(Collision2D collision)
     {
@@ -41,6 +41,8 @@ public class ProjectileScript : MonoBehaviour
         {
             Hit(collision.gameObject);
         }
+        //Debug.Log($"I hit something! Who? {collision.gameObject.name}");
+        //it appears the clones...are hitting other clones?
         Destroy(gameObject);
         //why on earth can we call static events from OTHER SCRIPTS //hilarious nevertheless
     }

@@ -12,12 +12,13 @@ public class PowerupScript : MonoBehaviour
    
     void Start()
     {
-
+        Debug.Log("I'm alive!");
         RandomSpawn();
     } 
     protected void RandomSpawn()
     {
         transform.position = new Vector2(Random.Range(-7, 7), Random.Range(-4, 5));
+        Debug.Log($"Where am I? Right here: {transform.position}");
     }
     private void OnTriggerEnter2D(Collider2D collider2D)
     {

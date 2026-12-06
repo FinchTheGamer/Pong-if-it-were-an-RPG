@@ -47,6 +47,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72afd5370f1d9854685f5b6e64362f80, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  spriteRenderer: {fileID: 7701765233165717860}
 --- !u!212 &7701765233165717860
 SpriteRenderer:
   serializedVersion: 3

@@ -16,7 +16,7 @@ public class BossScript : MonoBehaviour
     protected Vector2 enemySpawnLocation = new Vector2(0, 3);
 
     protected bool shouldAttack = true;
-    protected float attackCooldownDuration = 1;
+    protected float attackCooldownDuration = 10f;
     protected Vector2 WHEREMYPROJECTILESSPAWN;
     [SerializeField] private GameObject[] myProjectiles;
     //I can't serializeField a protected GameObject[] myProjectiles;
@@ -43,6 +43,14 @@ public class BossScript : MonoBehaviour
         transform.position = enemySpawnLocation;
         ConnectReferences();
         StartCoroutine(AttackCycle(1)); //phase isn't used for now
+        if(Random.Range(0,2) == 0)
+        {
+            TurnAround();
+        }
+        else
+        {
+            TurnAround();
+        }
     }
 
     
@@ -73,9 +81,9 @@ public class BossScript : MonoBehaviour
     protected virtual IEnumerator AttackCycle(int phase)
     {
         while(shouldAttack)
-        {
-            Debug.Log($"Fired: {myProjectiles[phase - 1]}");
+        { 
             ShootProjectile(myProjectiles[phase - 1], new Vector2(WHEREMYPROJECTILESSPAWN.x * enemyDirection, WHEREMYPROJECTILESSPAWN.y + transform.position.y));
+            
             yield return new WaitForSeconds(attackCooldownDuration);
         }
         Debug.Log("Attack Cycle Ended!");
@@ -116,9 +124,10 @@ public class BossScript : MonoBehaviour
     }
     protected void ShootProjectile(GameObject projectile, Vector2 at)
     {
+        Debug.Log($"Spawned {projectile} at {at}");
         GameObject newProjectile = Instantiate(projectile, at, Quaternion.identity);
         newProjectile.GetComponent<ProjectileScript>().OnBirth(enemyDirection);
-        Debug.Log("Shot projectile");
+
     }
     protected Vector2 GenerateRandomSpawnLocation()
     {
