@@ -41,19 +41,27 @@ public class MagicRayScript : ProjectileScript
     }
     private IEnumerator TelegraphAttackThenLaunch()
     {
+        Vector2 hypotheticalPlayer = GameObject.FindGameObjectWithTag("GameController").GetComponent<GameManagerScript>().players[Random.Range(0,2)].transform.position; //I guess its not a hypothetical player anymore
+        /*GameObject.FindGameObjectWithTag("GameController").GetComponent<GameManagerScript>().players[Random.Range(0,2)].transform.position; 
+          is lengthy, but it is finding GAME, getting the GameManagerScript, getting players, which is now public, and picking a random player and grabbing its transformposition*/
+        
+
+        Vector2 direction = (hypotheticalPlayer - (Vector2)transform.position); //you can't subtract because it'd be ambiguous whether to use vector2 or vector3
+        transform.rotation = Quaternion.Euler(0, 0, ( Mathf.Atan2(direction.x, direction.y) * Mathf.Rad2Deg)); //now here's the question: what on earth do atan2 and rad2deg do?
         spriteRenderer.color = new Color(0,0,0,0.5f);
         yield return new WaitForSeconds(telegraphDuration);
         spriteRenderer.color = new Color(0, 0, 0, 1);
         StartCoroutine(lifespanCountdown());
         canDamage = true;
     }
-    private void OnTriggerEnter2D(Collider2D collider2D) 
+    private void OnTriggerEnter2D(Collider2D collider2D)
     {
         if (collider2D.gameObject.CompareTag("Player") && canDamage)
         {
-            Hit(collider2D.gameObject);
+            Hit(collider2D.gameObject); //BUG: doesn't work because the player can sit inside the laser and not get hurt
         }
     }
+
     protected override void CollisionBehavior(Collision2D collision)
     {
         //this one runs on a trigger!

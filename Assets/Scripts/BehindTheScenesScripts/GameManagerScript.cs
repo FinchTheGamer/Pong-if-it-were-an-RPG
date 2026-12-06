@@ -3,7 +3,8 @@ using System.Collections.Generic;
 using NUnit.Framework.Internal;
 public class GameManagerScript : MonoBehaviour
 {
-    private GameObject[] players;
+    public GameObject[] players;
+    
     private GameObject[] goals;
     public delegate void UpdatePlayerUIAction(GameObject whichPlayer, int newPlayerHealth, int newPlayerScore);
     public UpdatePlayerUIAction OnUpdatePlayerUI;
