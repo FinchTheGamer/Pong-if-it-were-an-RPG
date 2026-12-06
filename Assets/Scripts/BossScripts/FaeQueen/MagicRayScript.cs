@@ -4,6 +4,9 @@ using static UnityEngine.Rendering.DebugUI;
 
 public class MagicRayScript : ProjectileScript
 {
+    private float telegraphDuration  = 1f;
+    private bool canDamage = false;
+    private SpriteRenderer spriteRenderer;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -12,7 +15,8 @@ public class MagicRayScript : ProjectileScript
     }
     protected override void StartBehavior()
     {
-        rigidbody2D = GetComponent<Rigidbody2D>();
+        rigidbody2D = gameObject.GetComponent<Rigidbody2D>();
+        spriteRenderer = gameObject.GetComponent<SpriteRenderer>();
         DAMAGE = 1;
         lifespan = 1f;
     }
@@ -24,17 +28,28 @@ public class MagicRayScript : ProjectileScript
     {
         StartBehavior();
         speed *= direction;
+        canDamage = false;
         Flip(direction);
         Launch(direction); //it's kind of inconsistent when we start lifespan coroutine
-        StartCoroutine(lifespanCountdown());
+
     }
     protected override void Launch(int direction)
     {
         //we don't need to do anything!
+        StartCoroutine(TelegraphAttackThenLaunch());
+
+    }
+    private IEnumerator TelegraphAttackThenLaunch()
+    {
+        spriteRenderer.color = new Color(0,0,0,0.5f);
+        yield return new WaitForSeconds(telegraphDuration);
+        spriteRenderer.color = new Color(0, 0, 0, 1);
+        StartCoroutine(lifespanCountdown());
+        canDamage = true;
     }
     private void OnTriggerEnter2D(Collider2D collider2D) 
     {
-        if (collider2D.gameObject.CompareTag("Player"))
+        if (collider2D.gameObject.CompareTag("Player") && canDamage)
         {
             Hit(collider2D.gameObject);
         }

@@ -101,8 +101,8 @@ public class FaeQueenScript : BossScript
 
     protected override void ShootProjectile(GameObject projectile, Vector2 at)
     {
-        GameObject newProjectile = Instantiate(projectile, at, Quaternion.identity);
-        newProjectile.GetComponent<ProjectileScript>().OnBirth(enemyDirection);
+            GameObject newProjectile = Instantiate(projectile, at, Quaternion.identity);
+            newProjectile.GetComponent<ProjectileScript>().OnBirth(enemyDirection);
     }
     protected override void ChangePhase(int newPhase)
     {
