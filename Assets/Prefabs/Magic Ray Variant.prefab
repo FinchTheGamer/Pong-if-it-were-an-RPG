@@ -88,8 +88,39 @@ PrefabInstance:
       propertyPath: m_Direction
       value: 1
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    - target: {fileID: 7760442377179667930, guid: b67d06968b918ee44a9a118cd314462d, type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 8098525041516208307, guid: b67d06968b918ee44a9a118cd314462d, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 849713082388221388, guid: b67d06968b918ee44a9a118cd314462d, type: 3}
+      insertIndex: 1
+      addedObject: {fileID: -201897570304122764}
   m_SourcePrefab: {fileID: 100100000, guid: b67d06968b918ee44a9a118cd314462d, type: 3}
+--- !u!1 &4150745029322214492 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 849713082388221388, guid: b67d06968b918ee44a9a118cd314462d, type: 3}
+  m_PrefabInstance: {fileID: 3625574821082464656}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &-201897570304122764
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4150745029322214492}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df9714e4b37b9164abd0af65a0138e28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MagicRayScript
+  spriteRenderer: {fileID: 6391324459545088244}
+--- !u!212 &6391324459545088244 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 7701765233165717860, guid: b67d06968b918ee44a9a118cd314462d, type: 3}
+  m_PrefabInstance: {fileID: 3625574821082464656}
+  m_PrefabAsset: {fileID: 0}

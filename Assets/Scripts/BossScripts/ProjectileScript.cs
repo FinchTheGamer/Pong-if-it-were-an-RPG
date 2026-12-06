@@ -1,4 +1,6 @@
+using System;
 using UnityEngine;
+using System.Collections;
 
 public class ProjectileScript : MonoBehaviour
 {
@@ -6,6 +8,7 @@ public class ProjectileScript : MonoBehaviour
     [SerializeField] private SpriteRenderer spriteRenderer;
     protected int DAMAGE = 2; //temp
     protected int speed = 5;
+    protected float lifespan = 6f;
     public delegate void DamagePlayerFromBossAttack(int damageToBeDealt);
     public static DamagePlayerFromBossAttack OnDamagePlayerFromBossAttack;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -43,6 +46,11 @@ public class ProjectileScript : MonoBehaviour
         StartBehavior();
         speed *= direction;
         Flip(direction);
+    }
+    protected virtual IEnumerator lifespanCountdown()
+    {
+        yield return new WaitForSeconds(lifespan); //who knows? might make this a fully-fledged part of projectile script
+        Destroy(gameObject); //die
     }
     protected void Flip(int dir)
     {
