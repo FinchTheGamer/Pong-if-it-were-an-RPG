@@ -5,6 +5,7 @@ using UnityEngine;
 public class MagicBallScript : ProjectileScript
 {
     private int whatIThinkDirectionIs;
+    private float lifespan = 6f;
     private void Start()
     {
         StartBehavior();
@@ -17,6 +18,7 @@ public class MagicBallScript : ProjectileScript
     {
         rigidbody2D = gameObject.GetComponent<Rigidbody2D>();
         speed = 3;
+        StartCoroutine(lifespanCountdown());
     }
     public override void OnBirth(int direction)
     {
@@ -24,7 +26,6 @@ public class MagicBallScript : ProjectileScript
         speed *= direction;
         whatIThinkDirectionIs = direction;
         Flip(direction);
-
         Launch(whatIThinkDirectionIs);
     }
     
@@ -35,5 +36,22 @@ public class MagicBallScript : ProjectileScript
     protected override void Launch(int dir)
     {
         rigidbody2D.linearVelocity = new Vector2(speed, speed);
+    }
+    protected override void CollisionBehavior(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Player"))
+        {
+            Hit(collision.gameObject);
+            Destroy(gameObject);
+        }
+    }
+    private IEnumerator lifespanCountdown()
+    {
+        yield return new WaitForSeconds(lifespan); //who knows? might make this a fully-fledged part of projectile script
+        Destroy(gameObject); //die
+    }
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        CollisionBehavior(collision);
     }
 }
