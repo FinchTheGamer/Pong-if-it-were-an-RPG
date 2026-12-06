@@ -22,7 +22,10 @@ public class PowerupScript : MonoBehaviour
     }
     private void OnTriggerEnter2D(Collider2D collider2D)
     {
-        CollectThisPowerup();
+        if (collider2D.gameObject.CompareTag("BallTag"))
+        {
+            CollectThisPowerup();
+        }
     }
     protected void CollectThisPowerup()
     {
