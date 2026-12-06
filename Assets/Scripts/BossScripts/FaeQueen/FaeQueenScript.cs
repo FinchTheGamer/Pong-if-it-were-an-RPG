@@ -10,7 +10,7 @@ public class FaeQueenScript : BossScript
         yield return new WaitForSeconds(1);
         transform.localScale = new Vector3(1, 1);
         StartCoroutine(SpinAround());
-        yield return new WaitForSeconds(2);
+        yield return new WaitForSeconds(1);
         transform.localScale = new Vector3(0.5f, 0.5f);
         canBeginBattle = true;
     }
@@ -108,5 +108,6 @@ public class FaeQueenScript : BossScript
     {
         base.ChangePhase(newPhase);
         attackCooldownDuration = 3;
+        StartCoroutine(Taunt());
     }
 }
