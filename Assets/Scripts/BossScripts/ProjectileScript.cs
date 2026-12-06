@@ -4,7 +4,7 @@ public class ProjectileScript : MonoBehaviour
 {
     protected Rigidbody2D rigidbody2D;
     [SerializeField] private SpriteRenderer spriteRenderer;
-    protected const int DAMAGE = 2; //temp
+    protected int DAMAGE = 2; //temp
     protected int speed = 5;
     public delegate void DamagePlayerFromBossAttack(int damageToBeDealt);
     public static DamagePlayerFromBossAttack OnDamagePlayerFromBossAttack;
