@@ -33,6 +33,7 @@ public class FaeQueenScript : BossScript
     void Update()
     {
         UpdateBehavior();
+        Debug.Log($"Health: {EnemyHealth}; BaseHealth: {BASEENEMYHEALTH}");
     }
     protected override void UpdateBehavior()
     {
@@ -73,22 +74,28 @@ public class FaeQueenScript : BossScript
     {
         EnemyHealth -= damage;
         StartCoroutine(DamageFlash());
+        //all of the following if statement could probably be improved upon
         if (EnemyHealth <= 0)
         {
             BestowScore(player, damage * 2);
             Die();
         }
-        else if ((EnemyHealth <= (BASEENEMYHEALTH/2)) && !(EnemyHealth <= (BASEENEMYHEALTH/3)))
+        else if ((EnemyHealth <= (BASEENEMYHEALTH/2)))
         {
-            BestowScore(player, damage);
-            ChangePhase(2);
+            if (EnemyHealth <= (BASEENEMYHEALTH/3))
+            {
+                Debug.Log("Third Phase");
+                BestowScore(player, damage);
+                ChangePhase(3);
+            }
+            else 
+            {
+                Debug.Log("Second Phase");
+                BestowScore(player, damage);
+                ChangePhase(2);
+            }
         }
-        else
-        {
-            Debug.Log("Third Phase");
-            BestowScore(player, damage);
-            ChangePhase(3);
-        }
+
 
     }
 
