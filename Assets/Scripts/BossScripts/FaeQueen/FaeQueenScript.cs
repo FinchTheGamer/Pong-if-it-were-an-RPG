@@ -1,4 +1,5 @@
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class FaeQueenScript : BossScript
@@ -77,15 +78,20 @@ public class FaeQueenScript : BossScript
             BestowScore(player, damage * 2);
             Die();
         }
-        else if (EnemyHealth <= (BASEENEMYHEALTH/2))
+        else if ((EnemyHealth <= (BASEENEMYHEALTH/2)) && !(EnemyHealth <= (BASEENEMYHEALTH/3)))
         {
             BestowScore(player, damage);
             ChangePhase(2);
-            
         }
-        
+        else
+        {
+            Debug.Log("Third Phase");
+            BestowScore(player, damage);
+            ChangePhase(3);
+        }
+
     }
-    
+
     protected override void ShootProjectile(GameObject projectile, Vector2 at)
     {
         GameObject newProjectile = Instantiate(projectile, at, Quaternion.identity);
