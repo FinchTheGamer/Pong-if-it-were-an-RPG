@@ -2,23 +2,35 @@ using UnityEngine;
 
 public class ProjectileScript : MonoBehaviour
 {
-    private Rigidbody2D rigidbody2D;
+    protected Rigidbody2D rigidbody2D;
     [SerializeField] private SpriteRenderer spriteRenderer;
-    private const int DAMAGE = 2; //temp
+    protected const int DAMAGE = 2; //temp
     protected int speed = 5;
     public delegate void DamagePlayerFromBossAttack(int damageToBeDealt);
     public static DamagePlayerFromBossAttack OnDamagePlayerFromBossAttack;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        rigidbody2D = gameObject.GetComponent<Rigidbody2D>();
+        StartBehavior();
 
+    }
+    protected virtual void StartBehavior()
+    {
+        rigidbody2D = gameObject.GetComponent<Rigidbody2D>();
     }
     private void Update()
     {
+        UpdateBehavior();
+    }
+    protected virtual void UpdateBehavior()
+    {
         BeFired();
     }
-    protected void BeFired()
+    protected virtual void Launch(int direction)
+    {
+        rigidbody2D.linearVelocity = new Vector2(speed,speed);
+    }
+    protected virtual void BeFired()
     {
         rigidbody2D.linearVelocityX = speed; //we are going to have to mod the fire...
     }
@@ -28,6 +40,7 @@ public class ProjectileScript : MonoBehaviour
     }
     public virtual void OnBirth(int direction) //my own custom birth that can take stuff
     {
+        StartBehavior();
         speed *= direction;
         Flip(direction);
     }

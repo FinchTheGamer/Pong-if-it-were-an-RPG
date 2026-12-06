@@ -54,7 +54,7 @@ public class BallScript : MonoBehaviour
     {
     
         transform.position = Vector2.zero;
-        ballRigidbody2D.linearVelocity = new Vector2(ballSpeed, ballSpeed);
+        ballRigidbody2D.linearVelocity = new Vector2(-ballSpeed, -ballSpeed);
     }
     private void EndGameCleanup()
     {

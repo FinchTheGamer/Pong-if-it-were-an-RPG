@@ -21,9 +21,10 @@ public class PowerupSpawnerScript : MonoBehaviour
     {
         while (shouldSpawnPowerups)
         {
-            SpawnPowerup();
+
 
             yield return new WaitForSeconds(cooldownBetweenPowerupSpawns);
+            SpawnPowerup();
 
         }
     }

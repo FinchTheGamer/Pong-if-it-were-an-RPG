@@ -19,9 +19,9 @@ public class BossScript : MonoBehaviour
     protected bool shouldAttack = true;
     protected float attackCooldownDuration = 10f;
     protected Vector2 WHEREMYPROJECTILESSPAWN;
-    [SerializeField] private GameObject[] myProjectiles;
+    [SerializeField] protected GameObject[] myProjectiles;
     //I can't serializeField a protected GameObject[] myProjectiles;
-
+    protected int BASEENEMYHEALTH = 10;
     public int EnemyHealth { get; protected set; } = 10;
     protected Rigidbody2D enemyRigidbody2D;
     protected SpriteRenderer enemySpriteRenderer;
@@ -31,6 +31,19 @@ public class BossScript : MonoBehaviour
     public delegate void BestowScoreAction(int howmuch, GameObject toWho);
     public static BestowScoreAction OnBestowScore;
     protected float ballSpeedIncrease = 1.06f;
+    protected int currentPhase; //never call this directly
+    public int CurrentPhase //I wasn't sure to have the phase change here or have a special function
+    {
+        get 
+        {
+            return currentPhase; 
+        }
+        protected set
+        { 
+            currentPhase = value; 
+        } 
+    } //I wasn't sure to have the phase change here or have a special function
+
     //should everything be protected??
     
     
@@ -38,14 +51,18 @@ public class BossScript : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        StartBehavior();
+    }
+    protected virtual void StartBehavior()
+    {
         enemySpawnLocation = GenerateRandomSpawnLocation();
         WHEREMYPROJECTILESSPAWN = new Vector2(2, 0); //RISKY RISKY RISKY RISKY?
         transform.position = enemySpawnLocation;
         ConnectReferences();
         StartCoroutine(Taunt());
         StartCoroutine(AttackCycle(1)); //phase isn't used for now
-        if(Random.Range(0,2) == 0)
+        CurrentPhase = 1;
+        if (Random.Range(0, 2) == 0)
         {
             TurnAround();
         }
@@ -54,9 +71,13 @@ public class BossScript : MonoBehaviour
             TurnAround();
         }
     }
-
     
     void Update()
+    {
+
+        UpdateBehavior();
+    }
+    protected virtual void UpdateBehavior()
     {
         enemyRigidbody2D.linearVelocityY = enemySpeed * enemyDirection;
         if (transform.position.x != 0)
@@ -67,7 +88,6 @@ public class BossScript : MonoBehaviour
         {
             StopCoroutine(ReturnToCenter());
         }
-
     }
     protected virtual void ConnectReferences() //why make this virtual? I have a spidey sense
     {
@@ -77,6 +97,7 @@ public class BossScript : MonoBehaviour
     }
     protected void TurnAround()
     {
+        Debug.Log("Turn around!");
         enemyDirection *= -1;
         enemySpriteRenderer.flipX = !enemySpriteRenderer.flipX; //so it'll flip!
     }
@@ -148,11 +169,26 @@ public class BossScript : MonoBehaviour
     {
         OnBestowScore?.Invoke(scoreThisEnemyBestows * damage, playerToGive);
     }
-    protected void ShootProjectile(GameObject projectile, Vector2 at)
+    protected virtual void ShootProjectile(GameObject projectile, Vector2 at)
     {
         Debug.Log($"Spawned {projectile} at {at}");
         GameObject newProjectile = Instantiate(projectile, at, Quaternion.identity);
         newProjectile.GetComponent<ProjectileScript>().OnBirth(enemyDirection);
+
+    }
+    protected virtual void ChangePhase(int newPhase)
+    {
+        CurrentPhase = newPhase;
+        PhaseChangeAnimation(CurrentPhase);
+    }
+    protected virtual IEnumerator PhaseChangeAnimation(int phase)
+    {
+        switch (phase)
+        {
+            case 1:
+                yield return new WaitForSeconds(1.0f);
+                break;
+        }
 
     }
     protected Vector2 GenerateRandomSpawnLocation()
@@ -175,5 +211,9 @@ public class BossScript : MonoBehaviour
             OnDamage(collision.gameObject.GetComponent<BallScript>().BallDamage, collision.gameObject.GetComponent<BallScript>().playerWhoWasLastHit);
             OnSpeedUpBall?.Invoke(ballSpeedIncrease);
         }
+    }
+    [ContextMenu("TriggerSecondPhase")]protected void DamageToSecondPhase()
+    {
+        OnDamage(BASEENEMYHEALTH/2, GameObject.FindGameObjectsWithTag("Player")[0]);
     }
 }
