@@ -14,6 +14,7 @@ public class BossScript : MonoBehaviour
     //This ^ is score PER HIT
 
     protected Vector2 enemySpawnLocation = new Vector2(0, 3);
+    protected bool canBeginBattle = false;
 
     protected bool shouldAttack = true;
     protected float attackCooldownDuration = 10f;
@@ -42,6 +43,7 @@ public class BossScript : MonoBehaviour
         WHEREMYPROJECTILESSPAWN = new Vector2(2, 0); //RISKY RISKY RISKY RISKY?
         transform.position = enemySpawnLocation;
         ConnectReferences();
+        StartCoroutine(Taunt());
         StartCoroutine(AttackCycle(1)); //phase isn't used for now
         if(Random.Range(0,2) == 0)
         {
@@ -84,9 +86,12 @@ public class BossScript : MonoBehaviour
     }
     protected virtual IEnumerator AttackCycle(int phase)
     {
-        while(shouldAttack)
-        { 
+        while (shouldAttack)
+        {
+            if (canBeginBattle)
+            { 
             ShootProjectile(myProjectiles[phase - 1], new Vector2(WHEREMYPROJECTILESSPAWN.x * enemyDirection, WHEREMYPROJECTILESSPAWN.y + transform.position.y));
+            }
             
             yield return new WaitForSeconds(attackCooldownDuration);
         }
@@ -108,6 +113,14 @@ public class BossScript : MonoBehaviour
             yield return null;
         }
         
+    }
+    protected virtual IEnumerator Taunt()
+    {
+        yield return new WaitForSeconds(1);
+        transform.localScale = new Vector3(3, 3);
+        yield return new WaitForSeconds(2);
+        transform.localScale = new Vector3(2, 2);
+        canBeginBattle = true;
     }
     protected IEnumerator DamageFlash()
     {
