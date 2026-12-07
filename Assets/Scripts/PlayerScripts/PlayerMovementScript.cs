@@ -13,6 +13,8 @@ public class PlayerMovementScript : MonoBehaviour
     private bool doesPlayerWantToGoUp = false; //true is up, false is down 
     private float dragbackSpeed = 1f;
     private bool shouldGoBackToAxis = true;
+    private float abilityDuration = 5f;
+    private float abilityCooldown = 10f;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -48,8 +50,13 @@ public class PlayerMovementScript : MonoBehaviour
         //{
         //    playerMoveDirection = -1; //is that more inefficient?
         //}
+
+        if (!playerScript.inAfterLife) //then if (the player is dead)
+        {
+            player.transform.position = new Vector2(Mathf.Clamp(player.transform.position.x, -8, 8), Mathf.Clamp(player.transform.position.y, -4.5f, 4.5f));
+        }
         playerRigidbody.linearVelocity = new Vector2(playerRigidbody.linearVelocityX, playerMoveDirection * playerScript.PlayerSpeed); //wait is creating a new object every second expensive
-        player.transform.position = new Vector2(Mathf.Clamp(player.transform.position.x, -8, 8),Mathf.Clamp(player.transform.position.y, -4.5f, 4.5f));
+
 
     }
     public void MovePlayerUp() //broadcasted from the PlayerController PlayerInput Component
@@ -78,8 +85,24 @@ public class PlayerMovementScript : MonoBehaviour
         //doesPlayerWantToGoUp = false;
 
         /*So we want to activate an ability here...*/
-        playerRigidbody.linearVelocityX = 5 * playerScript.myDirection;
 
+        //No clue what is happening, but the surge ability is just... doing weird things to the ball. I'm going to have to scrap it.
+        //StartCoroutine(SurgeAbility());
+        StartCoroutine(StretchAbility());
+        
+
+    }
+    public IEnumerator StretchAbility()
+    {
+        player.transform.localScale = new Vector2(3, transform.localScale.y);
+        yield return new WaitForSeconds(abilityDuration);
+        player.transform.localScale = new Vector2(1.5f, transform.localScale.x);
+    }
+    public IEnumerator SurgeAbility() //defunct
+    {
+        playerRigidbody.linearVelocityX = 10 * playerScript.myDirection;
+        yield return new WaitForSeconds(0.1f); //wow I'm going to need an entire script separate for this
+        playerRigidbody.linearVelocityX = -10 * playerScript.myDirection;
     }
     public IEnumerator DragBackToAxis()
     {

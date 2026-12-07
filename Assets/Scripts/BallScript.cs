@@ -12,19 +12,23 @@ public class BallScript : MonoBehaviour
     private SpriteRenderer ballSpriteRenderer;
     public GameObject playerWhoWasLastHit;
     [SerializeField] private int ballDamage = 1;
+    public bool isInLobby = true;
     public int BallDamage { get { return ballDamage; } private set { ballDamage = value; } }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         DontDestroyOnLoad(gameObject);
         ConnectReferences();
-
-        ballSpriteRenderer.color = Color.red;
+        isInLobby = true;
+        ballSpriteRenderer.color = Color.red; 
     }
     void Update()
     {
         //normalized is REALLY helpful for getting direction, actually
-        if(GetCurrentSpeed() < MINBALLSPEED && GetCurrentSpeed() != 0)
+        //the ball isn't working! its getting glued! it refuses to bounce!
+        //its something wrong when get current speed is 0
+        Debug.Log($" Ball current speed: {ballRigidbody2D.linearVelocity} Is in lobby: {isInLobby}");
+        if(GetCurrentSpeed() < MINBALLSPEED && isInLobby != true)
         {
             ballRigidbody2D.linearVelocity = new Vector2(ballRigidbody2D.linearVelocity.normalized.x * MINBALLSPEED, ballRigidbody2D.linearVelocity.normalized.y * MINBALLSPEED);
             //normalized is just direction
@@ -38,7 +42,6 @@ public class BallScript : MonoBehaviour
         {
             ballSpriteRenderer.color = Color.white;
         }
-        Debug.Log(GetCurrentSpeed());
     }
     private void OnCollisionEnter2D(Collision2D collision2D)
     {
@@ -61,12 +64,14 @@ public class BallScript : MonoBehaviour
     }
     public void NewGameSetup()
     {
-    
+        isInLobby = false;
         transform.position = Vector2.zero;
         ballRigidbody2D.linearVelocity = new Vector2(-ballSpeed, -ballSpeed);
+
     }
     private void EndGameCleanup(GameManagerScript.WinCondition a) //because a is useless
     {
+        isInLobby = true;
         ballRigidbody2D.linearVelocity = Vector2.zero;
         transform.position = new Vector2(20, 20); //we go off screen
     }
