@@ -10,11 +10,19 @@ public class GameManagerScript : MonoBehaviour
     public UpdatePlayerUIAction OnUpdatePlayerUI;
     public delegate void NewGameAction();
     public NewGameAction OnNewGame;
-    public delegate void GameOverAction();
+    public delegate void GameOverAction(WinCondition DIDWINORLOSE);
     public GameOverAction OnGameOver;
     private const int TOTALPLAYERS = 2;
     public int playersLeft = TOTALPLAYERS;
     private bool canRunGameOver = false;
+    private WinCondition isWin = WinCondition.NONE; 
+    public enum WinCondition
+    {
+        LOSE,
+        NONE,
+        WIN
+    }
+
 
     public struct PlayerEndGameScore
     {
@@ -68,8 +76,9 @@ public class GameManagerScript : MonoBehaviour
     private void Update()
     {
         if (playersLeft <= 0)
-        { 
-            GameOver();
+        {
+            isWin = WinCondition.LOSE;
+            GameOver(isWin);
         }
         
     }
@@ -108,12 +117,11 @@ public class GameManagerScript : MonoBehaviour
         playerThatDied.GetComponent<PlayerScript>().myGoal.SetActive(false);
         
     }
-    private void GameOver()
+    private void GameOver(WinCondition winOrLose)
     {
         if (canRunGameOver)
         {
-
-            OnGameOver.Invoke();
+            OnGameOver.Invoke(winOrLose);
             canRunGameOver = false;
         }
     }

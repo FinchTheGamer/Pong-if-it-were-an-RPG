@@ -27,7 +27,7 @@ public class EndGameCanvasScript : MonoBehaviour
 
     }
 
-    void GameOver()
+    void GameOver(GameManagerScript.WinCondition wasTheGameWonOrLost)
     {
         EndGamePanel.SetActive(true);
         UpdateScoreText();

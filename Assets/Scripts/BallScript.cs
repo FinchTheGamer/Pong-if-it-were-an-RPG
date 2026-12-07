@@ -56,7 +56,7 @@ public class BallScript : MonoBehaviour
         transform.position = Vector2.zero;
         ballRigidbody2D.linearVelocity = new Vector2(-ballSpeed, -ballSpeed);
     }
-    private void EndGameCleanup()
+    private void EndGameCleanup(GameManagerScript.WinCondition a) //because a is useless
     {
         ballRigidbody2D.linearVelocity = Vector2.zero;
         transform.position = new Vector2(20, 20); //we go off screen

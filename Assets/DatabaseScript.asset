@@ -12,3 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 29826187c05d3014fb02f13970360c58, type: 3}
   m_Name: DatabaseScript
   m_EditorClassIdentifier: Assembly-CSharp::DatabaseScript
+  BASEPLAYERHEALTH: 10
+  BASEPLAYERSCORE: 0

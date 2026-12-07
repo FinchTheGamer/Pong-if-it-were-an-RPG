@@ -30,6 +30,8 @@ public class BossScript : MonoBehaviour
     public static SpeedUpBallAction OnSpeedUpBall;
     public delegate void BestowScoreAction(int howmuch, GameObject toWho);
     public static BestowScoreAction OnBestowScore;
+    public delegate void GameHasBeenWon(GameManagerScript.WinCondition winOrLose); //LOSE, NONE, WIN
+    public static GameHasBeenWon OnGameHasBeenWon;
     protected float ballSpeedIncrease = 1.06f;
     protected int currentPhase; //never call this directly
     public int CurrentPhase //I wasn't sure to have the phase change here or have a special function
@@ -104,6 +106,7 @@ public class BossScript : MonoBehaviour
     protected virtual void Die()
     {
         Debug.Log($"{gameObject.name} is dead!");
+        OnGameHasBeenWon?.Invoke(GameManagerScript.WinCondition.WIN);
     }
     protected virtual IEnumerator AttackCycle(int phase)
     {

@@ -35,6 +35,10 @@ public class FaeQueenScript : BossScript
         UpdateBehavior();
         Debug.Log($"Health: {EnemyHealth}; BaseHealth: {BASEENEMYHEALTH}");
     }
+    protected override void Die()
+    {
+        OnGameHasBeenWon?.Invoke(GameManagerScript.WinCondition.WIN);
+    }
     protected override void UpdateBehavior()
     {
         base.UpdateBehavior();
