@@ -15,7 +15,8 @@ public class PlayerMovementScript : MonoBehaviour
     private bool shouldGoBackToAxis = true;
     private float abilityDuration = 5f;
     private float abilityCooldown = 10f;
-    
+    private bool canUseAbility = true;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -88,8 +89,11 @@ public class PlayerMovementScript : MonoBehaviour
 
         //No clue what is happening, but the surge ability is just... doing weird things to the ball. I'm going to have to scrap it.
         //StartCoroutine(SurgeAbility());
-        StartCoroutine(StretchAbility());
-        
+        if (canUseAbility)
+        {
+            StartCoroutine(StretchAbility());
+        }
+
 
     }
     public IEnumerator StretchAbility()
@@ -97,6 +101,14 @@ public class PlayerMovementScript : MonoBehaviour
         player.transform.localScale = new Vector2(3, transform.localScale.y);
         yield return new WaitForSeconds(abilityDuration);
         player.transform.localScale = new Vector2(1.5f, transform.localScale.x);
+        StartCoroutine(AbilityCooldown());
+        //hmmm how can we make this reset....
+    }
+    private IEnumerator AbilityCooldown()
+    {
+        canUseAbility = false;
+        yield return new WaitForSeconds(abilityCooldown);
+        canUseAbility = true;
     }
     public IEnumerator SurgeAbility() //defunct
     {
