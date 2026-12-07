@@ -23,6 +23,15 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "Activate Ability",
+                    "type": "Button",
+                    "id": "675af7bd-fe17-4c65-a76b-24884d74908d",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -45,6 +54,17 @@
                     "processors": "",
                     "groups": ";Player1",
                     "action": "Up",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "d3a78c8f-1ca4-4221-b0fa-a52dab3a2b7b",
+                    "path": "<Keyboard>/space",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Player1",
+                    "action": "Activate Ability",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
@@ -71,6 +91,15 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "Activate Ability",
+                    "type": "Button",
+                    "id": "9b917837-836c-40fb-ba1e-cb2ca809b435",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -80,7 +109,7 @@
                     "path": "<Keyboard>/upArrow",
                     "interactions": "",
                     "processors": "",
-                    "groups": "",
+                    "groups": ";Player2",
                     "action": "Up",
                     "isComposite": false,
                     "isPartOfComposite": false
@@ -93,6 +122,17 @@
                     "processors": "",
                     "groups": ";Player2",
                     "action": "Down",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "918424b7-7c74-4fc3-8213-54f84a17d7bf",
+                    "path": "<Keyboard>/enter",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Player2",
+                    "action": "Activate Ability",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

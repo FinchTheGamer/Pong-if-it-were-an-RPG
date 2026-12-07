@@ -11,11 +11,14 @@ public class PlayerMovementScript : MonoBehaviour
     private Hashtable InputToValue;
     private int playerMoveDirection;
     private bool doesPlayerWantToGoUp = false; //true is up, false is down 
+    private float dragbackSpeed = 1f;
+    private bool shouldGoBackToAxis = true;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         ConnectReferences();
+        StartCoroutine(DragBackToAxis());
         //broo I can't even make a player move anymore
     }
     void Update()
@@ -32,6 +35,7 @@ public class PlayerMovementScript : MonoBehaviour
         playerRigidbody = player.GetComponent<Rigidbody2D>();
 
         playerControllerScript.OnPlayerMoveDirectionSet += MovePlayerUpOrDown;
+        playerControllerScript.OnPlayerActivateAbility += ActivateAbility;
     }
 
     private void MovementHandler()
@@ -45,7 +49,8 @@ public class PlayerMovementScript : MonoBehaviour
         //    playerMoveDirection = -1; //is that more inefficient?
         //}
         playerRigidbody.linearVelocity = new Vector2(playerRigidbody.linearVelocityX, playerMoveDirection * playerScript.PlayerSpeed); //wait is creating a new object every second expensive
-        //Debug.Log($"playerMoveDirection = {playerMoveDirection}");
+        player.transform.position = new Vector2(Mathf.Clamp(player.transform.position.x, -8, 8),Mathf.Clamp(player.transform.position.y, -4.5f, 4.5f));
+
     }
     public void MovePlayerUp() //broadcasted from the PlayerController PlayerInput Component
     {
@@ -62,15 +67,29 @@ public class PlayerMovementScript : MonoBehaviour
          I think the hardest part would be getting zero*/
 
         //lol forgot about the boolean
+        //I'm still hoarding old code
     }
-    public void MovePlayerDown()
+    public void ActivateAbility()
     {
         //playerRigidbody.linearVelocityY = -(playerScript.PlayerSpeed);
         //each time this is received, it makes the player once more move
         //Debug.Log("Down");
-        //I'm still hoarding old code
         //playerMoveDirection = new Vector2(playerRigidbody.linearVelocityX, playerRigidbody.linearVelocityY - 1);
         //doesPlayerWantToGoUp = false;
+
+        /*So we want to activate an ability here...*/
+        playerRigidbody.linearVelocityX = 5 * playerScript.myDirection;
+
+    }
+    public IEnumerator DragBackToAxis()
+    {
+        while (shouldGoBackToAxis)
+        { //probably really inefficient
+            Debug.Log("Going back to axis as we come!");
+            transform.position = Vector3.MoveTowards(transform.position, new Vector2(playerScript.myAxis, transform.position.y), dragbackSpeed);
+            yield return null;
+        }
+
     }
     private void MovePlayerUpOrDown(int dir, bool isPressed)
     {

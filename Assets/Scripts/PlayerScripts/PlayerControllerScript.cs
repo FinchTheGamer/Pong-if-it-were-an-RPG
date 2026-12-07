@@ -17,17 +17,23 @@ public class PlayerControllerScript : MonoBehaviour
     //I think because both were public, the two were sharing an InputActionReference which was causing the input problems
     [SerializeField] private InputActionReference down;
     //that wasn't it at all
+    [SerializeField] private InputActionReference activateAbility;
     private InputAction thisPlayerUp;
     private InputAction thisPlayerDown;
+    private InputAction thisPlayerActivateAbility;
 
 
     //Warning! The problem here that I spent five hours on was InputActionReference. This points directly to the file in hard drive, not any component or copy or thing
     private bool lastUp;
     private bool lastDown;
+    private bool lastActivateAbility;
 
     [SerializeField] private string thisPlayerControlSchemeName = "alalalala"; //terrible practice
     public delegate void PlayerMoveDirection(int upOrdown, bool isPressed); //1 up, 0 stasis, -1 down
     public PlayerMoveDirection OnPlayerMoveDirectionSet;
+    public delegate void PlayerActivateAbility();
+    public PlayerActivateAbility OnPlayerActivateAbility;
+
     public UnityEvent MoveUp;
     public UnityEvent MoveDown;
 
@@ -35,6 +41,7 @@ public class PlayerControllerScript : MonoBehaviour
 
     private bool isUpPressed;
     private bool isDownPressed;
+    private bool isActivateAbilityPressed;
     
 
 
@@ -56,8 +63,6 @@ public class PlayerControllerScript : MonoBehaviour
     void Update()
     {
         KeyboardInputHandler();
-        
-
     }
 
     /*WARNING! I'm aware that I probably could be using BroadcastMessages instead of sending unecessary events. 
@@ -71,7 +76,7 @@ public class PlayerControllerScript : MonoBehaviour
     {
         thisPlayerUp = playerInput.actions.FindAction(up.action.id);
         thisPlayerDown = playerInput.actions.FindAction(down.action.id);
-        
+        thisPlayerActivateAbility = playerInput.actions.FindAction(activateAbility.action.id);
         playerInput.SwitchCurrentControlScheme(thisPlayerControlSchemeName, Keyboard.current);
         
 
@@ -89,6 +94,7 @@ public class PlayerControllerScript : MonoBehaviour
     {
         isUpPressed = thisPlayerUp.IsPressed();
         isDownPressed = thisPlayerDown.IsPressed();
+        isActivateAbilityPressed = thisPlayerActivateAbility.IsPressed();
         if(isUpPressed && isUpPressed != lastUp) //if a new input is detected and the up button is pressed
         {
             
@@ -112,9 +118,15 @@ public class PlayerControllerScript : MonoBehaviour
             
             OnPlayerMoveDirectionSet.Invoke(0, isDownPressed);
         }
+        if (isActivateAbilityPressed && isActivateAbilityPressed != lastActivateAbility)
+        {
+            OnPlayerActivateAbility.Invoke();
+        }
 
+        
         lastUp = isUpPressed;
         lastDown = isDownPressed;
+        lastActivateAbility = isActivateAbilityPressed;
     }
     public void OnUp(InputAction.CallbackContext dos) //I'm not quite sure what an InputActionMap is
     {

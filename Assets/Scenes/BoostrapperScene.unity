@@ -1670,12 +1670,20 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2048691979}
     - target: {fileID: 994203505273984622, guid: 5ce51de4739eeef458765afe6bf3995b, type: 3}
+      propertyPath: myAxis
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 994203505273984622, guid: 5ce51de4739eeef458765afe6bf3995b, type: 3}
       propertyPath: myGoal
       value: 
       objectReference: {fileID: 1715625367}
     - target: {fileID: 994203505273984622, guid: 5ce51de4739eeef458765afe6bf3995b, type: 3}
       propertyPath: playerID
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 994203505273984622, guid: 5ce51de4739eeef458765afe6bf3995b, type: 3}
+      propertyPath: myDirection
+      value: -1
       objectReference: {fileID: 0}
     - target: {fileID: 994203505273984622, guid: 5ce51de4739eeef458765afe6bf3995b, type: 3}
       propertyPath: playerTint.a
@@ -1797,6 +1805,10 @@ PrefabInstance:
       propertyPath: playerInput
       value: 
       objectReference: {fileID: 1669226249}
+    - target: {fileID: 5169951693771603156, guid: 5ce51de4739eeef458765afe6bf3995b, type: 3}
+      propertyPath: activateAbility
+      value: 
+      objectReference: {fileID: -1146100561086993612, guid: 5c3f7db56244b784e8c86262d8572749, type: 3}
     - target: {fileID: 5169951693771603156, guid: 5ce51de4739eeef458765afe6bf3995b, type: 3}
       propertyPath: thisPlayerControlSchemeName
       value: Player2
@@ -2118,11 +2130,19 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2048691979}
     - target: {fileID: 994203505273984622, guid: 5ce51de4739eeef458765afe6bf3995b, type: 3}
+      propertyPath: myAxis
+      value: -8
+      objectReference: {fileID: 0}
+    - target: {fileID: 994203505273984622, guid: 5ce51de4739eeef458765afe6bf3995b, type: 3}
       propertyPath: myGoal
       value: 
       objectReference: {fileID: 1671195904}
     - target: {fileID: 994203505273984622, guid: 5ce51de4739eeef458765afe6bf3995b, type: 3}
       propertyPath: playerID
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 994203505273984622, guid: 5ce51de4739eeef458765afe6bf3995b, type: 3}
+      propertyPath: myDirection
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 994203505273984622, guid: 5ce51de4739eeef458765afe6bf3995b, type: 3}
@@ -2165,6 +2185,10 @@ PrefabInstance:
       propertyPath: playerInput
       value: 
       objectReference: {fileID: 1569589758}
+    - target: {fileID: 5169951693771603156, guid: 5ce51de4739eeef458765afe6bf3995b, type: 3}
+      propertyPath: activateAbility
+      value: 
+      objectReference: {fileID: 63792865569638929, guid: 5c3f7db56244b784e8c86262d8572749, type: 3}
     - target: {fileID: 5169951693771603156, guid: 5ce51de4739eeef458765afe6bf3995b, type: 3}
       propertyPath: thisPlayerControlSchemeName
       value: Player1

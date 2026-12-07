@@ -4,6 +4,8 @@ public class PlayerScript : MonoBehaviour
 {
     [SerializeField] int playerID;
     [SerializeField] public GameObject myGoal;
+    [SerializeField] public float myAxis;
+    [SerializeField] public int myDirection;
     public int PlayerSpeed { get; private set; } = 10;
     private int playerHealth = 10;
     public int PlayerHealth 
