@@ -9,12 +9,26 @@ public class PowerupScript : MonoBehaviour
     [SerializeField] protected float thisPowerupDuration = 10f;
     [SerializeField] protected int thisPowerupDamageBoost = 0;
     [SerializeField] protected float thisPowerupSpeed = 1.5f;
-   
+    private float sine;
+    float maxAngle = 10; // degrees of course
+    float wiggleSpeed = 0.5f;
+    private Vector2 ORIGINALSCALE;
+    private const float SCALEMINIMUM = 0.5f; //gotta tweak this to make it feel right
+   // now that there is a limit, we can make powerups grow (maybe wiggle a lil)
     void Start()
     {
         Debug.Log("I'm alive!");
         RandomSpawn();
-    } 
+        ORIGINALSCALE = transform.localScale;
+    }
+    private void FixedUpdate()
+    {
+        //woah fixedupdate
+        sine = Mathf.Sin(Time.time)/2;
+        //can it wiggle wiggle?
+        transform.rotation = Quaternion.Euler(0,0,Mathf.Sin(Time.time * wiggleSpeed) * maxAngle);
+        transform.localScale = new Vector2(Mathf.Abs(sine * ORIGINALSCALE.x) + SCALEMINIMUM, Mathf.Abs(sine * ORIGINALSCALE.y) + SCALEMINIMUM); //but now it is shrinking into infinity
+    }
     protected void RandomSpawn()
     {
         transform.position = new Vector2(Random.Range(-7, 7), Random.Range(-4, 5));

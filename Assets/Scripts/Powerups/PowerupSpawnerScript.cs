@@ -9,6 +9,24 @@ public class PowerupSpawnerScript : MonoBehaviour
     //might be a little dangeorus to listen for CollectPowerup
     bool shouldSpawnPowerups = true;
     private int powerupsInScene = 0;
+    public int PowerupsInScene
+    {
+        get
+        {
+            return powerupsInScene;
+        }
+        set
+        {
+            if (value < 0)
+            {
+                powerupsInScene = 0;
+            }
+            else
+            {
+                powerupsInScene = value;
+            }
+        }
+    }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
     void Start()
@@ -20,7 +38,7 @@ public class PowerupSpawnerScript : MonoBehaviour
     protected virtual void SpawnPowerup()
     {
         GameObject clone = Instantiate(powerupSpawned, new Vector2(0, 0), Quaternion.identity); //it doesn't matter where since each power up moves itself
-        powerupsInScene++;
+        PowerupsInScene++;
     }
     protected IEnumerator DoSpawnPowerups()
     {
@@ -29,7 +47,7 @@ public class PowerupSpawnerScript : MonoBehaviour
 
 
             yield return new WaitForSeconds(cooldownBetweenPowerupSpawns);
-            if (maxPowerupsInScene < 3)
+            if (powerupsInScene < maxPowerupsInScene)
             {
                 SpawnPowerup();
             }
@@ -40,6 +58,6 @@ public class PowerupSpawnerScript : MonoBehaviour
     private void PowerupCollected(float a, int b, float c)
     {
         //a, b, and c are discarded, really
-        powerupsInScene--;
+        PowerupsInScene--;
     }
 }
