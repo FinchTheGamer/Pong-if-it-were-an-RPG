@@ -816,6 +816,7 @@ MonoBehaviour:
   EndGamePanel: {fileID: 198421567}
   ReturnToMenuButton: {fileID: 313792598}
   ScoreText: {fileID: 416408406}
+  GameOverLiteralText: {fileID: 792193195}
 --- !u!1 &895509841
 GameObject:
   m_ObjectHideFlags: 0
@@ -2051,6 +2052,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 86af2127359e3234f823de9980e92c1a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  players: []
   playersLeft: 2
 --- !u!114 &2102738053 stripped
 MonoBehaviour:

@@ -46,7 +46,7 @@ public class GameManagerScript : MonoBehaviour
     }
     void Start()
     {
-
+        isWin = WinCondition.NONE;
         players = GameObject.FindGameObjectsWithTag("Player");
         goals = GameObject.FindGameObjectsWithTag("GoalTag");
         GameObject.FindGameObjectWithTag("EndGameCanvasTag").GetComponent<EndGameCanvasScript>().OnGetPlayerScore += ReturnFinalPlayerScores;
@@ -57,7 +57,7 @@ public class GameManagerScript : MonoBehaviour
     {
         canRunGameOver = true;
         playersLeft = TOTALPLAYERS;
-        
+        isWin = WinCondition.NONE;
         OnNewGame.Invoke();
         for (int i = 0; i < players.Length; ++i)
         {

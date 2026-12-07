@@ -8,6 +8,7 @@ public class EndGameCanvasScript : MonoBehaviour
     [SerializeField] private GameObject EndGamePanel;
     [SerializeField] private Button ReturnToMenuButton;
     [SerializeField] private GameObject ScoreText;
+    [SerializeField] private GameObject GameOverLiteralText; //like literally Game Over
     public delegate GameManagerScript.PlayerEndGameScore[] GetPlayerScore(); // crazy that they let me do that with structs
     public GetPlayerScore OnGetPlayerScore;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -31,6 +32,18 @@ public class EndGameCanvasScript : MonoBehaviour
     {
         EndGamePanel.SetActive(true);
         UpdateScoreText();
+        if (wasTheGameWonOrLost == GameManagerScript.WinCondition.WIN)
+        {
+            GameOverLiteralText.GetComponent<Text>().text = "YOU WIN";
+        }
+        else if(wasTheGameWonOrLost == GameManagerScript.WinCondition.LOSE)
+        {
+            GameOverLiteralText.GetComponent<Text>().text = "GAME OVER";
+        }
+        else
+        {
+            GameOverLiteralText.GetComponent<Text>().text = "NULL ENDING";
+        }
     }
     private void UpdateScoreText()
     {
