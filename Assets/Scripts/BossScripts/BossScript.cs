@@ -76,7 +76,6 @@ public class BossScript : MonoBehaviour
     
     void Update()
     {
-        Debug.Log($"Enemy Health: {EnemyHealth}");
         UpdateBehavior();
     }
     protected virtual void UpdateBehavior()

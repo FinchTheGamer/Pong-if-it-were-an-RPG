@@ -85,7 +85,6 @@ public class PlayerMovementScript : MonoBehaviour
     {
         while (shouldGoBackToAxis)
         { //probably really inefficient
-            Debug.Log("Going back to axis as we come!");
             transform.position = Vector3.MoveTowards(transform.position, new Vector2(playerScript.myAxis, transform.position.y), dragbackSpeed);
             yield return null;
         }

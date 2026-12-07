@@ -6,6 +6,8 @@ public class BallScript : MonoBehaviour
 {
     private GameManagerScript GAME;
     [SerializeField] private int ballSpeed = 6;
+    private int MAXBALLSPEED = 12;
+    private int MINBALLSPEED = 5;
     private Rigidbody2D ballRigidbody2D;
     private SpriteRenderer ballSpriteRenderer;
     public GameObject playerWhoWasLastHit;
@@ -21,15 +23,22 @@ public class BallScript : MonoBehaviour
     }
     void Update()
     {
-        if (GetCurrentSpeed() <= ballSpeed - 1 )
+        //normalized is REALLY helpful for getting direction, actually
+        if(GetCurrentSpeed() < MINBALLSPEED && GetCurrentSpeed() != 0)
         {
-            ballRigidbody2D.linearVelocity *= 1.06f;
+            ballRigidbody2D.linearVelocity = new Vector2(ballRigidbody2D.linearVelocity.normalized.x * MINBALLSPEED, ballRigidbody2D.linearVelocity.normalized.y * MINBALLSPEED);
+            //normalized is just direction
+            //linearVelocity is direction AND magnitude (speed)
         }
-        
+        if (GetCurrentSpeed() > MAXBALLSPEED)
+        {
+            ballRigidbody2D.linearVelocity = new Vector2(ballRigidbody2D.linearVelocity.normalized.x * MAXBALLSPEED, ballRigidbody2D.linearVelocity.normalized.y * MINBALLSPEED);
+        }
         if (ballSpriteRenderer.color == Color.clear)
         {
             ballSpriteRenderer.color = Color.white;
         }
+        Debug.Log(GetCurrentSpeed());
     }
     private void OnCollisionEnter2D(Collision2D collision2D)
     {
