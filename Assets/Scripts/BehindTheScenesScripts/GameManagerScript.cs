@@ -42,6 +42,7 @@ public class GameManagerScript : MonoBehaviour
         PlayerScript.OnUpdatePlayerScoreOrHealth += UpdatePlayerUI;
         PlayerScript.OnDie += PlayerDies;
         BossLevelButtonScript.OnStartLevel += NEWGAME;
+        BossScript.OnGameHasBeenWon += GameOver;
     }
     void Start()
     {
@@ -108,6 +109,7 @@ public class GameManagerScript : MonoBehaviour
     private void OnDisable()
     {
         GameObject.FindGameObjectWithTag("EndGameCanvasTag").GetComponent<EndGameCanvasScript>().OnGetPlayerScore -= ReturnFinalPlayerScores;
+        BossScript.OnGameHasBeenWon -= GameOver;
     }
     private void PlayerDies(GameObject playerThatDied)
     {
@@ -119,6 +121,7 @@ public class GameManagerScript : MonoBehaviour
     }
     private void GameOver(WinCondition winOrLose)
     {
+        Debug.Log($"GameOver! {winOrLose}");
         if (canRunGameOver)
         {
             OnGameOver.Invoke(winOrLose);

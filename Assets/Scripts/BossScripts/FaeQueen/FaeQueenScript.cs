@@ -38,6 +38,7 @@ public class FaeQueenScript : BossScript
     protected override void Die()
     {
         OnGameHasBeenWon?.Invoke(GameManagerScript.WinCondition.WIN);
+        Destroy(gameObject);
     }
     protected override void UpdateBehavior()
     {
