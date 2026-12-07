@@ -1,0 +1,111 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &2694004129205513107
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1766746204797052821, guid: a47fbbd368664a64d9b10f3cb37e01c5, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1766746204797052821, guid: a47fbbd368664a64d9b10f3cb37e01c5, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1766746204797052821, guid: a47fbbd368664a64d9b10f3cb37e01c5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 3.41
+      objectReference: {fileID: 0}
+    - target: {fileID: 1766746204797052821, guid: a47fbbd368664a64d9b10f3cb37e01c5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -9.51
+      objectReference: {fileID: 0}
+    - target: {fileID: 1766746204797052821, guid: a47fbbd368664a64d9b10f3cb37e01c5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1766746204797052821, guid: a47fbbd368664a64d9b10f3cb37e01c5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1766746204797052821, guid: a47fbbd368664a64d9b10f3cb37e01c5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1766746204797052821, guid: a47fbbd368664a64d9b10f3cb37e01c5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1766746204797052821, guid: a47fbbd368664a64d9b10f3cb37e01c5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1766746204797052821, guid: a47fbbd368664a64d9b10f3cb37e01c5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1766746204797052821, guid: a47fbbd368664a64d9b10f3cb37e01c5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1766746204797052821, guid: a47fbbd368664a64d9b10f3cb37e01c5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2646622573167158328, guid: a47fbbd368664a64d9b10f3cb37e01c5, type: 3}
+      propertyPath: m_Size.x
+      value: 4.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 2646622573167158328, guid: a47fbbd368664a64d9b10f3cb37e01c5, type: 3}
+      propertyPath: m_Size.y
+      value: 2.43
+      objectReference: {fileID: 0}
+    - target: {fileID: 2646622573167158328, guid: a47fbbd368664a64d9b10f3cb37e01c5, type: 3}
+      propertyPath: m_Direction
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2646622573167158328, guid: a47fbbd368664a64d9b10f3cb37e01c5, type: 3}
+      propertyPath: m_IsTrigger
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3672827874713401973, guid: a47fbbd368664a64d9b10f3cb37e01c5, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 8957324059118975939, guid: a5edba5468a87414e9097204130e32ce, type: 3}
+    - target: {fileID: 3711263080808613771, guid: a47fbbd368664a64d9b10f3cb37e01c5, type: 3}
+      propertyPath: m_Name
+      value: Beef Powerup Variant
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 5633195209020524752, guid: a47fbbd368664a64d9b10f3cb37e01c5, type: 3}
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3711263080808613771, guid: a47fbbd368664a64d9b10f3cb37e01c5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5246700042975987572}
+  m_SourcePrefab: {fileID: 100100000, guid: a47fbbd368664a64d9b10f3cb37e01c5, type: 3}
+--- !u!1 &1648889625053522968 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3711263080808613771, guid: a47fbbd368664a64d9b10f3cb37e01c5, type: 3}
+  m_PrefabInstance: {fileID: 2694004129205513107}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5246700042975987572
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1648889625053522968}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7abdbc6cb7a4214399878a6e876a135, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
+  thisPowerupDuration: 5
+  thisPowerupDamageBoost: 2
+  thisPowerupSpeed: 1
