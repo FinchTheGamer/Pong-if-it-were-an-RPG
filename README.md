@@ -13,7 +13,7 @@ I used the Unity game engine to construct this project, using the C# programming
 
 ## Picture:
 
-<img width="957" height="577" alt="Screenshot 2026-11-29 200649" src="https://github.com/user-attachments/assets/dfe358a2-f432-46a9-af4a-a445fc7ed806" />
+<img width="960" height="602" alt="Screenshot 2026-12-06 195243" src="https://github.com/user-attachments/assets/5f3dd4a4-22a5-49d3-95d3-da68ff7f3a04" />
 
 ## Game:
 
@@ -23,6 +23,7 @@ Click the Play! Button to start the game! Player 1, the blue paddle, may move wi
 
  - You can now kill the boss. Congrats! Win! It'll be cool!
  - The winner is not currently declared by the UI.
+ - Yes, health is intended to go negative. This is because it'd be unclear who the winner would be between one player that died to a double damage attack and another that died to singular damage
 
 ## Note 1:
  - This project mixes American and British spellings. I'm not personally a Briton, but I find they spell a lot of things cooler: "armour", "colour", "traveller". I am aware Commonwealth English exists, but a majority of people would understand "British English" over "Commonwealth English". 
