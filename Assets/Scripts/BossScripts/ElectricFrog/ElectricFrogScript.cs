@@ -31,7 +31,7 @@ public class ElectricFrogScript : BossScript
         UpdateBehavior();
     }
     protected override void UpdateBehavior()
-    {
+    { 
         MovementBehavior();
         if (canBeginBattle)
         {
