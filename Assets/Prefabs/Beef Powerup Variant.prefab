@@ -10,11 +10,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1766746204797052821, guid: a47fbbd368664a64d9b10f3cb37e01c5, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1766746204797052821, guid: a47fbbd368664a64d9b10f3cb37e01c5, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1766746204797052821, guid: a47fbbd368664a64d9b10f3cb37e01c5, type: 3}
       propertyPath: m_LocalPosition.x
@@ -58,11 +58,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2646622573167158328, guid: a47fbbd368664a64d9b10f3cb37e01c5, type: 3}
       propertyPath: m_Size.x
-      value: 4.6
+      value: 0.90625
       objectReference: {fileID: 0}
     - target: {fileID: 2646622573167158328, guid: a47fbbd368664a64d9b10f3cb37e01c5, type: 3}
       propertyPath: m_Size.y
-      value: 2.43
+      value: 0.53125
       objectReference: {fileID: 0}
     - target: {fileID: 2646622573167158328, guid: a47fbbd368664a64d9b10f3cb37e01c5, type: 3}
       propertyPath: m_Direction
@@ -73,9 +73,17 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3672827874713401973, guid: a47fbbd368664a64d9b10f3cb37e01c5, type: 3}
+      propertyPath: m_Size.x
+      value: 0.90625
+      objectReference: {fileID: 0}
+    - target: {fileID: 3672827874713401973, guid: a47fbbd368664a64d9b10f3cb37e01c5, type: 3}
+      propertyPath: m_Size.y
+      value: 0.53125
+      objectReference: {fileID: 0}
+    - target: {fileID: 3672827874713401973, guid: a47fbbd368664a64d9b10f3cb37e01c5, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 8957324059118975939, guid: a5edba5468a87414e9097204130e32ce, type: 3}
+      objectReference: {fileID: 6282751622250221668, guid: b5aa4916c0b57b24a8a1b4c0392c469e, type: 3}
     - target: {fileID: 3711263080808613771, guid: a47fbbd368664a64d9b10f3cb37e01c5, type: 3}
       propertyPath: m_Name
       value: Beef Powerup Variant

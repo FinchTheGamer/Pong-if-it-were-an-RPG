@@ -12,6 +12,8 @@ public class PowerupScript : MonoBehaviour
     private float sine;
     float maxAngle = 10; // degrees of course
     float wiggleSpeed = 0.5f;
+
+    const float SINESIZECONTROL = 3;
     private Vector2 ORIGINALSCALE;
     private const float SCALEMINIMUM = 0.5f; //gotta tweak this to make it feel right
    // now that there is a limit, we can make powerups grow (maybe wiggle a lil)
@@ -24,7 +26,7 @@ public class PowerupScript : MonoBehaviour
     private void FixedUpdate()
     {
         //woah fixedupdate
-        sine = Mathf.Sin(Time.time)/2;
+        sine = Mathf.Sin(Time.time)/SINESIZECONTROL;
         //can it wiggle wiggle?
         transform.rotation = Quaternion.Euler(0,0,Mathf.Sin(Time.time * wiggleSpeed) * maxAngle);
         transform.localScale = new Vector2(Mathf.Abs(sine * ORIGINALSCALE.x) + SCALEMINIMUM, Mathf.Abs(sine * ORIGINALSCALE.y) + SCALEMINIMUM); //but now it is shrinking into infinity
