@@ -52,7 +52,7 @@ public class ProjectileScript : MonoBehaviour
         yield return new WaitForSeconds(lifespan); //who knows? might make this a fully-fledged part of projectile script
         Destroy(gameObject); //die
     }
-    protected void Flip(int dir)
+    protected virtual void Flip(int dir)
     {
         spriteRenderer.flipX = !(dir == 1); //so if dir is 1, it'll be true, and if dir is -1, it'll be false
     }

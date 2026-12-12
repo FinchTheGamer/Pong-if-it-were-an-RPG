@@ -27,7 +27,7 @@ public class BallScript : MonoBehaviour
         //normalized is REALLY helpful for getting direction, actually
         //the ball isn't working! its getting glued! it refuses to bounce!
         //its something wrong when get current speed is 0
-        Debug.Log($" Ball current speed: {ballRigidbody2D.linearVelocity} Is in lobby: {isInLobby}");
+
         if(GetCurrentSpeed() < MINBALLSPEED && isInLobby != true)
         {
             ballRigidbody2D.linearVelocity = new Vector2(ballRigidbody2D.linearVelocity.normalized.x * MINBALLSPEED, ballRigidbody2D.linearVelocity.normalized.y * MINBALLSPEED);
