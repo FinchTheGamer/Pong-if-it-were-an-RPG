@@ -24,7 +24,6 @@ public class FaeQueenScript : BossScript
     void Update()
     {
         UpdateBehavior();
-        Debug.Log($"Health: {EnemyHealth}; BaseHealth: {BASEENEMYHEALTH}");
     }
     protected override void Die()
     {

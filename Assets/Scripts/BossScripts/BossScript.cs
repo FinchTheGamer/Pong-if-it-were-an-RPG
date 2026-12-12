@@ -111,7 +111,7 @@ public class BossScript : MonoBehaviour
     }
     protected void TurnAround()
     {
-        Debug.Log("Turn around!");
+
         enemyDirection *= -1;
         enemySpriteRenderer.flipX = !enemySpriteRenderer.flipX; //so it'll flip!
     }

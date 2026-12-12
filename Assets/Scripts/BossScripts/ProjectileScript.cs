@@ -45,6 +45,7 @@ public class ProjectileScript : MonoBehaviour
     public virtual void OnBirth(int direction) //my own custom birth that can take stuff
     {
         StartBehavior();
+        Debug.Log($"{spriteRenderer}");
         speed *= direction;
         Flip(direction);
     }
@@ -55,7 +56,8 @@ public class ProjectileScript : MonoBehaviour
     }
     protected virtual void Flip(int dir)
     {
-        spriteRenderer.flipX = !(dir == 1); //so if dir is 1, it'll be true, and if dir is -1, it'll be false
+        Debug.Log($"spriteRenderer = {spriteRenderer}; dir = {dir} !(dir == 1) = {!(dir == 1)}");
+        spriteRenderer.flipX = !(dir == 1); //so if dir is 1, it'll be true, and if dir is -1, it'll be false`
     }
     protected virtual void CollisionBehavior(Collision2D collision)
     {
