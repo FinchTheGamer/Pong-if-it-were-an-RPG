@@ -11,7 +11,7 @@ PrefabInstance:
     - target: {fileID: 2897815166530988066, guid: 09790bd8438e51940bd3d5105566a799, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: -5362933481149170926, guid: deff5a0cd39fec5469695f767de3ea4e, type: 3}
+      objectReference: {fileID: 1509624945621870091, guid: 2139c3e3e87ea6342ad8b8e2805ecedb, type: 3}
     - target: {fileID: 5130362201573671212, guid: 09790bd8438e51940bd3d5105566a799, type: 3}
       propertyPath: m_Name
       value: Fae Queen Variant
