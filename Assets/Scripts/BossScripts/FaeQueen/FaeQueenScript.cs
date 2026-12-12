@@ -9,7 +9,7 @@ public class FaeQueenScript : BossScript
     {
         yield return new WaitForSeconds(1);
         transform.localScale = new Vector3(1, 1);
-        StartCoroutine(SpinAround());
+        StartCoroutine(SpinAround(360));
         yield return new WaitForSeconds(1);
         transform.localScale = new Vector3(0.5f, 0.5f);
         canBeginBattle = true;

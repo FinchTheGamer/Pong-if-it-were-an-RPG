@@ -33,14 +33,18 @@ public class ElectricFrogScript : BossScript
     protected override void UpdateBehavior()
     {
         MovementBehavior();
-        if (transform.position.x != 0)
+        if (canBeginBattle)
         {
-            StartCoroutine(ReturnToCenter());
+            if (transform.position.x != 0)
+            {
+                StartCoroutine(ReturnToCenter());
+            }
+            else
+            {
+                StopCoroutine(ReturnToCenter());
+            }
         }
-        else
-        {
-            StopCoroutine(ReturnToCenter());
-        }
+        
     }
     protected override void MovementBehavior()
     {
@@ -48,11 +52,24 @@ public class ElectricFrogScript : BossScript
     }
     protected override IEnumerator Taunt()
     {
+        StartCoroutine(SpinAround(360));
         yield return new WaitForSeconds(1);
-        transform.localScale = new Vector3(1, 1);
+        StartCoroutine(SpinAround(360));
+        transform.position = new Vector2(-3, 2);
         yield return new WaitForSeconds(1);
-        transform.localScale = new Vector2(0.5f, 0.5f);
+        StartCoroutine(SpinAround(360));
+        transform.position = new Vector2(3, -2);
+        yield return new WaitForSeconds(1);
+        StartCoroutine(SpinAround(360));
+        transform.position = new Vector2(-3, -2);
+        yield return new WaitForSeconds(1);
+        StartCoroutine(SpinAround(360));
+        transform.position = new Vector2(3, 2);
+        yield return new WaitForSeconds(1);
+        StartCoroutine(SpinAround(360));
+        transform.position = Vector2.zero;
         canBeginBattle = true;
         //we need a good one...
     }
+    
 }

@@ -78,10 +78,10 @@ public class BossScript : MonoBehaviour
     {
         UpdateBehavior();
     }
-    protected IEnumerator SpinAround()
+    protected IEnumerator SpinAround(int totalDegrees)
     {
         //we are going to, shocker, spin around
-        for (int i = 0; i <= 360; i++)
+        for (int i = 0; i <= totalDegrees; i++)
         {
             transform.rotation = Quaternion.Euler(0, 0, i);
             yield return null;
@@ -220,11 +220,15 @@ public class BossScript : MonoBehaviour
     }
     private void OnCollisionEnter2D(Collision2D collision)
     {
+        BossCollisionBehavior(collision);
+    }
+    protected void BossCollisionBehavior(Collision2D collision)
+    {
         TurnAround();
         if (collision.gameObject.CompareTag("BallTag"))
         {
             OnDamage(collision.gameObject.GetComponent<BallScript>().BallDamage, collision.gameObject.GetComponent<BallScript>().playerWhoWasLastHit);
-            OnSpeedUpBall?.Invoke(ballSpeedIncrease);
+            OnSpeedUpBall.Invoke(ballSpeedIncrease);
         }
     }
     [ContextMenu("TriggerSecondPhase")]protected void DamageToSecondPhase()
