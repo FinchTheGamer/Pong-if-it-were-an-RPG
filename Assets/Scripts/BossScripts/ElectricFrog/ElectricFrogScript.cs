@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class ElectricFrogScript : BossScript
@@ -44,5 +45,14 @@ public class ElectricFrogScript : BossScript
     protected override void MovementBehavior()
     {
         enemyRigidbody2D.linearVelocityY = enemySpeed * enemyDirection; //why not a movement?
+    }
+    protected override IEnumerator Taunt()
+    {
+        yield return new WaitForSeconds(1);
+        transform.localScale = new Vector3(1, 1);
+        yield return new WaitForSeconds(1);
+        transform.localScale = new Vector2(0.5f, 0.5f);
+        canBeginBattle = true;
+        //we need a good one...
     }
 }

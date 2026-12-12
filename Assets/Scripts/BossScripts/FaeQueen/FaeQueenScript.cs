@@ -14,16 +14,7 @@ public class FaeQueenScript : BossScript
         transform.localScale = new Vector3(0.5f, 0.5f);
         canBeginBattle = true;
     }
-    private IEnumerator SpinAround()
-    {
-        //we are going to, shocker, spin around
-        for (int i = 0; i <= 360; i++)
-        {
-            transform.rotation = Quaternion.Euler(0,0, i);
-            yield return null;
-        }
-        
-    }
+
     void Start()
     {
         StartBehavior();

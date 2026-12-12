@@ -78,6 +78,15 @@ public class BossScript : MonoBehaviour
     {
         UpdateBehavior();
     }
+    protected IEnumerator SpinAround()
+    {
+        //we are going to, shocker, spin around
+        for (int i = 0; i <= 360; i++)
+        {
+            transform.rotation = Quaternion.Euler(0, 0, i);
+            yield return null;
+        }
+    }
     protected virtual void UpdateBehavior()
     {
         MovementBehavior();
