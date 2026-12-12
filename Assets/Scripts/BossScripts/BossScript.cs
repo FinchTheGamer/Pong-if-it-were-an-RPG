@@ -80,7 +80,7 @@ public class BossScript : MonoBehaviour
     }
     protected virtual void UpdateBehavior()
     {
-        enemyRigidbody2D.linearVelocityY = enemySpeed * enemyDirection;
+        MovementBehavior();
         if (transform.position.x != 0)
         {
             StartCoroutine(ReturnToCenter()); //expensive?
@@ -89,6 +89,10 @@ public class BossScript : MonoBehaviour
         {
             StopCoroutine(ReturnToCenter());
         }
+    }
+    protected virtual void MovementBehavior()
+    {
+        enemyRigidbody2D.linearVelocityY = enemySpeed * enemyDirection;
     }
     protected virtual void ConnectReferences() //why make this virtual? I have a spidey sense
     {
