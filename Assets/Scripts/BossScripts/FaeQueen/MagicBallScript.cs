@@ -17,6 +17,7 @@ public class MagicBallScript : ProjectileScript
     protected override void StartBehavior()
     {
         rigidbody2D = gameObject.GetComponent<Rigidbody2D>();
+        spriteRenderer = gameObject.GetComponent<SpriteRenderer>();
         speed = 3;
         lifespan = 6f;
         StartCoroutine(lifespanCountdown());

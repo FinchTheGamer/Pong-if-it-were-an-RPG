@@ -4,7 +4,7 @@ using UnityEngine;
 public class BoomerangScript : ProjectileScript
 {
     private int distanceFromBirthThisProjectileReboundsAt = 3;
-    private SpriteRenderer spriteRenderer;
+
     private int currentDirection = 1;
     private Vector2 birthPosition;
     void Start()

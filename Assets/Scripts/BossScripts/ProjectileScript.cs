@@ -5,7 +5,7 @@ using System.Collections;
 public class ProjectileScript : MonoBehaviour
 {
     protected Rigidbody2D rigidbody2D;
-    [SerializeField] private SpriteRenderer spriteRenderer;
+    protected SpriteRenderer spriteRenderer;
     protected int DAMAGE = 2; //temp
     protected int speed = 5;
     protected float lifespan = 6f;
@@ -20,6 +20,7 @@ public class ProjectileScript : MonoBehaviour
     protected virtual void StartBehavior()
     {
         rigidbody2D = gameObject.GetComponent<Rigidbody2D>();
+        spriteRenderer = gameObject.GetComponent<SpriteRenderer>();
     }
     private void Update()
     {

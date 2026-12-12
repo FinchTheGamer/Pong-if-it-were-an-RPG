@@ -6,7 +6,7 @@ public class MagicRayScript : ProjectileScript
 {
     private float telegraphDuration  = 1f;
     private bool canDamage = false;
-    private SpriteRenderer spriteRenderer;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
