@@ -83,7 +83,7 @@ public class ElectricFrogScript : BossScript
 
             enemyRigidbody2D.linearVelocity = Vector2.zero;
             transform.position = new Vector2(Mathf.Cos(temp * Mathf.Deg2Rad), Mathf.Sin(temp * Mathf.Deg2Rad)) * HOPDISTANCE; //vector means direction and magnitude, but what do the cosine and sine have to do with that?
-
+            enemyDirection *= -1;
 
         }
 

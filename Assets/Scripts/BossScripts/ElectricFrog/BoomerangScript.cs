@@ -59,13 +59,16 @@ public class BoomerangScript : ProjectileScript
     protected override void BeFired()
     {
         rigidbody2D.linearVelocityX = speed; //we are going to have to mod the fire...
+        //when direction is -1, it does flip... but it keeps heading in its direction
         Debug.Log($"speed:{speed} linearVelocityX:{rigidbody2D.linearVelocityX} direction:{currentDirection}");
     }
     protected override void Flip(int dir)
     {
+
         spriteRenderer.flipX = !(dir == 1);
         currentDirection = dir;
-        speed *= currentDirection;
+ 
+        speed = speed * -1; //silly me! I was multiplying by direction instead of just flipping
     }
     void Update()
     {
