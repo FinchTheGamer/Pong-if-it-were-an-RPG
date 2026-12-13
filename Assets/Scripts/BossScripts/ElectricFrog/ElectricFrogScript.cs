@@ -3,13 +3,14 @@ using UnityEngine;
 
 public class ElectricFrogScript : BossScript
 {
+    [SerializeField] GameObject telegraphShadow;
     private float distanceFromRandomSpot;
     private int HOPDISTANCE = 3;
     private Quaternion newRotation;
     private float x, y;
     void Start()
     {
-        StartBehavior();
+        StartBehavior(); //what if it could telegraph??
     }
     protected override void StartBehavior()
     {
@@ -67,12 +68,16 @@ public class ElectricFrogScript : BossScript
             var temp = Mathf.Atan2(y, x) * Mathf.Rad2Deg;
             newRotation = Quaternion.Euler(0, 0, (temp));
             transform.rotation = newRotation; //Mathf.Rad2Deg
-            //what does Atan2 do?
-            // get the distance between us
-            //this was hard... but we did it!
+                                              //what does Atan2 do?
+                                              // get the distance between us
+                                              //this was hard... but we did it!
+            telegraphShadow.transform.rotation = newRotation;
+            telegraphShadow.transform.position = new Vector2(Mathf.Cos(temp * Mathf.Deg2Rad), Mathf.Sin(temp * Mathf.Deg2Rad)) * HOPDISTANCE;
+            telegraphShadow.GetComponent<SpriteRenderer>().enabled = true;
             yield return new WaitForSeconds(2);
 
             enemyRigidbody2D.linearVelocity = Vector2.zero;
+            telegraphShadow.GetComponent<SpriteRenderer>().enabled = false;
             transform.position = new Vector2(Mathf.Cos(temp * Mathf.Deg2Rad), Mathf.Sin(temp * Mathf.Deg2Rad)) * HOPDISTANCE; //vector means direction and magnitude, but what do the cosine and sine have to do with that?
             enemyDirection *= -1;
 
