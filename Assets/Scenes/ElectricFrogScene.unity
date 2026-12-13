@@ -1156,63 +1156,6 @@ Transform:
   - {fileID: 1023605643}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &1982388032
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 1792325442207292740, guid: 8473a1a6c09371842991522dd55d0de1, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -2.987176
-      objectReference: {fileID: 0}
-    - target: {fileID: 1792325442207292740, guid: 8473a1a6c09371842991522dd55d0de1, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -1.3017395
-      objectReference: {fileID: 0}
-    - target: {fileID: 1792325442207292740, guid: 8473a1a6c09371842991522dd55d0de1, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1792325442207292740, guid: 8473a1a6c09371842991522dd55d0de1, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1792325442207292740, guid: 8473a1a6c09371842991522dd55d0de1, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1792325442207292740, guid: 8473a1a6c09371842991522dd55d0de1, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1792325442207292740, guid: 8473a1a6c09371842991522dd55d0de1, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1792325442207292740, guid: 8473a1a6c09371842991522dd55d0de1, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1792325442207292740, guid: 8473a1a6c09371842991522dd55d0de1, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1792325442207292740, guid: 8473a1a6c09371842991522dd55d0de1, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1984700481499381675, guid: 8473a1a6c09371842991522dd55d0de1, type: 3}
-      propertyPath: m_Name
-      value: Electroball Variant
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 8473a1a6c09371842991522dd55d0de1, type: 3}
 --- !u!1 &2109350375
 GameObject:
   m_ObjectHideFlags: 0
@@ -1567,6 +1510,7 @@ MonoBehaviour:
   myProjectiles:
   - {fileID: 4532300656074006512, guid: 3599d0c697b6e1243a0e6f7882b40d62, type: 3}
   - {fileID: 1984700481499381675, guid: 8473a1a6c09371842991522dd55d0de1, type: 3}
+  - {fileID: 8914463650177397118, guid: 50c1a5347dd768b4cb871d0e23c7b614, type: 3}
   telegraphShadow: {fileID: 701078527}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
@@ -1580,4 +1524,3 @@ SceneRoots:
   - {fileID: 4792699783810017306}
   - {fileID: 701078528}
   - {fileID: 4803917418932852680}
-  - {fileID: 1982388032}

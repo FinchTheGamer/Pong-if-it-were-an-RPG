@@ -4,7 +4,7 @@ public class ElectroballScript : ProjectileScript
 {
     float sin;
     Vector2 originalScale;
-    float minimumScaleXorY = 4;
+    float minimumScaleXorY = 2;
     void Start()
     {
         StartBehavior();
