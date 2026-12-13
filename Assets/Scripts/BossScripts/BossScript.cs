@@ -12,7 +12,7 @@ public class BossScript : MonoBehaviour
     protected Color enemyOriginalColor;
     protected int scoreThisEnemyBestows = 100;
     //This ^ is score PER HIT
-
+    protected int lastPhase;
     protected Vector2 enemySpawnLocation = new Vector2(0, 3);
     protected bool canBeginBattle = false;
 

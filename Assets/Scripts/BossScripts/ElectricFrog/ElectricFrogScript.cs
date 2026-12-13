@@ -15,10 +15,11 @@ public class ElectricFrogScript : BossScript
     {
         enemySpawnLocation = GenerateRandomSpawnLocation();
         WHEREMYPROJECTILESSPAWN = new Vector2(2, 0);
-        BASEENEMYHEALTH = EnemyHealth;
+        
         transform.position = enemySpawnLocation;
         attackCooldownDuration = 3;
-        EnemyHealth = 9;
+        EnemyHealth = 18;
+        BASEENEMYHEALTH = EnemyHealth;
         ConnectReferences();
         StartCoroutine(Taunt());
         CurrentPhase = 1;
@@ -40,18 +41,7 @@ public class ElectricFrogScript : BossScript
     protected override void UpdateBehavior()
     { 
         
-        if (canBeginBattle)
-        {
-            //MovementBehavior();
-            if (transform.position.x != 0)
-            {
-                StartCoroutine(ReturnToCenter());
-            }
-            else
-            {
-                StopCoroutine(ReturnToCenter());
-            }
-        }
+        
         
     }
     protected override void MovementBehavior()
@@ -113,8 +103,10 @@ public class ElectricFrogScript : BossScript
     }
     protected override void ChangePhase(int newPhase)
     {
+        lastPhase = CurrentPhase;
         CurrentPhase = newPhase;
         StartCoroutine(PhaseChangeAnimation(CurrentPhase));
+
     }
     protected override IEnumerator PhaseChangeAnimation(int phase)
     {
@@ -125,7 +117,7 @@ public class ElectricFrogScript : BossScript
                 yield return new WaitForSeconds(1.0f);
                 break;
             case 2:
-                var animationBeginPosition = transform.position;
+                Vector2 animationBeginPosition = transform.position;
                 for (int i = 0; i < 10; i++)
                 {
                     if (i % 2 == 0) //checks if even
@@ -137,7 +129,10 @@ public class ElectricFrogScript : BossScript
                         transform.position = new Vector2(animationBeginPosition.x - 1, transform.position.y);
                     }
                     yield return new WaitForSeconds(0.3f);
+                    
+                    
                 }
+                StartCoroutine(SpinAround(360));
                 break;
         }
     }
@@ -159,26 +154,44 @@ public class ElectricFrogScript : BossScript
     }
     protected override void CheckPhase(int damage, GameObject player)
     {
+        //this CheckPhase is built around the idea that the Electric Frog has 18 health
         if (EnemyHealth <= 0)
         {
             BestowScore(player, damage * 2);
             Die();
         }
-        else if ((EnemyHealth <= (BASEENEMYHEALTH / 2)))
+        else if (lastPhase != CurrentPhase)
         {
-            if (EnemyHealth <= (BASEENEMYHEALTH / 3))
+            if ((EnemyHealth <= (BASEENEMYHEALTH * 0.6)))
             {
-                Debug.Log("Third Phase");
-                BestowScore(player, damage);
-                ChangePhase(3);
-            }
-            else
-            {
-                Debug.Log("Second Phase");
-                BestowScore(player, damage);
-                ChangePhase(2);
+                if (EnemyHealth <= (BASEENEMYHEALTH * 0.3))
+                {
+                    Debug.Log("Third Phase");
+                    BestowScore(player, damage);
+                    ChangePhase(3);
+                }
+                else
+                {
+                    Debug.Log("Second Phase");
+                    BestowScore(player, damage);
+                    ChangePhase(2);
+                }
             }
         } 
     }
     //not quite sure we need our own CheckPhase, actually
+    protected override IEnumerator AttackCycle(int phase)
+    {
+        while (shouldAttack)
+        {
+            if (canBeginBattle)
+            {
+                ShootProjectile(myProjectiles[phase - 1], new Vector2(WHEREMYPROJECTILESSPAWN.x * enemyDirection, WHEREMYPROJECTILESSPAWN.y + transform.position.y));
+            }
+
+            yield return new WaitForSeconds(attackCooldownDuration);
+        }
+        Debug.Log("Attack Cycle Ended!");
+
+    }
 }
