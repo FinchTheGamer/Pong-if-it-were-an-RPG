@@ -1223,6 +1223,14 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2673691786803385555, guid: 02a5c1ed900d6b044a90fc17f0adb2d6, type: 3}
+      propertyPath: powerupSpawned
+      value: 
+      objectReference: {fileID: 8772335737309814399, guid: 074cd2dda8cee704e8bf1bcee59bce08, type: 3}
+    - target: {fileID: 2673691786803385555, guid: 02a5c1ed900d6b044a90fc17f0adb2d6, type: 3}
+      propertyPath: maxPowerupsInScene
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2673691786803385555, guid: 02a5c1ed900d6b044a90fc17f0adb2d6, type: 3}
       propertyPath: cooldownBetweenPowerupSpawns
       value: 15
       objectReference: {fileID: 0}
@@ -1235,6 +1243,63 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 02a5c1ed900d6b044a90fc17f0adb2d6, type: 3}
+--- !u!1001 &4803917418932852680
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 5960558825059450465, guid: 074cd2dda8cee704e8bf1bcee59bce08, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 3.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 5960558825059450465, guid: 074cd2dda8cee704e8bf1bcee59bce08, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.95
+      objectReference: {fileID: 0}
+    - target: {fileID: 5960558825059450465, guid: 074cd2dda8cee704e8bf1bcee59bce08, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5960558825059450465, guid: 074cd2dda8cee704e8bf1bcee59bce08, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5960558825059450465, guid: 074cd2dda8cee704e8bf1bcee59bce08, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5960558825059450465, guid: 074cd2dda8cee704e8bf1bcee59bce08, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5960558825059450465, guid: 074cd2dda8cee704e8bf1bcee59bce08, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5960558825059450465, guid: 074cd2dda8cee704e8bf1bcee59bce08, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5960558825059450465, guid: 074cd2dda8cee704e8bf1bcee59bce08, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5960558825059450465, guid: 074cd2dda8cee704e8bf1bcee59bce08, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8772335737309814399, guid: 074cd2dda8cee704e8bf1bcee59bce08, type: 3}
+      propertyPath: m_Name
+      value: Health Powerup
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 074cd2dda8cee704e8bf1bcee59bce08, type: 3}
 --- !u!1001 &5797794609261188060
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1395,3 +1460,4 @@ SceneRoots:
   - {fileID: 2109350378}
   - {fileID: 4792699783810017306}
   - {fileID: 701078528}
+  - {fileID: 4803917418932852680}

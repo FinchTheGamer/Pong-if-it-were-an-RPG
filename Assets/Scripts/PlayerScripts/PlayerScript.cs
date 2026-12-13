@@ -46,6 +46,7 @@ public class PlayerScript : MonoBehaviour
 
         BossScript.OnBestowScore += AddOrSubtractToScore;
         GoalScript.OnDamagePlayer += AddOrSubtractToHealth;
+        HealthPowerup.OnPlayerGetHealthBoost += AddOrSubtractToHealth;
         transform.localScale = new Vector3(1.5f, 1, 1);
         if (playerID == 1)
         {
@@ -83,7 +84,7 @@ public class PlayerScript : MonoBehaviour
         
         if (who == gameObject)
         {
-            Debug.Log($"{gameObject.name} was damaged! By how much you ask? I believe by {howMuch}.");
+            Debug.Log($"{gameObject.name} was damaged/healed! By how much you ask? I believe by {howMuch} (if negative, damage; if positive, heal).");
             PlayerHealth += howMuch;
             OnUpdatePlayerScoreOrHealth.Invoke(gameObject, PlayerHealth, PlayerScore);
         }

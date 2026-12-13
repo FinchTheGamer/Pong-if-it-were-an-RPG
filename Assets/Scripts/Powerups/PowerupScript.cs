@@ -9,13 +9,13 @@ public class PowerupScript : MonoBehaviour
     [SerializeField] protected float thisPowerupDuration = 10f;
     [SerializeField] protected int thisPowerupDamageBoost = 0;
     [SerializeField] protected float thisPowerupSpeed = 1.5f;
-    private float sine;
-    float maxAngle = 10; // degrees of course
-    float wiggleSpeed = 0.5f;
+    protected float sine;
+    protected float maxAngle = 10; // degrees of course
+    protected float wiggleSpeed = 0.5f;
 
-    const float SINESIZECONTROL = 3;
-    private Vector2 ORIGINALSCALE;
-    private const float SCALEMINIMUM = 0.5f; //gotta tweak this to make it feel right
+    protected float SINESIZECONTROL = 3;
+    protected Vector2 ORIGINALSCALE;
+    protected const float SCALEMINIMUM = 0.5f; //gotta tweak this to make it feel right
    // now that there is a limit, we can make powerups grow (maybe wiggle a lil)
     void Start()
     {
