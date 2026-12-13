@@ -145,15 +145,15 @@ public class ElectricFrogScript : BossScript
     {
         EnemyHealth -= damage;
         StartCoroutine(DamageFlash());
-        if (EnemyHealth <= 0)
-        {
-            BestowScore(player, damage * 2);
-            Die();
-        }
-        else
-        {
-            BestowScore(player, damage);
-        }
+        //if (EnemyHealth <= 0)
+        //{
+        //    BestowScore(player, damage * 2);
+        //    Die();
+        //}
+        //else
+        //{
+        //    BestowScore(player, damage);
+        //}
         CheckPhase(damage, player);
 
     }
@@ -163,7 +163,8 @@ public class ElectricFrogScript : BossScript
         if (EnemyHealth <= 0)
         {
             BestowScore(player, damage * 2);
-            Die();
+            StopAllCoroutines();
+            StartCoroutine(BeginDeath());
         }
         else if (lastPhase != CurrentPhase)
         {
@@ -200,5 +201,19 @@ public class ElectricFrogScript : BossScript
         }
         Debug.Log("Attack Cycle Ended!");
 
+    }
+    protected IEnumerator BeginDeath()
+    {
+        
+        for (int j = 0; j < 3; j++)
+        {
+            for (int i = 0; i <= 360; i++)
+            {
+                transform.rotation = Quaternion.Euler(0, 0, i);
+                yield return null ;
+            }
+            yield return new WaitForSeconds(1);
+        }
+        Die();
     }
 }
