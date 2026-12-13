@@ -29,7 +29,7 @@ public class BoomerangScript : ProjectileScript
         StartBehavior();
         //speed *= direction;
         Flip(direction);
-        currentDirection = direction;
+        currentDirection = direction; //say this were negative 1 (-1)
     }
     protected override void StartBehavior()
     {

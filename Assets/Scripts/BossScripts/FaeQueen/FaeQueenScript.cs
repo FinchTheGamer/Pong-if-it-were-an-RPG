@@ -74,53 +74,11 @@ public class FaeQueenScript : BossScript
 
 
     }
-    protected virtual void CheckPhase(int damage, GameObject player)
+
+    protected override void CheckPhase(int damage, GameObject player)
     {
-        if (EnemyHealth <= 0)
-        {
-            BestowScore(player, damage * 2);
-            Die();
-        }
-        else if ((EnemyHealth <= (BASEENEMYHEALTH / 2)))
-        {
-            if (EnemyHealth <= (BASEENEMYHEALTH / 3))
-            {
-                Debug.Log("Third Phase");
-                BestowScore(player, damage);
-                ChangePhase(3);
-            }
-            else
-            {
-                Debug.Log("Second Phase");
-                BestowScore(player, damage);
-                ChangePhase(2);
-            }
-        } //time for overload...
+        base.CheckPhase(damage, player);
     }
-    protected virtual void CheckPhase(int damage) //this overload doesn't award score
-    {
-        if (EnemyHealth <= 0)
-        {
-            Die();
-        }
-        else if ((EnemyHealth <= (BASEENEMYHEALTH / 2)))
-        {
-            if (EnemyHealth <= (BASEENEMYHEALTH / 3))
-            {
-                Debug.Log("Third Phase");
-
-                ChangePhase(3);
-            }
-            else
-            {
-                Debug.Log("Second Phase");
-
-                ChangePhase(2);
-            }
-        }
-
-    }
-
     protected override void ShootProjectile(GameObject projectile, Vector2 at)
     {
             GameObject newProjectile = Instantiate(projectile, at, Quaternion.identity);

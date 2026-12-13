@@ -235,4 +235,50 @@ public class BossScript : MonoBehaviour
     {
         OnDamage(BASEENEMYHEALTH/2, GameObject.FindGameObjectsWithTag("Player")[0]);
     }
+    protected virtual void CheckPhase(int damage, GameObject player)
+    {
+        if (EnemyHealth <= 0)
+        {
+            BestowScore(player, damage * 2);
+            Die();
+        }
+        else if ((EnemyHealth <= (BASEENEMYHEALTH / 2)))
+        {
+            if (EnemyHealth <= (BASEENEMYHEALTH / 3))
+            {
+                Debug.Log("Third Phase");
+                BestowScore(player, damage);
+                ChangePhase(3);
+            }
+            else
+            {
+                Debug.Log("Second Phase");
+                BestowScore(player, damage);
+                ChangePhase(2);
+            }
+        } //time for overload...
+    }
+    protected virtual void CheckPhase(int damage) //this overload doesn't award score
+    {
+        if (EnemyHealth <= 0)
+        {
+            Die();
+        }
+        else if ((EnemyHealth <= (BASEENEMYHEALTH / 2)))
+        {
+            if (EnemyHealth <= (BASEENEMYHEALTH / 3))
+            {
+                Debug.Log("Third Phase");
+
+                ChangePhase(3);
+            }
+            else
+            {
+                Debug.Log("Second Phase");
+
+                ChangePhase(2);
+            }
+        }
+
+    }
 }

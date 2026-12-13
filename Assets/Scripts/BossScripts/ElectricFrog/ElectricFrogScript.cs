@@ -17,6 +17,7 @@ public class ElectricFrogScript : BossScript
         WHEREMYPROJECTILESSPAWN = new Vector2(2, 0);
         transform.position = enemySpawnLocation;
         attackCooldownDuration = 3;
+        EnemyHealth = 9;
         ConnectReferences();
         StartCoroutine(Taunt());
         CurrentPhase = 1;
@@ -109,5 +110,51 @@ public class ElectricFrogScript : BossScript
         StartCoroutine(BeginHopping());
         //we need a good one...
     }
-    
+    protected override void ChangePhase(int newPhase)
+    {
+        CurrentPhase = newPhase;
+        PhaseChangeAnimation(CurrentPhase);
+    }
+    protected override IEnumerator PhaseChangeAnimation(int phase)
+    {
+        switch (phase)
+        {
+            case 1:
+                StartCoroutine(SpinAround(360));
+                yield return new WaitForSeconds(1.0f);
+                break;
+            case 2:
+                var animationBeginPosition = transform.position;
+                for (int i = 0; i < 10; i++)
+                {
+                    if (i % 2 == 0) //checks if even
+                    {
+                        transform.position = new Vector2(animationBeginPosition.x + 1, transform.position.y);
+                    }
+                    else //checks if odd
+                    {
+                        transform.position = new Vector2(animationBeginPosition.x - 1, transform.position.y);
+                    }
+                    yield return new WaitForSeconds(0.3f);
+                }
+                break;
+        }
+    }
+    protected override void OnDamage(int damage, GameObject player)
+    {
+        EnemyHealth -= damage;
+        StartCoroutine(DamageFlash());
+        if (EnemyHealth <= 0)
+        {
+            BestowScore(player, damage * 2);
+            Die();
+        }
+        else
+        {
+            BestowScore(player, damage);
+        }
+
+
+    }
+
 }
