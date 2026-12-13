@@ -119,6 +119,7 @@ public class BossScript : MonoBehaviour
     {
         Debug.Log($"{gameObject.name} is dead!");
         OnGameHasBeenWon?.Invoke(GameManagerScript.WinCondition.WIN);
+        Destroy(gameObject);
     }
     protected virtual IEnumerator AttackCycle(int phase)
     {
@@ -168,15 +169,8 @@ public class BossScript : MonoBehaviour
     {
         EnemyHealth -= damage;
         StartCoroutine(DamageFlash());
-        if (EnemyHealth <= 0)
-        {
-            BestowScore(player, damage*2);
-            Die();
-        }
-        else
-        {
-            BestowScore(player, damage);
-        }
+
+        CheckPhase(damage, player);
 
         
     }

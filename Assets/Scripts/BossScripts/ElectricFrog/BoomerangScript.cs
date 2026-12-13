@@ -59,7 +59,7 @@ public class BoomerangScript : ProjectileScript
             reboundable = false;
         }
     }
-    protected override void BeFired()
+    protected override void BeFired() 
     {
         rigidbody2D.linearVelocityX = speed; //we are going to have to mod the fire...
         //when direction is -1, it does flip... but it keeps heading in its direction
