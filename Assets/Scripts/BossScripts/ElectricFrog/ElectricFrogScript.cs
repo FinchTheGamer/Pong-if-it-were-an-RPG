@@ -15,6 +15,7 @@ public class ElectricFrogScript : BossScript
     {
         enemySpawnLocation = GenerateRandomSpawnLocation();
         WHEREMYPROJECTILESSPAWN = new Vector2(2, 0);
+        BASEENEMYHEALTH = EnemyHealth;
         transform.position = enemySpawnLocation;
         attackCooldownDuration = 3;
         EnemyHealth = 9;
@@ -113,7 +114,7 @@ public class ElectricFrogScript : BossScript
     protected override void ChangePhase(int newPhase)
     {
         CurrentPhase = newPhase;
-        PhaseChangeAnimation(CurrentPhase);
+        StartCoroutine(PhaseChangeAnimation(CurrentPhase));
     }
     protected override IEnumerator PhaseChangeAnimation(int phase)
     {
@@ -153,8 +154,31 @@ public class ElectricFrogScript : BossScript
         {
             BestowScore(player, damage);
         }
-
+        CheckPhase(damage, player);
 
     }
-
+    protected override void CheckPhase(int damage, GameObject player)
+    {
+        if (EnemyHealth <= 0)
+        {
+            BestowScore(player, damage * 2);
+            Die();
+        }
+        else if ((EnemyHealth <= (BASEENEMYHEALTH / 2)))
+        {
+            if (EnemyHealth <= (BASEENEMYHEALTH / 3))
+            {
+                Debug.Log("Third Phase");
+                BestowScore(player, damage);
+                ChangePhase(3);
+            }
+            else
+            {
+                Debug.Log("Second Phase");
+                BestowScore(player, damage);
+                ChangePhase(2);
+            }
+        } 
+    }
+    //not quite sure we need our own CheckPhase, actually
 }
