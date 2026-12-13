@@ -76,6 +76,10 @@ PrefabInstance:
       propertyPath: m_Direction
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8009937801988431568, guid: b67d06968b918ee44a9a118cd314462d, type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 6200000, guid: f6d64b7f751bd65409fe5cafb6a67478, type: 2}
     m_RemovedComponents:
     - {fileID: 8098525041516208307, guid: b67d06968b918ee44a9a118cd314462d, type: 3}
     m_RemovedGameObjects: []
