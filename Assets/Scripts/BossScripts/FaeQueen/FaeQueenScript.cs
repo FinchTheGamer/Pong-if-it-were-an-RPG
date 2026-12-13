@@ -70,27 +70,54 @@ public class FaeQueenScript : BossScript
         EnemyHealth -= damage;
         StartCoroutine(DamageFlash());
         //all of the following if statement could probably be improved upon
+        CheckPhase(damage, player);
+
+
+    }
+    protected virtual void CheckPhase(int damage, GameObject player)
+    {
         if (EnemyHealth <= 0)
         {
             BestowScore(player, damage * 2);
             Die();
         }
-        else if ((EnemyHealth <= (BASEENEMYHEALTH/2)))
+        else if ((EnemyHealth <= (BASEENEMYHEALTH / 2)))
         {
-            if (EnemyHealth <= (BASEENEMYHEALTH/3))
+            if (EnemyHealth <= (BASEENEMYHEALTH / 3))
             {
                 Debug.Log("Third Phase");
                 BestowScore(player, damage);
                 ChangePhase(3);
             }
-            else 
+            else
             {
                 Debug.Log("Second Phase");
                 BestowScore(player, damage);
                 ChangePhase(2);
             }
+        } //time for overload...
+    }
+    protected virtual void CheckPhase(int damage) //this overload doesn't award score
+    {
+        if (EnemyHealth <= 0)
+        {
+            Die();
         }
+        else if ((EnemyHealth <= (BASEENEMYHEALTH / 2)))
+        {
+            if (EnemyHealth <= (BASEENEMYHEALTH / 3))
+            {
+                Debug.Log("Third Phase");
 
+                ChangePhase(3);
+            }
+            else
+            {
+                Debug.Log("Second Phase");
+
+                ChangePhase(2);
+            }
+        }
 
     }
 

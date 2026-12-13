@@ -16,6 +16,7 @@ public class ElectricFrogScript : BossScript
         enemySpawnLocation = GenerateRandomSpawnLocation();
         WHEREMYPROJECTILESSPAWN = new Vector2(2, 0);
         transform.position = enemySpawnLocation;
+        attackCooldownDuration = 3;
         ConnectReferences();
         StartCoroutine(Taunt());
         CurrentPhase = 1;
@@ -64,7 +65,7 @@ public class ElectricFrogScript : BossScript
         //how...
         while (true)
         {
-
+ 
             Vector2 randomSpotWithinRange = new Vector2(Random.Range(-6, 7), Random.Range(-4, 5));
             //d=sqrt( ((x2-x1)^2) + (y2-y1)^2) )
             x = randomSpotWithinRange.x - transform.position.x;

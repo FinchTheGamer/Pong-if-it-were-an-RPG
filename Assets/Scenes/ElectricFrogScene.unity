@@ -1383,6 +1383,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ElectricFrogScript
   myProjectiles:
   - {fileID: 4532300656074006512, guid: 3599d0c697b6e1243a0e6f7882b40d62, type: 3}
+  - {fileID: 1984700481499381675, guid: 8473a1a6c09371842991522dd55d0de1, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
