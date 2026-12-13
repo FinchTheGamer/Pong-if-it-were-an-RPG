@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Runtime.CompilerServices;
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
@@ -6,6 +7,7 @@ public class BoomerangScript : ProjectileScript
 {
     private float distanceFromBirthThisProjectileReboundsAt = 3.5f;
     private Collider2D collider2D;
+    private bool shallSpin = true;
     /*
      * there are two ways that this could be done: the object tracks where it was born and finds the distance from that,
      * or the object tracks how long it has gone and rebounds after a set limit of distance travelled
@@ -16,6 +18,7 @@ public class BoomerangScript : ProjectileScript
     void Start()
     {
         StartBehavior();
+        StartCoroutine(SpinAroundForever(5, 0.01f));
         spriteRenderer = gameObject.GetComponent<SpriteRenderer>();
         Debug.Log(spriteRenderer);
     }
@@ -60,7 +63,7 @@ public class BoomerangScript : ProjectileScript
     {
         rigidbody2D.linearVelocityX = speed; //we are going to have to mod the fire...
         //when direction is -1, it does flip... but it keeps heading in its direction
-        Debug.Log($"speed:{speed} linearVelocityX:{rigidbody2D.linearVelocityX} direction:{currentDirection}");
+
     }
     protected override void Flip(int dir)
     {
@@ -77,5 +80,13 @@ public class BoomerangScript : ProjectileScript
     private void FixedUpdate()
     {
         TryRebound();
+    }
+    private IEnumerator SpinAroundForever(int step, float interstepWait)
+    {
+        while (shallSpin)
+        {
+            transform.rotation = Quaternion.Euler(0,0, transform.rotation.eulerAngles.z + step);
+            yield return new WaitForSeconds(interstepWait);
+        }
     }
 }
