@@ -1,12 +1,18 @@
 using System.Runtime.CompilerServices;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
 public class BoomerangScript : ProjectileScript
 {
-    private int distanceFromBirthThisProjectileReboundsAt = 3;
-
+    private float distanceFromBirthThisProjectileReboundsAt = 3.5f;
+    private Collider2D collider2D;
+    /*
+     * there are two ways that this could be done: the object tracks where it was born and finds the distance from that,
+     * or the object tracks how long it has gone and rebounds after a set limit of distance travelled
+    */
     private int currentDirection = 1;
     private Vector2 birthPosition;
+    private bool reboundable = true;
     void Start()
     {
         StartBehavior();
@@ -21,13 +27,17 @@ public class BoomerangScript : ProjectileScript
     public override void OnBirth(int direction)
     {
         StartBehavior();
-        speed *= direction;
+        //speed *= direction;
         Flip(direction);
         currentDirection = direction;
     }
     protected override void StartBehavior()
     {
         rigidbody2D = gameObject.GetComponent<Rigidbody2D>();
+        spriteRenderer = gameObject.GetComponent<SpriteRenderer>();
+        collider2D = gameObject.GetComponent<Collider2D>();
+        collider2D.excludeLayers = LayerMask.GetMask("Boss"); //woah
+        
         birthPosition = transform.position;
     }
     private void TryRebound()
@@ -37,21 +47,25 @@ public class BoomerangScript : ProjectileScript
         //d=Root(x^2+y^2)
         float distanceX = Mathf.Abs(birthPosition.x - transform.position.x);
         float distanceY = Mathf.Abs(birthPosition.y - transform.position.y);
-        Debug.Log($"X: {distanceX} Y: {distanceY} Distance: {Mathf.Sqrt((distanceX * distanceX) + (distanceY * distanceY))}");
-        if ( Mathf.Sqrt((distanceX * distanceX)+(distanceY * distanceY)) >= distanceFromBirthThisProjectileReboundsAt)
+        if ( Mathf.Sqrt((distanceX * distanceX)+(distanceY * distanceY)) >= distanceFromBirthThisProjectileReboundsAt && reboundable)
+            //there is some hidden bug here where the positive is failing
         {
-            Debug.Log("Rebound!");
-            Flip(currentDirection);
+            Debug.Log($"Rebound! Distance: {Mathf.Sqrt((distanceX * distanceX) + (distanceY * distanceY))}");
+            Flip(-1*currentDirection);
+            Debug.Log(currentDirection);
+            reboundable = false;
         }
     }
     protected override void BeFired()
     {
         rigidbody2D.linearVelocityX = speed; //we are going to have to mod the fire...
+        Debug.Log($"speed:{speed} linearVelocityX:{rigidbody2D.linearVelocityX} direction:{currentDirection}");
     }
     protected override void Flip(int dir)
     {
         spriteRenderer.flipX = !(dir == 1);
         currentDirection = dir;
+        speed *= currentDirection;
     }
     void Update()
     {

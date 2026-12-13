@@ -3,6 +3,10 @@ using UnityEngine;
 
 public class ElectricFrogScript : BossScript
 {
+    private float distanceFromRandomSpot;
+    private int HOPDISTANCE = 3;
+    private Quaternion newRotation;
+    private float x, y;
     void Start()
     {
         StartBehavior();
@@ -32,9 +36,10 @@ public class ElectricFrogScript : BossScript
     }
     protected override void UpdateBehavior()
     { 
-        MovementBehavior();
+        
         if (canBeginBattle)
         {
+            //MovementBehavior();
             if (transform.position.x != 0)
             {
                 StartCoroutine(ReturnToCenter());
@@ -48,7 +53,38 @@ public class ElectricFrogScript : BossScript
     }
     protected override void MovementBehavior()
     {
-        enemyRigidbody2D.linearVelocityY = enemySpeed * enemyDirection; //why not a movement?
+        enemyRigidbody2D.linearVelocityY = enemySpeed * enemyDirection; //why not a movement?//
+
+        /*we are going to get a random direction, calculate the distance from here to ensure it isn't too close to either player,
+         * and then movetoward there and spin again*/
+    }
+    
+    private IEnumerator BeginHopping()
+    {
+        //how...
+        while (true)
+        {
+
+            Vector2 randomSpotWithinRange = new Vector2(Random.Range(-6, 7), Random.Range(-4, 5));
+            //d=sqrt( ((x2-x1)^2) + (y2-y1)^2) )
+            x = randomSpotWithinRange.x - transform.position.x;
+            y = randomSpotWithinRange.y - transform.position.y;
+            distanceFromRandomSpot = Mathf.Sqrt(x * x + y * y);
+            //the direction should be Mathf.Atan2(dx,dy); dx = randomSpotWithinRange.x = position.x, and same for y
+            var temp = Mathf.Atan2(y, x) * Mathf.Rad2Deg;
+            newRotation = Quaternion.Euler(0, 0, (temp));
+            transform.rotation = newRotation; //Mathf.Rad2Deg
+            //what does Atan2 do?
+            // get the distance between us
+            //this was hard... but we did it!
+            yield return new WaitForSeconds(2);
+
+            enemyRigidbody2D.linearVelocity = Vector2.zero;
+            transform.position = new Vector2(Mathf.Cos(temp * Mathf.Deg2Rad), Mathf.Sin(temp * Mathf.Deg2Rad)) * HOPDISTANCE; //vector means direction and magnitude, but what do the cosine and sine have to do with that?
+
+
+        }
+
     }
     protected override IEnumerator Taunt()
     {
@@ -69,6 +105,7 @@ public class ElectricFrogScript : BossScript
         StartCoroutine(SpinAround(360));
         transform.position = Vector2.zero;
         canBeginBattle = true;
+        StartCoroutine(BeginHopping());
         //we need a good one...
     }
     
