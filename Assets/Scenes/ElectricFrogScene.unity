@@ -428,7 +428,7 @@ GameObject:
   - component: {fileID: 582780797}
   m_Layer: 0
   m_Name: East Bumper
-  m_TagString: Untagged
+  m_TagString: BumperTag
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -879,7 +879,7 @@ GameObject:
   - component: {fileID: 887245979}
   m_Layer: 0
   m_Name: West Bumper
-  m_TagString: Untagged
+  m_TagString: BumperTag
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1038,7 +1038,7 @@ GameObject:
   - component: {fileID: 1007252098}
   m_Layer: 0
   m_Name: South Bumper
-  m_TagString: Untagged
+  m_TagString: BumperTag
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1378,7 +1378,7 @@ GameObject:
   - component: {fileID: 1077232527}
   m_Layer: 0
   m_Name: North Bumper
-  m_TagString: Untagged
+  m_TagString: BumperTag
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

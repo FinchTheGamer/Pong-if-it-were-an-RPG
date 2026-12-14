@@ -110,11 +110,13 @@ public class SafetyBumpersScript : MonoBehaviour
         }
         else
         {
+            var goalPosition = snapshotOfCurrentPosition - (Vector3)bumper.directionToShow;
             while(Vector3.Distance(bumper.bumperGameObject.transform.position, bumper.bumperGameObject.transform.position - (Vector3)bumper.directionToShow) > 0.1f)
             {
+                bumper.bumperGameObject.transform.position = Vector3.MoveTowards(bumper.bumperGameObject.transform.position, goalPosition, bumperSpeed);
                 yield return null;
             }
-            bumper.bumperGameObject.transform.position = snapshotOfCurrentPosition - (Vector3)bumper.directionToShow;
+            bumper.bumperGameObject.transform.position = goalPosition;
         }
         
     }
@@ -142,5 +144,9 @@ public class SafetyBumpersScript : MonoBehaviour
     [ContextMenu("Trigger move south bumper")] void MoveSouthBumper()
     {
         StartCoroutine(MoveBumper(SouthBumper, true));
+    }
+    [ContextMenu("Trigger move north bumper backwards")] void MoveNorthBumperBack()
+    {
+        StartCoroutine(MoveBumper(NorthBumper, false));
     }
 }

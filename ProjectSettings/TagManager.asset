@@ -9,6 +9,7 @@ TagManager:
   - StartGameCanvasTag
   - GoalTag
   - EndGameCanvasTag
+  - BumperTag
   layers:
   - Default
   - TransparentFX
