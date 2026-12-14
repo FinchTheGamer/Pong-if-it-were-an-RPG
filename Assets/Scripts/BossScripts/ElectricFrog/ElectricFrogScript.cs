@@ -201,16 +201,9 @@ public class ElectricFrogScript : BossScript
     }
     protected IEnumerator BeginDeath()
     {
-        
-        for (int j = 0; j < 3; j++)
-        {
-            for (int i = 0; i <= 360; i++)
-            {
-                transform.rotation = Quaternion.Euler(0, 0, i);
-                yield return null ;
-            }
-            yield return new WaitForSeconds(1);
-        }
+
+        StartCoroutine(SpinAround(360));
+        yield return new WaitForSeconds(0.5f);
         Die();
     }
 }

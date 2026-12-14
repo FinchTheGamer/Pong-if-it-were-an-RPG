@@ -35,6 +35,7 @@ public class BossScript : MonoBehaviour
     protected float ballSpeedIncrease = 1.06f;
     protected int currentPhase; //never call this directly
     public int CurrentPhase //I wasn't sure to have the phase change here or have a special function
+    
     {
         get 
         {
@@ -47,7 +48,7 @@ public class BossScript : MonoBehaviour
     } //I wasn't sure to have the phase change here or have a special function
 
     //should everything be protected??
-    
+
     
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -80,12 +81,16 @@ public class BossScript : MonoBehaviour
     }
     protected IEnumerator SpinAround(int totalDegrees)
     {
+        //we'll assume a spin will last 0.5f seconds
         //we are going to, shocker, spin around
-        for (int i = 0; i <= totalDegrees; i++)
+        float elapsed = 0f;
+        while (elapsed < 0.5f)
         {
-            transform.rotation = Quaternion.Euler(0, 0, i);
+            elapsed += Time.deltaTime;
+            transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Lerp(0f, totalDegrees, elapsed / 0.5f));
             yield return null;
         }
+        transform.rotation = Quaternion.Euler(0, 0, totalDegrees);
     }
     protected virtual void UpdateBehavior()
     {
