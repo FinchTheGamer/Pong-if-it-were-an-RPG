@@ -106,5 +106,10 @@ public class BallScript : MonoBehaviour
         IncreaseSpeed((1/spe)); //woah! math! this should just reverse the speed boost given
         BallDamage -= dmg;
     }
-    
+    [ContextMenu("Modify Ball Speed to create softlock")] void ForceSoftlock()
+    {
+        transform.position = new Vector2(transform.position.x, 4.9f);
+        ballRigidbody2D.linearVelocityX = 5;
+        ballRigidbody2D.linearVelocityY = 0;
+    }
 }
