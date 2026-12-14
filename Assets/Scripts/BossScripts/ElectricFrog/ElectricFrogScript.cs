@@ -19,7 +19,7 @@ public class ElectricFrogScript : BossScript
         
         transform.position = enemySpawnLocation;
         attackCooldownDuration = 3;
-        EnemyHealth = 18;
+        EnemyHealth = 9;
         BASEENEMYHEALTH = EnemyHealth;
         ConnectReferences();
         StartCoroutine(Taunt());
@@ -165,7 +165,14 @@ public class ElectricFrogScript : BossScript
             BestowScore(player, damage * 2);
             StopAllCoroutines();
             StartCoroutine(BeginDeath());
+            return;
         }
+        if(EnemyHealth <= (BASEENEMYHEALTH *0.3f) && CurrentPhase < 3)
+        {
+
+        }
+
+
         else if (lastPhase != CurrentPhase)
         {
             if ((EnemyHealth <= (BASEENEMYHEALTH * 0.6)))

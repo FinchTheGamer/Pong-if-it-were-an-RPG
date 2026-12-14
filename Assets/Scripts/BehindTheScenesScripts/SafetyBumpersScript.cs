@@ -35,8 +35,9 @@ public class SafetyBumpersScript : MonoBehaviour
         public Vector2 directionToShow;
         public bool isInTrigger;
         public bool isMoving;
+        public Vector2 startingPosition;
 
-        public Bumper(GameObject b, GameObject t, BumperDirection bd, Vector2 v2, bool intrigger, bool im)
+        public Bumper(GameObject b, GameObject t, BumperDirection bd, Vector2 v2, bool intrigger, bool im, Vector2 st)
         {
             bumperGameObject = b;
             bumperTriggerGameObject = t;
@@ -44,6 +45,7 @@ public class SafetyBumpersScript : MonoBehaviour
             directionToShow = v2;
             isInTrigger = intrigger;
             isMoving = im;
+            startingPosition = st;
         }
     }
     Bumper NorthBumper;
@@ -56,10 +58,10 @@ public class SafetyBumpersScript : MonoBehaviour
     //why don't we just make it so that bumpers are triggers that instantly change to not trigger? because the ball could get stuck
     void Start()
     {
-        NorthBumper = new Bumper(northBumper, northBumperTrigger, BumperDirection.North, new Vector2(0,-1), false, false);
-        SouthBumper = new Bumper(southBumper, southBumperTrigger, BumperDirection.South, new Vector2(0, 1), false, false);
-        WestBumper = new Bumper(westBumper, westBumperTrigger, BumperDirection.West, new Vector2(1,0), false, false);
-        EastBumper = new Bumper(eastBumper, eastBumperTrigger, BumperDirection.East, new Vector2(-1,0), false, false);
+        NorthBumper = new Bumper(northBumper, northBumperTrigger, BumperDirection.North, new Vector2(0,-1), false, false, northBumper.transform.position);
+        SouthBumper = new Bumper(southBumper, southBumperTrigger, BumperDirection.South, new Vector2(0, 1), false, false, southBumper.transform.position);
+        WestBumper = new Bumper(westBumper, westBumperTrigger, BumperDirection.West, new Vector2(1,0), false, false, westBumper.transform.position);
+        EastBumper = new Bumper(eastBumper, eastBumperTrigger, BumperDirection.East, new Vector2(-1,0), false, false, eastBumper.transform.position);
         Bumpers.Add(NorthBumper);
         Bumpers.Add(SouthBumper);
         Bumpers.Add(WestBumper);
@@ -119,7 +121,9 @@ public class SafetyBumpersScript : MonoBehaviour
             bumper.isMoving = true;
             Debug.Log($"Well... I'm running now! There's not enough room for two MoveBumpers of {bumper.bumperGameObject.name}... so bumper.isMoving is now true. See! {bumper.isMoving}");
             
-            Vector3 snapshotOfCurrentPosition = bumper.bumperGameObject.transform.position;
+            Vector3 snapshotOfCurrentPosition = bumper.startingPosition; //do we really need to snapshot?
+            //I'm pretty lazy. so... DEBUG I'll just create snapshot unnecessarily due to its prevalence in debug.... even though its not necessary.
+            //It was previously set to bumper.bumperGameObject.transform.position;
             Debug.Log($"Beginning move {bumper.bumperGameObject.name} {toOrFro} (true for to and false for fro)");
             if (toOrFro)
             {
@@ -134,7 +138,7 @@ public class SafetyBumpersScript : MonoBehaviour
                         break;
                     }
                     //DEBUG
-                    bumper.bumperGameObject.transform.position = Vector3.MoveTowards(bumper.bumperGameObject.transform.position, goalPosition, bumperSpeed);
+                    bumper.bumperGameObject.transform.position = Vector3.MoveTowards(bumper.bumperGameObject.transform.position, goalPosition, bumperSpeed * Time.deltaTime);
                     //Debug.Log($"Snapshot of current position: {snapshotOfCurrentPosition}");
                     //Debug.Log($"Current position: {bumper.bumperGameObject.transform.position} and direction to {bumper.directionToShow}");
                     //Debug.Log($"Goal position: {bumper.bumperGameObject.transform.position + (Vector3)bumper.directionToShow}");
@@ -147,19 +151,20 @@ public class SafetyBumpersScript : MonoBehaviour
                 bumper.bumperGameObject.transform.position = goalPosition;
                 //Debug stuff... maybe temp
                 yield return new WaitForSeconds(3);
+                
                 StartCoroutine(ReturnBumper(bumper));
             }
             else
             {
                 var goalPosition = snapshotOfCurrentPosition - (Vector3)bumper.directionToShow;
-                while (Vector3.Distance(bumper.bumperGameObject.transform.position, bumper.bumperGameObject.transform.position - (Vector3)bumper.directionToShow) > 0.1f)
+                while (Vector3.Distance(bumper.bumperGameObject.transform.position, goalPosition) > 0.1f)
                 {
                     bumper.bumperGameObject.transform.position = Vector3.MoveTowards(bumper.bumperGameObject.transform.position, goalPosition, bumperSpeed);
                     yield return null;
                 }
                 bumper.bumperGameObject.transform.position = goalPosition;
             }
-            bumper.isMoving = false;
+            
             Debug.Log($"I cease... bumper.isMoving shall be false now. Watch! Its false now: {bumper.isMoving}");
             
         }
@@ -182,6 +187,7 @@ public class SafetyBumpersScript : MonoBehaviour
 
         }
         bumper.bumperGameObject.transform.position = goalPosition;
+        bumper.isMoving = false;
     }
     private void OnDisable()
     {
@@ -195,7 +201,7 @@ public class SafetyBumpersScript : MonoBehaviour
             Debug.Log($"Iteration upon {Bumpers[i].bumperGameObject.name}");
             if (Bumpers[i].directionID == directionID)
             {
-                Bumpers[i] = new Bumper(Bumpers[i].bumperGameObject, Bumpers[i].bumperTriggerGameObject, Bumpers[i].directionID, Bumpers[i].directionToShow, isInTriggerOrNot, Bumpers[i].isMoving);
+                Bumpers[i].isInTrigger = isInTriggerOrNot; 
                 Debug.Log($"Updated {Bumpers[i].bumperGameObject.name}'s bool (is it in trigger or not) to be {isInTriggerOrNot}. That's what it is supposed to be anyways. Right now (after), its {Bumpers[i].isInTrigger}");
             }
       }
