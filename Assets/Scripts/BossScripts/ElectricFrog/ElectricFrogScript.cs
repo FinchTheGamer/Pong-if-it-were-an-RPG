@@ -191,7 +191,7 @@ public class ElectricFrogScript : BossScript
         {
             if (canBeginBattle)
             {
-                ShootProjectile(myProjectiles[phase - 1], new Vector2(WHEREMYPROJECTILESSPAWN.x * enemyDirection, WHEREMYPROJECTILESSPAWN.y + transform.position.y));
+                ShootProjectile(myProjectiles[CurrentPhase - 1], new Vector2(WHEREMYPROJECTILESSPAWN.x * enemyDirection, WHEREMYPROJECTILESSPAWN.y + transform.position.y));
             }
 
             yield return new WaitForSeconds(attackCooldownDuration);
