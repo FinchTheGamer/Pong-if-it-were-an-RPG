@@ -149,4 +149,8 @@ public class SafetyBumpersScript : MonoBehaviour
     {
         StartCoroutine(MoveBumper(NorthBumper, false));
     }
+    [ContextMenu("Trigger move south bumper backwards")] void MoveSouthBumperBack()
+    {
+        StartCoroutine(MoveBumper(SouthBumper, false)); //for some reason, if you move up, then back, then up again... it gets weird
+    }
 }
