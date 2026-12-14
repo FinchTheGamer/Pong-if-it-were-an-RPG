@@ -7,9 +7,11 @@ public class BumperTriggerScript : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D collision)
     {
         OnBumperTrigger.Invoke(true);
+        Debug.Log($"{gameObject.name} called OnBumperTrigger to be {true}");
     }
     private void OnTriggerExit2D(Collider2D collision)
     {
         OnBumperTrigger.Invoke(false);
+        Debug.Log($"{gameObject.name} called OnBumperTrigger to be {false}");
     }
 }

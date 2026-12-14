@@ -1035,6 +1035,7 @@ GameObject:
   - component: {fileID: 1007252096}
   - component: {fileID: 1007252095}
   - component: {fileID: 1007252094}
+  - component: {fileID: 1007252098}
   m_Layer: 0
   m_Name: South Bumper
   m_TagString: Untagged
@@ -1181,6 +1182,20 @@ Transform:
   - {fileID: 1845261204}
   m_Father: {fileID: 1132408812}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1007252098
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1007252093}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dafbb73d10da5a143922bed091fe44cd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BumperScript
+  myDirectionID: 1
+  myTrigger: {fileID: 1845261203}
 --- !u!1 &1023605642
 GameObject:
   m_ObjectHideFlags: 0
@@ -1193,7 +1208,7 @@ GameObject:
   - component: {fileID: 1023605645}
   - component: {fileID: 1023605644}
   - component: {fileID: 1023605646}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Wall (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1568,7 +1583,7 @@ GameObject:
   - component: {fileID: 1253838731}
   - component: {fileID: 1253838730}
   - component: {fileID: 1253838732}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Wall (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1735,7 +1750,7 @@ GameObject:
   - component: {fileID: 1312972121}
   - component: {fileID: 1312972120}
   - component: {fileID: 1312972122}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Wall (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1902,7 +1917,7 @@ GameObject:
   - component: {fileID: 1362786163}
   - component: {fileID: 1362786162}
   - component: {fileID: 1362786164}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2110,6 +2125,7 @@ MonoBehaviour:
   southBumperTrigger: {fileID: 1845261203}
   westBumperTrigger: {fileID: 1742433170}
   eastBumperTrigger: {fileID: 751003846}
+  bumperSpeed: 0.2
 --- !u!1 &1681912899
 GameObject:
   m_ObjectHideFlags: 0
@@ -2361,6 +2377,7 @@ GameObject:
   - component: {fileID: 1845261204}
   - component: {fileID: 1845261206}
   - component: {fileID: 1845261205}
+  - component: {fileID: 1845261207}
   m_Layer: 0
   m_Name: South Bumper Trigger
   m_TagString: Untagged
@@ -2446,6 +2463,18 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &1845261207
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1845261203}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62845bd8978362b41a8a6835995cc204, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BumperTriggerScript
 --- !u!1 &2109350375
 GameObject:
   m_ObjectHideFlags: 0

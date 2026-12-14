@@ -52,10 +52,10 @@ public class SafetyBumpersScript : MonoBehaviour
     //why don't we just make it so that bumpers are triggers that instantly change to not trigger? because the ball could get stuck
     void Start()
     {
-        NorthBumper = new Bumper(northBumper, northBumperTrigger, BumperDirection.North, Vector2.zero, false);
-        SouthBumper = new Bumper(southBumper, southBumperTrigger, BumperDirection.South, Vector2.zero, false);
-        WestBumper = new Bumper(westBumper, westBumperTrigger, BumperDirection.West, Vector2.zero, false);
-        EastBumper = new Bumper(eastBumper, eastBumperTrigger, BumperDirection.East, Vector2.zero, false);
+        NorthBumper = new Bumper(northBumper, northBumperTrigger, BumperDirection.North, new Vector2(0,-1), false);
+        SouthBumper = new Bumper(southBumper, southBumperTrigger, BumperDirection.South, new Vector2(0, 1), false);
+        WestBumper = new Bumper(westBumper, westBumperTrigger, BumperDirection.West, new Vector2(1,0), false);
+        EastBumper = new Bumper(eastBumper, eastBumperTrigger, BumperDirection.East, new Vector2(-1,0), false);
         Bumpers.Add(NorthBumper);
         Bumpers.Add(SouthBumper);
         Bumpers.Add(WestBumper);
@@ -73,7 +73,7 @@ public class SafetyBumpersScript : MonoBehaviour
             {
                 //then we need to check if its still there
                 //StartCoroutine(CheckIfBallIsInTriggerAfterSeconds(Bumpers[i], 3));
-                MoveBumper(Bumpers[i], Bumpers[i].isInTrigger);
+                StartCoroutine(MoveBumper(Bumpers[i], Bumpers[i].isInTrigger));
             }
             yield return null;
         }
@@ -93,13 +93,20 @@ public class SafetyBumpersScript : MonoBehaviour
         Vector3 snapshotOfCurrentPosition = bumper.bumperGameObject.transform.position;
         if (toOrFro)
         {
-            while(Vector3.Distance(bumper.bumperGameObject.transform.position, bumper.bumperGameObject.transform.position + (Vector3)bumper.directionToShow) > 0.1f)
+            Debug.Log($"Beginning move {bumper.bumperGameObject.name} {toOrFro} (true for to and false for fro)");
+            //
+            var goalPosition = snapshotOfCurrentPosition + (Vector3)bumper.directionToShow;
+            while (Vector3.Distance(bumper.bumperGameObject.transform.position, goalPosition) > 0.01f)
             {
-                bumper.bumperGameObject.transform.position = Vector3.MoveTowards(bumper.bumperGameObject.transform.position, snapshotOfCurrentPosition + (Vector3)bumper.directionToShow, bumperSpeed);
-                Debug.Log($"Iterating {bumper.bumperGameObject}... current step to: {Vector3.MoveTowards(bumper.bumperGameObject.transform.position, snapshotOfCurrentPosition + (Vector3)bumper.directionToShow, bumperSpeed)} ");
+                bumper.bumperGameObject.transform.position = Vector3.MoveTowards(bumper.bumperGameObject.transform.position, goalPosition, bumperSpeed);
+                Debug.Log($"Snapshot of current position: {snapshotOfCurrentPosition}");
+                Debug.Log($"Current position: {bumper.bumperGameObject.transform.position} and direction to {bumper.directionToShow}");
+                Debug.Log($"Goal position: {bumper.bumperGameObject.transform.position + (Vector3)bumper.directionToShow}");
+                Debug.Log(Vector3.Distance(bumper.bumperGameObject.transform.position, bumper.bumperGameObject.transform.position + (Vector3)bumper.directionToShow));
                 yield return null;
+                
             }
-            bumper.bumperGameObject.transform.position = snapshotOfCurrentPosition + (Vector3)bumper.directionToShow;
+            bumper.bumperGameObject.transform.position = goalPosition;
         }
         else
         {
@@ -127,5 +134,13 @@ public class SafetyBumpersScript : MonoBehaviour
       }
         /*iterates through Bumpers to see if there is a bumper that matches the requested bumper's direction ID.
          * if there is, update its trigger bool*/
+    }
+    [ContextMenu("Trigger move north bumper")] void MoveNorthBumper()
+    {
+        StartCoroutine(MoveBumper(NorthBumper, true));
+    }
+    [ContextMenu("Trigger move south bumper")] void MoveSouthBumper()
+    {
+        StartCoroutine(MoveBumper(SouthBumper, true));
     }
 }
