@@ -147,7 +147,7 @@ Transform:
   m_GameObject: {fileID: 24105283}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 7.49, y: 2.03, z: 0}
+  m_LocalPosition: {x: -0.01, y: 4.75, z: 0}
   m_LocalScale: {x: 5, y: 5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -258,14 +258,14 @@ Rigidbody2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 24105283}
-  m_BodyType: 2
+  m_BodyType: 0
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
   m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
-  m_GravityScale: 1
+  m_GravityScale: 0
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -426,7 +426,7 @@ GameObject:
   - component: {fileID: 582780799}
   - component: {fileID: 582780798}
   - component: {fileID: 582780797}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: East Bumper
   m_TagString: BumperTag
   m_Icon: {fileID: 0}
@@ -877,7 +877,7 @@ GameObject:
   - component: {fileID: 887245981}
   - component: {fileID: 887245980}
   - component: {fileID: 887245979}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: West Bumper
   m_TagString: BumperTag
   m_Icon: {fileID: 0}
@@ -1036,7 +1036,7 @@ GameObject:
   - component: {fileID: 1007252095}
   - component: {fileID: 1007252094}
   - component: {fileID: 1007252098}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: South Bumper
   m_TagString: BumperTag
   m_Icon: {fileID: 0}
@@ -1376,7 +1376,7 @@ GameObject:
   - component: {fileID: 1077232524}
   - component: {fileID: 1077232526}
   - component: {fileID: 1077232527}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: North Bumper
   m_TagString: BumperTag
   m_Icon: {fileID: 0}

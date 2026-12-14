@@ -91,9 +91,10 @@ public class SafetyBumpersScript : MonoBehaviour
     IEnumerator MoveBumper(Bumper bumper, bool toOrFro)
     {
         Vector3 snapshotOfCurrentPosition = bumper.bumperGameObject.transform.position;
+        Debug.Log($"Beginning move {bumper.bumperGameObject.name} {toOrFro} (true for to and false for fro)");
         if (toOrFro)
         {
-            Debug.Log($"Beginning move {bumper.bumperGameObject.name} {toOrFro} (true for to and false for fro)");
+            
             //
             var goalPosition = snapshotOfCurrentPosition + (Vector3)bumper.directionToShow;
             while (Vector3.Distance(bumper.bumperGameObject.transform.position, goalPosition) > 0.01f)
@@ -107,6 +108,9 @@ public class SafetyBumpersScript : MonoBehaviour
                 
             }
             bumper.bumperGameObject.transform.position = goalPosition;
+            //Debug stuff... maybe temp
+            yield return new WaitForSeconds(3);
+            StartCoroutine(ReturnBumper(bumper));
         }
         else
         {
@@ -119,6 +123,23 @@ public class SafetyBumpersScript : MonoBehaviour
             bumper.bumperGameObject.transform.position = goalPosition;
         }
         
+    }
+    IEnumerator ReturnBumper(Bumper bumper)
+    {
+        Debug.Log("Returning bumper...");
+        Vector3 snapshotOfCurrentPosition = bumper.bumperGameObject.transform.position; 
+        var goalPosition = snapshotOfCurrentPosition - (Vector3)bumper.directionToShow;
+        while (Vector3.Distance(bumper.bumperGameObject.transform.position, goalPosition) > 0.01f)
+        {
+            bumper.bumperGameObject.transform.position = Vector3.MoveTowards(bumper.bumperGameObject.transform.position, goalPosition, bumperSpeed);
+            Debug.Log($"Snapshot of current position: {snapshotOfCurrentPosition}");
+            Debug.Log($"Current position: {bumper.bumperGameObject.transform.position} and direction to {bumper.directionToShow}");
+            Debug.Log($"Goal position: {bumper.bumperGameObject.transform.position - (Vector3)bumper.directionToShow}");
+            Debug.Log(Vector3.Distance(bumper.bumperGameObject.transform.position, bumper.bumperGameObject.transform.position + (Vector3)bumper.directionToShow));
+            yield return null;
+
+        }
+        bumper.bumperGameObject.transform.position = goalPosition;
     }
     private void OnDisable()
     {
