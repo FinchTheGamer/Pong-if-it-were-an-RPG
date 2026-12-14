@@ -169,30 +169,20 @@ public class ElectricFrogScript : BossScript
         }
         if(EnemyHealth <= (BASEENEMYHEALTH *0.3f) && CurrentPhase < 3)
         {
-
+            Debug.Log("Third Phase");
+            attackCooldownDuration = 1;
+            BestowScore(player, damage);
+            ChangePhase(3);
+        }
+        else if (EnemyHealth <= (BASEENEMYHEALTH * 0.6f) && CurrentPhase < 2)
+        {
+            Debug.Log("Second Phase");
+            attackCooldownDuration = 5;
+            BestowScore(player, damage);
+            ChangePhase(2);
         }
 
-
-        else if (lastPhase != CurrentPhase)
-        {
-            if ((EnemyHealth <= (BASEENEMYHEALTH * 0.6)))
-            {
-                if (EnemyHealth <= (BASEENEMYHEALTH * 0.3))
-                {
-                    Debug.Log("Third Phase");
-                    attackCooldownDuration = 1;
-                    BestowScore(player, damage);
-                    ChangePhase(3);
-                }
-                else
-                {
-                    Debug.Log("Second Phase");
-                    attackCooldownDuration = 5;
-                    BestowScore(player, damage);
-                    ChangePhase(2);
-                }
-            }
-        } 
+       
     }
     //not quite sure we need our own CheckPhase, actually
     protected override IEnumerator AttackCycle(int phase)
