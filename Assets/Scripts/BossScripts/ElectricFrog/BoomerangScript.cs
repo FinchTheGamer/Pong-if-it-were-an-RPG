@@ -53,9 +53,9 @@ public class BoomerangScript : ProjectileScript
         if ( Mathf.Sqrt((distanceX * distanceX)+(distanceY * distanceY)) >= distanceFromBirthThisProjectileReboundsAt && reboundable)
             //there is some hidden bug here where the positive is failing
         {
-            Debug.Log($"Rebound! Distance: {Mathf.Sqrt((distanceX * distanceX) + (distanceY * distanceY))}");
+            //Debug.Log($"Rebound! Distance: {Mathf.Sqrt((distanceX * distanceX) + (distanceY * distanceY))}");
             Flip(-1*currentDirection);
-            Debug.Log(currentDirection);
+
             reboundable = false;
         }
     }
