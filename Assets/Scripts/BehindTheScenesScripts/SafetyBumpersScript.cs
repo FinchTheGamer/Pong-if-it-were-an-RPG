@@ -136,13 +136,13 @@ public class SafetyBumpersScript : MonoBehaviour
             {
             DEBUGnorthbumpermovesran++;
         }
-        Debug.Log($"North bumper's moves ran: {DEBUGnorthbumpermovesran}; is the bumper already moving {bumper.isMoving}"); //ugh its just not... who is running it again and again?
+        //Debug.Log($"North bumper's moves ran: {DEBUGnorthbumpermovesran}; is the bumper already moving {bumper.isMoving}"); //ugh its just not... who is running it again and again?
         //haha! We found the reason why its failing at least! this is running over... and over... and over
-        Debug.Log("Move Bumper started!");
+        Debug.Log($"Move Bumper {bumper.bumperGameObject.name} started!");
         if (!bumper.isMoving) //if the bumper isn't moving...
         {
             bumper.isMoving = true;
-            Debug.Log($"Well... I'm running now! There's not enough room for two MoveBumpers of {bumper.bumperGameObject.name}... so bumper.isMoving is now true. See! {bumper.isMoving}");
+            //Debug.Log($"Well... I'm running now! There's not enough room for two MoveBumpers of {bumper.bumperGameObject.name}... so bumper.isMoving is now true. See! {bumper.isMoving}");
             
             Vector3 snapshotOfCurrentPosition = bumper.startingPosition; //do we really need to snapshot?
             //I'm pretty lazy. so... DEBUG I'll just create snapshot unnecessarily due to its prevalence in debug.... even though its not necessary.
@@ -221,11 +221,11 @@ public class SafetyBumpersScript : MonoBehaviour
       //how are we going to update the bumper..
       for (int i = 0; i < Bumpers.Count; i++)
       {
-            Debug.Log($"Iteration upon {Bumpers[i].bumperGameObject.name}");
+            //Debug.Log($"Iteration upon {Bumpers[i].bumperGameObject.name}");
             if (Bumpers[i].directionID == directionID)
             {
                 Bumpers[i].isInTrigger = isInTriggerOrNot; 
-                Debug.Log($"Updated {Bumpers[i].bumperGameObject.name}'s bool (is it in trigger or not) to be {isInTriggerOrNot}. That's what it is supposed to be anyways. Right now (after), its {Bumpers[i].isInTrigger}");
+                //Debug.Log($"Updated {Bumpers[i].bumperGameObject.name}'s bool (is it in trigger or not) to be {isInTriggerOrNot}. That's what it is supposed to be anyways. Right now (after), its {Bumpers[i].isInTrigger}");
             }
       }
         /*iterates through Bumpers to see if there is a bumper that matches the requested bumper's direction ID.

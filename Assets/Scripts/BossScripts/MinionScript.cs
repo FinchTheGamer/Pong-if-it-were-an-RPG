@@ -4,7 +4,7 @@ public class MinionScript : ProjectileScript
 {
     protected GameObject playerToHunt;
     protected Color originalMinionColor;
-    protected int thisMinionHealth = 0;
+    protected int thisMinionHealth = 10;
     protected int ThisMinionHealth 
     { 
         get
@@ -28,6 +28,7 @@ public class MinionScript : ProjectileScript
             }
         }
     }
+    protected bool canBeDamaged = true;
     void Start()
     {
         StartBehavior();
@@ -40,6 +41,7 @@ public class MinionScript : ProjectileScript
         playerToHunt = playersList[Random.Range(0, playersList.Length)]; //grabs a random player
         originalMinionColor = spriteRenderer.color;
         speed = 1;
+        DAMAGE = 1;
     }
     private void Update()
     {
@@ -63,17 +65,32 @@ public class MinionScript : ProjectileScript
         if (collision.gameObject.CompareTag("Player"))
         {
             Hit(collision.gameObject);
+            Bounce();
+            if (canBeDamaged)
+            {
+                DamageThisMinion(1);
+            }
+            
             
         }
         if(collision.gameObject.CompareTag("BallTag"))
         {
-            DamageThisMinion(collision.gameObject.GetComponent<BallScript>().BallDamage);
+            if (canBeDamaged)
+            {
+                DamageThisMinion(collision.gameObject.GetComponent<BallScript>().BallDamage);
+            }
+
         }
         //Destroy(gameObject);
     }
     protected void Bounce()
     {
         //reflection is the same as the incoming angle... but reversed?
+        //how do we get our direction?
+        Vector2 ourDirection = rigidbody2D.linearVelocity.normalized;
+        rigidbody2D.linearVelocity = speed * ourDirection * -1;
+
+        Debug.Log($"Boing! Linear Velocity = {rigidbody2D.linearVelocity}");
     }
     private void OnCollisionEnter2D(Collision2D collision2D)
     {
@@ -81,6 +98,7 @@ public class MinionScript : ProjectileScript
     }
     protected void DamageThisMinion(int damage)
     {
+        Debug.Log($"Minion damaged for {damage} damage! Current health: {ThisMinionHealth - damage}");
         ThisMinionHealth -= damage;
         StartCoroutine(DamageFlash());
     }
@@ -91,7 +109,10 @@ public class MinionScript : ProjectileScript
     protected IEnumerator DamageFlash()
     {
         spriteRenderer.color = Color.red;
+        canBeDamaged = false;
+        //paritioning logic and animation is probably a good idea, but I'm not going to because I can
         yield return new WaitForSeconds(0.1f);
         spriteRenderer.color = originalMinionColor;
+        canBeDamaged = true;
     }
 }
