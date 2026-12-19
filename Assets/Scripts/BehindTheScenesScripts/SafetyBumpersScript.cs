@@ -13,6 +13,15 @@ public class SafetyBumpersScript : MonoBehaviour
     [SerializeField] GameObject southBumperTrigger;
     [SerializeField] GameObject westBumperTrigger;
     [SerializeField] GameObject eastBumperTrigger;
+    [SerializeField] GameObject northeastBumper;
+    [SerializeField] GameObject northwestBumper;
+    [SerializeField] GameObject southeastBumper;
+    [SerializeField] GameObject southwestBumper;
+    [SerializeField] GameObject northeastBumperTrigger;
+    [SerializeField] GameObject northwestBumperTrigger;
+    [SerializeField] GameObject southeastBumperTrigger;
+    [SerializeField] GameObject southwestBumperTrigger;
+    
     //Never use these ^
     [SerializeField] float bumperSpeed = 0.2f;
     public enum BumperDirection
@@ -52,6 +61,10 @@ public class SafetyBumpersScript : MonoBehaviour
     Bumper SouthBumper;
     Bumper WestBumper;
     Bumper EastBumper;
+    Bumper NorthwestBumper;
+    Bumper NortheastBumper;
+    Bumper SouthwestBumper;
+    Bumper SoutheastBumper;
     List<Bumper> Bumpers = new List<Bumper>();
     bool continueGame = true;
     int DEBUGnorthbumpermovesran = 0;
@@ -62,10 +75,20 @@ public class SafetyBumpersScript : MonoBehaviour
         SouthBumper = new Bumper(southBumper, southBumperTrigger, BumperDirection.South, new Vector2(0, 1), false, false, southBumper.transform.position);
         WestBumper = new Bumper(westBumper, westBumperTrigger, BumperDirection.West, new Vector2(1,0), false, false, westBumper.transform.position);
         EastBumper = new Bumper(eastBumper, eastBumperTrigger, BumperDirection.East, new Vector2(-1,0), false, false, eastBumper.transform.position);
+        NorthwestBumper = new Bumper(northwestBumper, northwestBumperTrigger, BumperDirection.Northwest, new Vector2(1, -1), false, false, northwestBumper.transform.position); //could probably add that last one in the class
+        NortheastBumper = new Bumper(northeastBumper, northeastBumperTrigger, BumperDirection.Northeast, new Vector2(-1, -1), false, false, northeastBumper.transform.position);
+        SouthwestBumper = new Bumper(southwestBumper, southwestBumperTrigger, BumperDirection.Southwest, new Vector2(1, 1), false, false, southwestBumper.transform.position);
+        SoutheastBumper = new Bumper(southeastBumper, southeastBumperTrigger, BumperDirection.Southeast, new Vector2(-1, 1), false, false, southeastBumper.transform.position);
+
+
         Bumpers.Add(NorthBumper);
         Bumpers.Add(SouthBumper);
         Bumpers.Add(WestBumper);
         Bumpers.Add(EastBumper);
+        Bumpers.Add(NorthwestBumper);
+        Bumpers.Add(NortheastBumper);
+        Bumpers.Add(SouthwestBumper);
+        Bumpers.Add(SoutheastBumper);
         Debug.Log($"Bumpers: {Bumpers} I'll also print below");
         //I suck at coding
         BumperScript.OnBumperTriggered += UpdateIsInBumper;
