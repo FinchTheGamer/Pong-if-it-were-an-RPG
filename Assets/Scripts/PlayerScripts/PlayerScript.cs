@@ -17,7 +17,6 @@ public class PlayerScript : MonoBehaviour
         private set 
         {
             //someone is directly setting this to 3...
-            Debug.Log($"{gameObject.name}'s health changed: [{playerHealth}] - > [{value}]");
             playerHealth = value;
         } 
     }

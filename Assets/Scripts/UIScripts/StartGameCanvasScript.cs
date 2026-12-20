@@ -41,12 +41,13 @@ public class StartGameCanvasScript : MonoBehaviour
         StartScreenPanel.SetActive(false);
         InventoryScreenPanel.SetActive(true);
         BossSelectScreenPanel.SetActive(false);
+        Debug.Log("Running Change To Inventory Screen");
         UpdatePlayerStatBlocks();
     }
     void UpdatePlayerStatBlocks()
     {
         float[] newPlayerAlltimeScores = OnGetPlayerAllTimeScores.Invoke();
-        
+        Debug.Log("Running UpdatePlayerStatBlocks");
         for (int i = 0; i < PlayerStatBlocks.Length; i++)
         {
             Debug.Log(PlayerStatBlocks[i].GetComponentInChildren<Text>().text);

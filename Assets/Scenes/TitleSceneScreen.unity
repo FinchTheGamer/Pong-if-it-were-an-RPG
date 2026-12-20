@@ -1538,7 +1538,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a0915162df11781499b0941359679261, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  PlayerStatBlocks: []
+  PlayerStatBlocks:
+  - {fileID: 754482796}
+  - {fileID: 221524355}
   playButton: {fileID: 1822945195}
   BossSelectScreenActivate: {fileID: 1596987702}
   InventoryScreenActivate: {fileID: 804903953}

@@ -174,14 +174,15 @@ public class BossScript : MonoBehaviour
     {
         EnemyHealth -= damage;
         StartCoroutine(DamageFlash());
-
+        
         CheckPhase(damage, player);
 
         
     }
     protected void BestowScore(GameObject playerToGive, int damage)
     {
-        OnBestowScore?.Invoke(scoreThisEnemyBestows * damage, playerToGive);
+        Debug.Log("I'm trying to bestow score");
+        OnBestowScore.Invoke(scoreThisEnemyBestows * damage, playerToGive);
     }
     protected virtual void ShootProjectile(GameObject projectile, Vector2 at)
     {
@@ -193,7 +194,7 @@ public class BossScript : MonoBehaviour
     protected virtual void ChangePhase(int newPhase)
     {
         CurrentPhase = newPhase;
-        PhaseChangeAnimation(CurrentPhase);
+        StartCoroutine(PhaseChangeAnimation(CurrentPhase));
     }
     protected virtual IEnumerator PhaseChangeAnimation(int phase)
     {
@@ -240,26 +241,30 @@ public class BossScript : MonoBehaviour
     }
     protected virtual void CheckPhase(int damage, GameObject player)
     {
+        Debug.Log("Running Check Phase");
+
         if (EnemyHealth <= 0)
         {
             BestowScore(player, damage * 2);
             Die();
         }
-        else if ((EnemyHealth <= (BASEENEMYHEALTH / 2)))
+        else
         {
-            if (EnemyHealth <= (BASEENEMYHEALTH / 3))
+            BestowScore(player, damage);
+            if ((EnemyHealth <= (BASEENEMYHEALTH / 2)))
             {
-                Debug.Log("Third Phase");
-                BestowScore(player, damage);
-                ChangePhase(3);
-            }
-            else
-            {
-                Debug.Log("Second Phase");
-                BestowScore(player, damage);
-                ChangePhase(2);
-            }
-        } //time for overload...
+                if (EnemyHealth <= (BASEENEMYHEALTH / 3))
+                {
+                    Debug.Log("Third Phase");
+                    ChangePhase(3);
+                }
+                else
+                {
+                    Debug.Log("Second Phase");
+                    ChangePhase(2);
+                }
+            } //time for overload...
+        }
     }
     protected virtual void CheckPhase(int damage) //this overload doesn't award score
     {
