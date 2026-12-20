@@ -35,6 +35,7 @@ Transform:
   - {fileID: 7848191836231128295}
   - {fileID: 8677719600407077300}
   - {fileID: 8642868740118554777}
+  - {fileID: 2029653181941733271}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
 --- !u!114 &994203505273984622
@@ -53,6 +54,7 @@ MonoBehaviour:
   myGoal: {fileID: 0}
   myAxis: 0
   myDirection: 0
+  inAfterLife: 0
   thisPlayerSpawnLocation: {x: -8, y: 0}
   database: {fileID: 11400000, guid: dcd8ae314d93efe4cbf749999e08681f, type: 2}
 --- !u!50 &8042650324415333405
@@ -176,6 +178,7 @@ MonoBehaviour:
   up: {fileID: 0}
   down: {fileID: 0}
   activateAbility: {fileID: 0}
+  attackInputActionReference: {fileID: 0}
   thisPlayerControlSchemeName: alalalala
   MoveUp:
     m_PersistentCalls:
@@ -388,5 +391,49 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c5ba57c6ced6b87458bbc11e5eb02a74, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+--- !u!1 &8628927846854861204
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2029653181941733271}
+  - component: {fileID: 3569791748765455554}
+  m_Layer: 0
+  m_Name: PlayerAttack
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2029653181941733271
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8628927846854861204}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0.7071068, w: 0.7071068}
+  m_LocalPosition: {x: -5.5578613, y: -6.1714, z: 0}
+  m_LocalScale: {x: 0.99999976, y: 0.99999976, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 548548142294524774}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3569791748765455554
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8628927846854861204}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d6cd637a0cca2f44ae5d0071e297404, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'

@@ -15,8 +15,12 @@ public class WeaponScript : MonoBehaviour
     public void OnBirth(GameObject player)
     {
         myPlayer = player;
+        endingpointDistanceFromStart = new Vector2(-1, 0);
     }
-
+    public void OnAttack()
+    {
+        StartCoroutine(DoAttack());
+    }
     IEnumerator DoAttack()
     {
         //we need a start point...
@@ -29,11 +33,16 @@ public class WeaponScript : MonoBehaviour
         Vector2 goalPosition = (Vector2)transform.position + endingpointDistanceFromStart;
         float elapsed = 0f;
         float t = 0; //for fun things!
+        if(!(Vector2.Distance(transform.position, goalPosition) > 0.1f))
+        {
+            Debug.Log("No lerp...");
+        }
         while (Vector2.Distance(transform.position, goalPosition) > 0.1f)
         {
             elapsed += Time.deltaTime;
             t = Mathf.Clamp01(elapsed/duration);
             transform.position = Vector2.Lerp(startingPosition, goalPosition, t); //so we should theoretically iterate along the arc
+            Debug.Log($"Lerping! Position: {transform.position}; Lerp: {Vector2.Lerp(startingPosition, goalPosition, t)}");
             yield return null;
         }
 

@@ -18,21 +18,26 @@ public class PlayerControllerScript : MonoBehaviour
     [SerializeField] private InputActionReference down;
     //that wasn't it at all
     [SerializeField] private InputActionReference activateAbility;
-    private InputAction thisPlayerUp;
+    [SerializeField] private InputActionReference attackInputActionReference;
+    private InputAction thisPlayerUp;               
     private InputAction thisPlayerDown;
     private InputAction thisPlayerActivateAbility;
+    private InputAction thisPlayerAttackInputAction;        
 
 
     //Warning! The problem here that I spent five hours on was InputActionReference. This points directly to the file in hard drive, not any component or copy or thing
     private bool lastUp;
     private bool lastDown;
     private bool lastActivateAbility;
+    private bool lastAttackInputAction;
 
     [SerializeField] private string thisPlayerControlSchemeName = "alalalala"; //terrible practice
     public delegate void PlayerMoveDirection(int upOrdown, bool isPressed); //1 up, 0 stasis, -1 down
     public PlayerMoveDirection OnPlayerMoveDirectionSet;
     public delegate void PlayerActivateAbility();
     public PlayerActivateAbility OnPlayerActivateAbility;
+    public delegate void PlayerAttackAction();
+    public PlayerAttackAction OnPlayerAttack;
 
     public UnityEvent MoveUp;
     public UnityEvent MoveDown;
@@ -42,6 +47,7 @@ public class PlayerControllerScript : MonoBehaviour
     private bool isUpPressed;
     private bool isDownPressed;
     private bool isActivateAbilityPressed;
+    private bool isAttackInputPressed;
     
 
 
@@ -77,6 +83,7 @@ public class PlayerControllerScript : MonoBehaviour
         thisPlayerUp = playerInput.actions.FindAction(up.action.id);
         thisPlayerDown = playerInput.actions.FindAction(down.action.id);
         thisPlayerActivateAbility = playerInput.actions.FindAction(activateAbility.action.id);
+        thisPlayerAttackInputAction = playerInput.actions.FindAction(attackInputActionReference.action.id);
         playerInput.SwitchCurrentControlScheme(thisPlayerControlSchemeName, Keyboard.current);
         
 
@@ -95,6 +102,7 @@ public class PlayerControllerScript : MonoBehaviour
         isUpPressed = thisPlayerUp.IsPressed();
         isDownPressed = thisPlayerDown.IsPressed();
         isActivateAbilityPressed = thisPlayerActivateAbility.IsPressed();
+        isAttackInputPressed = thisPlayerAttackInputAction.IsPressed();
         if(isUpPressed && isUpPressed != lastUp) //if a new input is detected and the up button is pressed
         {
             
@@ -122,11 +130,15 @@ public class PlayerControllerScript : MonoBehaviour
         {
             OnPlayerActivateAbility.Invoke();
         }
-
+        if (isAttackInputPressed && isAttackInputPressed != lastAttackInputAction)
+        {
+            OnPlayerAttack.Invoke();
+        }
         
         lastUp = isUpPressed;
         lastDown = isDownPressed;
         lastActivateAbility = isActivateAbilityPressed;
+        lastAttackInputAction = isAttackInputPressed;
     }
     public void OnUp(InputAction.CallbackContext dos) //I'm not quite sure what an InputActionMap is
     {

@@ -32,6 +32,15 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "Attack",
+                    "type": "Button",
+                    "id": "627c108d-2dff-4987-bf93-c7be1d40d5ec",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -67,6 +76,17 @@
                     "action": "Activate Ability",
                     "isComposite": false,
                     "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "e1fb531e-c1bc-4354-91e8-1e46ee99fa59",
+                    "path": "<Keyboard>/f",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Player1",
+                    "action": "Attack",
+                    "isComposite": false,
+                    "isPartOfComposite": false
                 }
             ]
         },
@@ -96,6 +116,15 @@
                     "name": "Activate Ability",
                     "type": "Button",
                     "id": "9b917837-836c-40fb-ba1e-cb2ca809b435",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Attack",
+                    "type": "Button",
+                    "id": "3adce3b1-8f64-4fae-b9d7-e80cc66fd87a",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -133,6 +162,17 @@
                     "processors": "",
                     "groups": ";Player2",
                     "action": "Activate Ability",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "d00a6e97-92f6-4168-99ff-7c7c90f5ed9f",
+                    "path": "<Keyboard>/backslash",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Player2",
+                    "action": "Attack",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

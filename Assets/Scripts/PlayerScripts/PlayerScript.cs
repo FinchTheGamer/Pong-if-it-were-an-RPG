@@ -22,6 +22,7 @@ public class PlayerScript : MonoBehaviour
         } 
     }
     public int PlayerScore { get; private set; } = 0;
+    public GameObject weapon;
     public bool inAfterLife = false;
     [SerializeField ]private Vector2 thisPlayerSpawnLocation = new Vector2(-8, 0);
     private Color playerTint;

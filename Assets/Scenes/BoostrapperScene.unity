@@ -1679,6 +1679,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1715625367}
     - target: {fileID: 994203505273984622, guid: 5ce51de4739eeef458765afe6bf3995b, type: 3}
+      propertyPath: weapon
+      value: 
+      objectReference: {fileID: 3279256779884857728, guid: e2c5e8f88df90b549b9ff3ec62e43543, type: 3}
+    - target: {fileID: 994203505273984622, guid: 5ce51de4739eeef458765afe6bf3995b, type: 3}
       propertyPath: playerID
       value: 2
       objectReference: {fileID: 0}
@@ -1709,6 +1713,22 @@ PrefabInstance:
     - target: {fileID: 1531914767690378206, guid: 5ce51de4739eeef458765afe6bf3995b, type: 3}
       propertyPath: m_Name
       value: Player 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2029653181941733271, guid: 5ce51de4739eeef458765afe6bf3995b, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2029653181941733271, guid: 5ce51de4739eeef458765afe6bf3995b, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2029653181941733271, guid: 5ce51de4739eeef458765afe6bf3995b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2029653181941733271, guid: 5ce51de4739eeef458765afe6bf3995b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4250766745744355329, guid: 5ce51de4739eeef458765afe6bf3995b, type: 3}
       propertyPath: m_Actions
@@ -1810,6 +1830,10 @@ PrefabInstance:
       propertyPath: activateAbility
       value: 
       objectReference: {fileID: -1146100561086993612, guid: 5c3f7db56244b784e8c86262d8572749, type: 3}
+    - target: {fileID: 5169951693771603156, guid: 5ce51de4739eeef458765afe6bf3995b, type: 3}
+      propertyPath: attackInputActionReference
+      value: 
+      objectReference: {fileID: -3362763010348531917, guid: 5c3f7db56244b784e8c86262d8572749, type: 3}
     - target: {fileID: 5169951693771603156, guid: 5ce51de4739eeef458765afe6bf3995b, type: 3}
       propertyPath: thisPlayerControlSchemeName
       value: Player2
@@ -2143,6 +2167,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1671195904}
     - target: {fileID: 994203505273984622, guid: 5ce51de4739eeef458765afe6bf3995b, type: 3}
+      propertyPath: weapon
+      value: 
+      objectReference: {fileID: 3279256779884857728, guid: e2c5e8f88df90b549b9ff3ec62e43543, type: 3}
+    - target: {fileID: 994203505273984622, guid: 5ce51de4739eeef458765afe6bf3995b, type: 3}
       propertyPath: playerID
       value: 1
       objectReference: {fileID: 0}
@@ -2165,6 +2193,22 @@ PrefabInstance:
     - target: {fileID: 1531914767690378206, guid: 5ce51de4739eeef458765afe6bf3995b, type: 3}
       propertyPath: m_Name
       value: Player 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2029653181941733271, guid: 5ce51de4739eeef458765afe6bf3995b, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2029653181941733271, guid: 5ce51de4739eeef458765afe6bf3995b, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2029653181941733271, guid: 5ce51de4739eeef458765afe6bf3995b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2029653181941733271, guid: 5ce51de4739eeef458765afe6bf3995b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4250766745744355329, guid: 5ce51de4739eeef458765afe6bf3995b, type: 3}
       propertyPath: m_Actions
@@ -2194,6 +2238,10 @@ PrefabInstance:
       propertyPath: activateAbility
       value: 
       objectReference: {fileID: 63792865569638929, guid: 5c3f7db56244b784e8c86262d8572749, type: 3}
+    - target: {fileID: 5169951693771603156, guid: 5ce51de4739eeef458765afe6bf3995b, type: 3}
+      propertyPath: attackInputActionReference
+      value: 
+      objectReference: {fileID: -16371619295761739, guid: 5c3f7db56244b784e8c86262d8572749, type: 3}
     - target: {fileID: 5169951693771603156, guid: 5ce51de4739eeef458765afe6bf3995b, type: 3}
       propertyPath: thisPlayerControlSchemeName
       value: Player1
