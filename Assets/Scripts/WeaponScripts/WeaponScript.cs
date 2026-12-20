@@ -1,4 +1,5 @@
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class WeaponScript : MonoBehaviour
@@ -8,11 +9,12 @@ public class WeaponScript : MonoBehaviour
     protected float arcHeight = 1f;
     protected float duration = 1;
     protected int weaponDirection = 0;
-
+    public float WeaponDamage { get; protected set; } = 1;
+    public float thisWeaponCooldown = 2;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+       
     }
     public virtual void OnBirth(GameObject player)
     {

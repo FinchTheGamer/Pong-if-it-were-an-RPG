@@ -10,6 +10,7 @@ public class BoomerangWeaponScript : WeaponScript
         endingpointDistanceFromStart = new Vector2(0, -2);
         weaponDirection = player.GetComponent<PlayerScript>().myDirection;
         arcHeight = 2;
+        thisWeaponCooldown = 5;
     }
     
     protected override IEnumerator DoAttack()
@@ -41,6 +42,7 @@ public class BoomerangWeaponScript : WeaponScript
 
             //we also need to rotate a little
             transform.rotation = Quaternion.Euler(transform.rotation.eulerAngles.x, transform.rotation.eulerAngles.y, transform.rotation.eulerAngles.z + 2);
+            //do we need to rotate this by 2 * Time.deltaTime?
             yield return null;
         }
         StartCoroutine(Dissipate());

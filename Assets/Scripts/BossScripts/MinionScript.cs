@@ -79,6 +79,13 @@ public class MinionScript : ProjectileScript
             {
                 DamageThisMinion(collision.gameObject.GetComponent<BallScript>().BallDamage);
             }
+        }
+        if (collision.gameObject.CompareTag("WeaponTag"))
+        {
+            if (canBeDamaged)
+            {
+                DamageThisMinion((int)collision.gameObject.GetComponent<WeaponScript>().WeaponDamage);
+            }
 
         }
         //Destroy(gameObject);
