@@ -31,6 +31,7 @@ public class WeaponScript : MonoBehaviour
     public virtual void OnBirth(GameObject player)
     {
         myPlayer = player;
+        Debug.Log(myPlayer.name);
         endingpointDistanceFromStart = new Vector2(0, 1);
         weaponDirection = player.GetComponent<PlayerScript>().myDirection;
         gameObject.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Kinematic;

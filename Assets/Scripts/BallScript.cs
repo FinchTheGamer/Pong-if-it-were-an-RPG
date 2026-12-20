@@ -49,7 +49,11 @@ public class BallScript : MonoBehaviour
         {
             playerWhoWasLastHit = collision2D.gameObject;
             ballSpriteRenderer.color = playerWhoWasLastHit.GetComponent<PlayerScript>().PlayerTint;
-
+        }
+        if (collision2D.gameObject.CompareTag("WeaponTag"))
+        {
+            playerWhoWasLastHit = collision2D.gameObject.GetComponent<WeaponScript>().MyPlayer;
+            ballSpriteRenderer.color = playerWhoWasLastHit.GetComponent<PlayerScript>().PlayerTint;
         }
     }
     private void ConnectReferences()

@@ -57,8 +57,9 @@ public class StartGameCanvasScript : MonoBehaviour
                 new GameManagerScript.PlayerEndGameScore
                 (
                     ((PlayerEndGameScores[j].playerHealth) + (newPlayerAlltimeScores[j].playerHealth)), 
-                    ((PlayerEndGameScores[j].playerScore) + (newPlayerAlltimeScores[j].playerScore))
+                    ((PlayerEndGameScores[j].playerScore) + (newPlayerAlltimeScores[j].playerScore)) //is it updating?
                 );
+            Debug.Log($"Old score: {(PlayerEndGameScores[j].playerScore)}; Added Score: {newPlayerAlltimeScores[j].playerScore}");
         }
         
         for (int i = 0; i < PlayerStatBlocks.Length; i++)

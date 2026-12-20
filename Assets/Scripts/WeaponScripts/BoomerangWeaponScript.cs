@@ -8,6 +8,7 @@ public class BoomerangWeaponScript : WeaponScript
     {
 
         myPlayer = player;
+        Debug.Log($"My Player = {myPlayer}");
         endingpointDistanceFromStart = new Vector2(0, -2);
         weaponDirection = player.GetComponent<PlayerScript>().myDirection;
         arcHeight = 7;
