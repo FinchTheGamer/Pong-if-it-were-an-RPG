@@ -1,0 +1,33 @@
+using System.Collections;
+using UnityEngine;
+
+public class WeaponScript : MonoBehaviour
+{
+    protected GameObject myPlayer;
+    protected Vector2 endingpointDistanceFromStart;
+    protected float arcHeight = 1f;
+    protected float duration = 1;
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        
+    }
+    public void OnBirth(GameObject player)
+    {
+        myPlayer = player;
+        endingpointDistanceFromStart = new Vector2(0, -1);
+    }
+    public void OnAttack()
+    {
+        StartCoroutine(DoAttack());
+    }
+    protected virtual IEnumerator DoAttack()
+    {
+        for (int i = 0; i < 10; i++)
+        {
+            transform.position = new Vector2(transform.position.x + Time.deltaTime, transform.position.y);
+            yield return null;
+        }
+        
+    }
+}

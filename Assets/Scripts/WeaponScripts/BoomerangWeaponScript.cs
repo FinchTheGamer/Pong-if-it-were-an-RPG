@@ -1,27 +1,10 @@
 using System.Collections;
 using UnityEngine;
 
-public class WeaponScript : MonoBehaviour
+public class BoomerangWeaponScript : WeaponScript
 {
-    GameObject myPlayer;
-    Vector2 endingpointDistanceFromStart;
-    float arcHeight = 1f;
-    float duration = 1;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-    public void OnBirth(GameObject player)
-    {
-        myPlayer = player;
-        endingpointDistanceFromStart = new Vector2(0, -1);
-    }
-    public void OnAttack()
-    {
-        StartCoroutine(DoAttack());
-    }
-    IEnumerator DoAttack()
+    protected override IEnumerator DoAttack()
     {
         //we need a start point...
         /*You know what a really cool and useful thing is? Vector2.Lerp! Lerp gets two points in space and cuts it into chunks!
@@ -34,20 +17,20 @@ public class WeaponScript : MonoBehaviour
         Vector2 lerp = Vector2.zero;
         float elapsed = 0f;
         float t = 0; //for fun things!
-        if(!(Vector2.Distance(transform.position, goalPosition) > 0.1f))
+        if (!(Vector2.Distance(transform.position, goalPosition) > 0.1f))
         {
             Debug.Log("No lerp..."); //depression
         }
         while (Vector2.Distance(transform.position, goalPosition) > 0.1f)
         {
             elapsed += Time.deltaTime;
-            t = Mathf.Clamp01(elapsed/duration);
+            t = Mathf.Clamp01(elapsed / duration);
             lerp = Vector2.Lerp(startingPosition, goalPosition, t);
             transform.position = new Vector2(lerp.x + Mathf.Sin(Mathf.PI * t) * arcHeight, lerp.y);//so we should theoretically iterate along the arc
             Debug.Log($"Lerping! Position: {transform.position}; Lerp: {Vector2.Lerp(startingPosition, goalPosition, t)}");
             yield return null;
         }
 
-        
+
     }
 }
