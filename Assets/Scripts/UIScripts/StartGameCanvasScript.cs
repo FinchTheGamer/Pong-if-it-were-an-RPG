@@ -4,13 +4,14 @@ using UnityEngine.UI;
 public class StartGameCanvasScript : MonoBehaviour
 {
     public GameObject[] PlayerStatBlocks;
+    GameManagerScript.PlayerEndGameScore[] PlayerEndGameScores;
     public Button playButton;
     public Button BossSelectScreenActivate;
     public Button InventoryScreenActivate;
     public GameObject StartScreenPanel;
     public GameObject BossSelectScreenPanel;
     public GameObject InventoryScreenPanel;
-    public delegate float[] GetPlayerAllTimeScores();
+    public delegate GameManagerScript.PlayerEndGameScore[] GetPlayerAllTimeScores();
     public static GetPlayerAllTimeScores OnGetPlayerAllTimeScores;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -46,12 +47,25 @@ public class StartGameCanvasScript : MonoBehaviour
     }
     void UpdatePlayerStatBlocks()
     {
-        float[] newPlayerAlltimeScores = OnGetPlayerAllTimeScores.Invoke();
+        GameManagerScript.PlayerEndGameScore[] newPlayerAlltimeScores = OnGetPlayerAllTimeScores.Invoke();
         Debug.Log("Running UpdatePlayerStatBlocks");
+        Debug.Log($"{PlayerEndGameScores}"); //uh oh this is empty. Why?
+        PlayerEndGameScores = new GameManagerScript.PlayerEndGameScore[newPlayerAlltimeScores.Length];
+        for (int j = 0; j < newPlayerAlltimeScores.Length; j++)
+        {
+            PlayerEndGameScores[j] = 
+                new GameManagerScript.PlayerEndGameScore
+                (
+                    ((PlayerEndGameScores[j].playerHealth) + (newPlayerAlltimeScores[j].playerHealth)), 
+                    ((PlayerEndGameScores[j].playerScore) + (newPlayerAlltimeScores[j].playerScore))
+                );
+        }
+        
         for (int i = 0; i < PlayerStatBlocks.Length; i++)
         {
             Debug.Log(PlayerStatBlocks[i].GetComponentInChildren<Text>().text);
-            PlayerStatBlocks[i].GetComponentInChildren<Text>().text = $"Highscore: {newPlayerAlltimeScores[i]}";
+            
+            PlayerStatBlocks[i].GetComponentInChildren<Text>().text = $"Highscore: {PlayerEndGameScores[i].playerScore}";
         }
     }
     private void OnDisable()

@@ -1,12 +1,13 @@
 using UnityEngine;
 using System.Collections.Generic;
 using NUnit.Framework.Internal;
+using JetBrains.Annotations;
 public class GameManagerScript : MonoBehaviour
 {
     public GameObject[] players;
     
     private GameObject[] goals;
-    private float[] playerAllTimeScores;
+    private PlayerEndGameScore[] playerAllTimeScores;
     public delegate void UpdatePlayerUIAction(GameObject whichPlayer, int newPlayerHealth, int newPlayerScore);
     public UpdatePlayerUIAction OnUpdatePlayerUI;
     public delegate void NewGameAction();
@@ -45,6 +46,7 @@ public class GameManagerScript : MonoBehaviour
         BossLevelButtonScript.OnStartLevel += NEWGAME;
         BossScript.OnGameHasBeenWon += GameOver;
         StartGameCanvasScript.OnGetPlayerAllTimeScores += GetAllTimePlayerScores;
+        Debug.Log(StartGameCanvasScript.OnGetPlayerAllTimeScores);
     }
     void Start()
     {
@@ -57,8 +59,16 @@ public class GameManagerScript : MonoBehaviour
         for (int i = 0; i < players.Length; i++)
         {
             temporaryHolderArray[i] = players[i].GetComponent<PlayerScript>().PlayerScore;
+            Debug.Log($"players[i].GetComponent<PlayerScript>().PlayerScore = {players[i].GetComponent<PlayerScript>().PlayerScore}");
         }
-        playerAllTimeScores = temporaryHolderArray;
+        PlayerEndGameScore[] temporaryEndGameScoreHolderArray = new PlayerEndGameScore[players.Length];
+        for (int x = 0; x < temporaryHolderArray.Length; x++)
+        {
+            Debug.Log($"player {x} health: {players[x].GetComponent<PlayerScript>().PlayerHealth}");
+            temporaryEndGameScoreHolderArray[x] = new PlayerEndGameScore(players[x].GetComponent<PlayerScript>().PlayerHealth, (int)temporaryHolderArray[x]);
+            Debug.Log($"{players[x].name}");
+        }
+        playerAllTimeScores = temporaryEndGameScoreHolderArray;
     }
     public void NewGame()
     {
@@ -139,11 +149,17 @@ public class GameManagerScript : MonoBehaviour
             {
                 temporaryHolderArray[i] = players[i].GetComponent<PlayerScript>().PlayerScore;
             }
-            playerAllTimeScores = temporaryHolderArray;
+            for (int x = 0; x < temporaryHolderArray.Length; x++)
+            {
+                playerAllTimeScores[x] = new PlayerEndGameScore(players[x].GetComponent<PlayerScript>().PlayerHealth, (int)temporaryHolderArray[x]); 
+                //adds the playerhealth they ended the game at and their score this round 
+            }
+            
         }
     }
-    private float[] GetAllTimePlayerScores()
+    private PlayerEndGameScore[] GetAllTimePlayerScores()
     {
+        Debug.Log("Returning all scores...");
         return playerAllTimeScores;
     }
 }
