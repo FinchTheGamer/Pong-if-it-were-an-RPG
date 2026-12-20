@@ -6,6 +6,7 @@ public class GameManagerScript : MonoBehaviour
     public GameObject[] players;
     
     private GameObject[] goals;
+    private float[] playerAllTimeScores;
     public delegate void UpdatePlayerUIAction(GameObject whichPlayer, int newPlayerHealth, int newPlayerScore);
     public UpdatePlayerUIAction OnUpdatePlayerUI;
     public delegate void NewGameAction();
@@ -43,6 +44,7 @@ public class GameManagerScript : MonoBehaviour
         PlayerScript.OnDie += PlayerDies;
         BossLevelButtonScript.OnStartLevel += NEWGAME;
         BossScript.OnGameHasBeenWon += GameOver;
+        StartGameCanvasScript.OnGetPlayerAllTimeScores += GetAllTimePlayerScores;
     }
     void Start()
     {
@@ -51,7 +53,12 @@ public class GameManagerScript : MonoBehaviour
         goals = GameObject.FindGameObjectsWithTag("GoalTag");
         GameObject.FindGameObjectWithTag("EndGameCanvasTag").GetComponent<EndGameCanvasScript>().OnGetPlayerScore += ReturnFinalPlayerScores;
         Debug.Log($"{gameObject} has ran!");
- 
+        float[] temporaryHolderArray = new float[players.Length];
+        for (int i = 0; i < players.Length; i++)
+        {
+            temporaryHolderArray[i] = players[i].GetComponent<PlayerScript>().PlayerScore;
+        }
+        playerAllTimeScores = temporaryHolderArray;
     }
     public void NewGame()
     {
@@ -110,6 +117,7 @@ public class GameManagerScript : MonoBehaviour
     {
         GameObject.FindGameObjectWithTag("EndGameCanvasTag").GetComponent<EndGameCanvasScript>().OnGetPlayerScore -= ReturnFinalPlayerScores;
         BossScript.OnGameHasBeenWon -= GameOver;
+        StartGameCanvasScript.OnGetPlayerAllTimeScores -= GetAllTimePlayerScores;
     }
     private void PlayerDies(GameObject playerThatDied)
     {
@@ -126,6 +134,16 @@ public class GameManagerScript : MonoBehaviour
         {
             OnGameOver.Invoke(winOrLose);
             canRunGameOver = false;
+            float[] temporaryHolderArray = new float[players.Length];
+            for (int i = 0; i < players.Length; i++)
+            {
+                temporaryHolderArray[i] = players[i].GetComponent<PlayerScript>().PlayerScore;
+            }
+            playerAllTimeScores = temporaryHolderArray;
         }
+    }
+    private float[] GetAllTimePlayerScores()
+    {
+        return playerAllTimeScores;
     }
 }
