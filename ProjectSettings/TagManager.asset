@@ -10,6 +10,7 @@ TagManager:
   - GoalTag
   - EndGameCanvasTag
   - BumperTag
+  - WeaponTag
   layers:
   - Default
   - TransparentFX

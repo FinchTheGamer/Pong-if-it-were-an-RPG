@@ -4,6 +4,14 @@ using UnityEngine;
 public class BoomerangWeaponScript : WeaponScript
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public override void OnBirth(GameObject player)
+    {
+        myPlayer = player;
+        endingpointDistanceFromStart = new Vector2(0, -2);
+        weaponDirection = player.GetComponent<PlayerScript>().myDirection;
+        arcHeight = 2;
+    }
+    
     protected override IEnumerator DoAttack()
     {
         //we need a start point...
@@ -15,6 +23,7 @@ public class BoomerangWeaponScript : WeaponScript
         Vector2 startingPosition = transform.position;
         Vector2 goalPosition = (Vector2)transform.position + endingpointDistanceFromStart;
         Vector2 lerp = Vector2.zero;
+
         float elapsed = 0f;
         float t = 0; //for fun things!
         if (!(Vector2.Distance(transform.position, goalPosition) > 0.1f))
@@ -26,11 +35,15 @@ public class BoomerangWeaponScript : WeaponScript
             elapsed += Time.deltaTime;
             t = Mathf.Clamp01(elapsed / duration);
             lerp = Vector2.Lerp(startingPosition, goalPosition, t);
-            transform.position = new Vector2(lerp.x + Mathf.Sin(Mathf.PI * t) * arcHeight, lerp.y);//so we should theoretically iterate along the arc
+            transform.position = new Vector2(lerp.x + (Mathf.Sin(Mathf.PI * t) * arcHeight * weaponDirection), lerp.y);//so we should theoretically iterate along the arc
+            //this needs to be changed depending on the direction...
             Debug.Log($"Lerping! Position: {transform.position}; Lerp: {Vector2.Lerp(startingPosition, goalPosition, t)}");
+
+            //we also need to rotate a little
+            transform.rotation = Quaternion.Euler(transform.rotation.eulerAngles.x, transform.rotation.eulerAngles.y, transform.rotation.eulerAngles.z + 2);
             yield return null;
         }
-
+        StartCoroutine(Dissipate());
 
     }
 }

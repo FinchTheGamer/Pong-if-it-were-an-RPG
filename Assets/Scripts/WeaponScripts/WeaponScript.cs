@@ -7,15 +7,18 @@ public class WeaponScript : MonoBehaviour
     protected Vector2 endingpointDistanceFromStart;
     protected float arcHeight = 1f;
     protected float duration = 1;
+    protected int weaponDirection = 0;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         
     }
-    public void OnBirth(GameObject player)
+    public virtual void OnBirth(GameObject player)
     {
         myPlayer = player;
         endingpointDistanceFromStart = new Vector2(0, -1);
+        weaponDirection = player.GetComponent<PlayerScript>().myDirection;
     }
     public void OnAttack()
     {
@@ -28,6 +31,12 @@ public class WeaponScript : MonoBehaviour
             transform.position = new Vector2(transform.position.x + Time.deltaTime, transform.position.y);
             yield return null;
         }
-        
+        StartCoroutine(Dissipate());
     }
+    protected virtual IEnumerator Dissipate()
+    {
+        Destroy(gameObject);
+        yield return null;
+    }
+
 }
