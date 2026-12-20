@@ -6,6 +6,7 @@ public class WeaponScript : MonoBehaviour
     GameObject myPlayer;
     Vector2 endingpointDistanceFromStart;
     float lerpStep = 0.1f;
+    float duration = 1;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -22,15 +23,20 @@ public class WeaponScript : MonoBehaviour
         /*You know what a really cool and useful thing is? Vector2.Lerp! Lerp gets two points in space and cuts it into chunks!
          You can then pass one more value into it to get that step. That doesn't make sense at first. Imagine you had Point A at (0,0) and Point B at
         (10,0). Running Vector2.Lerp(A,B,0.3) gets us (3,0)*/
+        /*That's how to move something in a straight line... but how about an arc? this is where Mathf.Sin(t * Mathf.PI) comes in!
+         It starts at zero, peaks at 1 when t = 0.5, and hits 0 again when t = 1*/
         Vector2 startingPosition = transform.position;
         Vector2 goalPosition = (Vector2)transform.position + endingpointDistanceFromStart;
-        while (Vector2.Distance(startingPosition, goalPosition) > 0.1f)
+        float elapsed = 0f;
+        float t = 0; //for fun things!
+        while (Vector2.Distance(transform.position, goalPosition) > 0.1f)
         {
-            transform.position = Vector2.Lerp(startingPosition, goalPosition, lerpStep);
-            lerpStep += 0.1f;
+            elapsed += Time.deltaTime;
+            t = Mathf.Clamp01(elapsed/duration);
+            transform.position = Vector2.Lerp(startingPosition, goalPosition, t); //so we should theoretically iterate along the arc
             yield return null;
         }
-        lerpStep = 0.1f;
+
         
     }
 }
