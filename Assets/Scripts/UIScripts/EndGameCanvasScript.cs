@@ -11,13 +11,15 @@ public class EndGameCanvasScript : MonoBehaviour
     [SerializeField] private GameObject GameOverLiteralText; //like literally Game Over
     public delegate GameManagerScript.PlayerEndGameScore[] GetPlayerScore(); // crazy that they let me do that with structs
     public GetPlayerScore OnGetPlayerScore;
+    GameManagerScript GAME;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         DontDestroyOnLoad(gameObject);
         ReturnToMenuButton.onClick.AddListener(GameObject.FindGameObjectWithTag("LevelLauncherTag").GetComponent<LevelLauncherScript>().ReturnToMenu);
-        GameObject.FindGameObjectWithTag("GameController").GetComponent<GameManagerScript>().OnGameOver += GameOver;
-        GameObject.FindGameObjectWithTag("GameController").GetComponent<GameManagerScript>().OnNewGame += NewGame;
+        GAME = GameObject.FindGameObjectWithTag("GameController").GetComponent<GameManagerScript>();
+        GAME.OnGameOver += GameOver;
+        GAME.OnNewGame += NewGame;
 
         NewGame(); 
     }
@@ -57,8 +59,8 @@ public class EndGameCanvasScript : MonoBehaviour
 
     private void OnDestroy()
     {
-        GameObject.FindGameObjectWithTag("GameController").GetComponent<GameManagerScript>().OnGameOver -= GameOver;
-        GameObject.FindGameObjectWithTag("GameController").GetComponent<GameManagerScript>().OnNewGame -= NewGame;
+        GAME.OnGameOver -= GameOver;
+        GAME.OnNewGame -= NewGame;
     }
 
 }
