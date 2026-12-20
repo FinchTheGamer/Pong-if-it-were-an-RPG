@@ -1,5 +1,6 @@
-using UnityEngine;
 
+using UnityEngine;
+using System.Collections.Generic;
 public class PlayerScript : MonoBehaviour
 {
     [SerializeField] int playerID;
@@ -22,6 +23,7 @@ public class PlayerScript : MonoBehaviour
     }
     public int PlayerScore { get; private set; } = 0;
     public GameObject weapon;
+    public List<string> myAvailableWeapons = new List<string>() { "Basic Sword" };
     public bool inAfterLife = false;
     [SerializeField ]private Vector2 thisPlayerSpawnLocation = new Vector2(-8, 0);
     private Color playerTint;
@@ -32,8 +34,6 @@ public class PlayerScript : MonoBehaviour
     public static UpdatePlayerScoreOrHealth OnUpdatePlayerScoreOrHealth;
     public delegate void DieAction(GameObject who);
     public static DieAction OnDie;
-
-
     [SerializeField] DatabaseScript database;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created

@@ -36,7 +36,7 @@ public class GameManagerScript : MonoBehaviour
             playerScore = score;
         }
     }
-
+    public static List<string> totalWeaponsInGame = new List<string>() {"Basic Sword", "Boomerang"};
     // Start is called once before the first execution of Update after the MonoBehaviour is createdvo
     private void Awake()
     {

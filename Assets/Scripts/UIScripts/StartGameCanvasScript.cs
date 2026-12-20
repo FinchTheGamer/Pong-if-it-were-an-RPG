@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -5,6 +6,7 @@ public class StartGameCanvasScript : MonoBehaviour
 {
     public GameObject[] PlayerStatBlocks;
     GameManagerScript.PlayerEndGameScore[] PlayerEndGameScores;
+    GameManagerScript GAME;
     public Button playButton;
     public Button BossSelectScreenActivate;
     public Button InventoryScreenActivate;
@@ -13,13 +15,21 @@ public class StartGameCanvasScript : MonoBehaviour
     public GameObject InventoryScreenPanel;
     public delegate GameManagerScript.PlayerEndGameScore[] GetPlayerAllTimeScores();
     public static GetPlayerAllTimeScores OnGetPlayerAllTimeScores;
+    public delegate void UpdateWeaponsAvailableToAPlayerAction(GameObject whichPlayer, List<string> availableWeapons);
+    public UpdateWeaponsAvailableToAPlayerAction OnUpdateWeaponsAvailableToAPlayer;
+    [SerializeField] WeaponSelectDropdownScript[] weaponSelectDropdownScripts;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        GAME = GameObject.FindGameObjectWithTag("GameController").GetComponent<GameManagerScript>();
         playButton.onClick.AddListener(GameObject.FindGameObjectWithTag("LevelLauncherTag").GetComponent<LevelLauncherScript>().LaunchMainGame);
         playButton.onClick.AddListener(GameObject.FindGameObjectWithTag("GameController").GetComponent<GameManagerScript>().NewGame);
         BossSelectScreenActivate.onClick.AddListener(ChangeToBossSelectScreen);
         InventoryScreenActivate.onClick.AddListener(ChangeToInventoryScreen);
+        for (int m = 0; m < weaponSelectDropdownScripts.Length; m++)
+        {
+            OnUpdateWeaponsAvailableToAPlayer += weaponSelectDropdownScripts[m].UpdateWeaponsAvailable;   
+        }
         ReturnToMenuButtonScript.OnReturnToMenuButtonPressed += ChangeToStartScreen;
         //BossSelectScreenActivate.onClick.AddListener(GameObject.FindGameObjectWithTag("GameController").GetComponent<GameManagerScript>().NewGame);
         ChangeToStartScreen();
@@ -44,12 +54,16 @@ public class StartGameCanvasScript : MonoBehaviour
         BossSelectScreenPanel.SetActive(false);
         Debug.Log("Running Change To Inventory Screen");
         UpdatePlayerStatBlocks();
+        for (int k = 0; k < GAME.players.Length; k++)
+        {
+            UpdateWeaponsAvailableToAPlayer(GAME.players[k]);
+        }
     }
     void UpdatePlayerStatBlocks()
     {
         GameManagerScript.PlayerEndGameScore[] newPlayerAlltimeScores = OnGetPlayerAllTimeScores.Invoke();
         Debug.Log("Running UpdatePlayerStatBlocks");
-        Debug.Log($"{PlayerEndGameScores}"); //uh oh this is empty. Why?
+        Debug.Log($"{PlayerEndGameScores}"); //uh oh this is empty. Why? 
         PlayerEndGameScores = new GameManagerScript.PlayerEndGameScore[newPlayerAlltimeScores.Length];
         for (int j = 0; j < newPlayerAlltimeScores.Length; j++)
         {
@@ -64,13 +78,35 @@ public class StartGameCanvasScript : MonoBehaviour
         
         for (int i = 0; i < PlayerStatBlocks.Length; i++)
         {
-            Debug.Log(PlayerStatBlocks[i].GetComponentInChildren<Text>().text);
+
             
             PlayerStatBlocks[i].GetComponentInChildren<Text>().text = $"Highscore: {PlayerEndGameScores[i].playerScore}";
         }
+        Debug.Log("UpdatePlayerStatBlocks Finished");
+    }
+    void UpdateWeaponsAvailableToAPlayer(GameObject playerInQuestion)
+    {
+        //how are we even going to do this?
+        //we need to change the weapons available to a player in the dropdown menu by grabbing their weapons available and updating their corresponding menu
+        Debug.Log(OnUpdateWeaponsAvailableToAPlayer);
+        //Null????? why is it null?? what does it even mean to be null??
+        Debug.Log(OnUpdateWeaponsAvailableToAPlayer.GetInvocationList().Length == 0);
+        foreach (System.Delegate thingThatIsListening in OnUpdateWeaponsAvailableToAPlayer.GetInvocationList())
+        {
+            Debug.Log($"Listener: {thingThatIsListening.Target}");
+        }
+        OnUpdateWeaponsAvailableToAPlayer.Invoke(playerInQuestion, playerInQuestion.GetComponent<PlayerScript>().myAvailableWeapons);
+        //for some reason its empty
+
+
+        
     }
     private void OnDisable()
     {
         ReturnToMenuButtonScript.OnReturnToMenuButtonPressed -= ChangeToStartScreen;
+        for (int m = 0; m < weaponSelectDropdownScripts.Length; m++)
+        {
+            OnUpdateWeaponsAvailableToAPlayer -= weaponSelectDropdownScripts[m].UpdateWeaponsAvailable;
+        }
     }
 }
