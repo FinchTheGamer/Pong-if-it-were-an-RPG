@@ -15,13 +15,14 @@ public class WeaponScript : MonoBehaviour
 
     }
     protected Vector2 endingpointDistanceFromStart;
-    protected Vector2 startingPosition = new Vector2(1,0); //this is calculated in relative to the player
+    protected Vector2 startingPosition = new Vector2(0,-1); //this is calculated in relative to the player
     protected float goalDegreesRotated = 180;
     protected float arcHeight = 1f;
     protected float duration = 1;
     protected int weaponDirection = 0;
     public float WeaponDamage { get; protected set; } = 1;
     public float thisWeaponCooldown = 2;
+    public float WeaponSpeed { get; protected set; } = 520; //in this script it means rotation speed, but it can mean whatever is necessary
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -30,9 +31,10 @@ public class WeaponScript : MonoBehaviour
     public virtual void OnBirth(GameObject player)
     {
         myPlayer = player;
-        endingpointDistanceFromStart = new Vector2(0, -1);
+        endingpointDistanceFromStart = new Vector2(0, 1);
         weaponDirection = player.GetComponent<PlayerScript>().myDirection;
         gameObject.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Kinematic;
+        transform.rotation = Quaternion.Euler(0, 0, -138);
     }
     public void OnAttack()
     {
@@ -52,12 +54,11 @@ public class WeaponScript : MonoBehaviour
             transform.position += (myPlayer.transform.position - snapshotPlayerPosition); // the distance
             snapshotPlayerPosition = myPlayer.transform.position;
 
-            transform.RotateAround(snapshotPlayerPosition, Vector3.forward * weaponDirection, 180 * Time.deltaTime);
-            degreesRotated += 180 * Time.deltaTime;
+            transform.RotateAround(snapshotPlayerPosition, Vector3.forward * weaponDirection, WeaponSpeed * Time.deltaTime);
+            degreesRotated += WeaponSpeed * Time.deltaTime;
             /* 30 is the speed, multiplying by direction reverses for player */
             yield return null;
         }
-        yield return new WaitForSeconds(1f);
         StartCoroutine(Dissipate());
     }
     protected virtual IEnumerator Dissipate()
