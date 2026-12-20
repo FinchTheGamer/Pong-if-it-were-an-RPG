@@ -4,7 +4,7 @@ public class MinionScript : ProjectileScript
 {
     protected GameObject playerToHunt;
     protected Color originalMinionColor;
-    protected int thisMinionHealth = 10;
+    protected int thisMinionHealth = 1;
     protected int ThisMinionHealth 
     { 
         get

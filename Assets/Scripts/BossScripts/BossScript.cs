@@ -229,6 +229,10 @@ public class BossScript : MonoBehaviour
             OnDamage(collision.gameObject.GetComponent<BallScript>().BallDamage, collision.gameObject.GetComponent<BallScript>().playerWhoWasLastHit);
             OnSpeedUpBall.Invoke(ballSpeedIncrease);
         }
+        if (collision.gameObject.CompareTag("WeaponTag"))
+        {
+            OnDamage((int)collision.gameObject.GetComponent<WeaponScript>().WeaponDamage, collision.gameObject.GetComponent<WeaponScript>().MyPlayer);
+        }
     }
     [ContextMenu("TriggerSecondPhase")]protected void DamageToSecondPhase()
     {

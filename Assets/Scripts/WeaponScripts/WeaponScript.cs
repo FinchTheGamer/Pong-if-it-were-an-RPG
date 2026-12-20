@@ -5,6 +5,15 @@ using UnityEngine;
 public class WeaponScript : MonoBehaviour
 {
     protected GameObject myPlayer;
+    public GameObject MyPlayer
+    {
+        get
+        {
+            return myPlayer;
+        }
+        protected set { myPlayer = value; }
+
+    }
     protected Vector2 endingpointDistanceFromStart;
     protected float arcHeight = 1f;
     protected float duration = 1;

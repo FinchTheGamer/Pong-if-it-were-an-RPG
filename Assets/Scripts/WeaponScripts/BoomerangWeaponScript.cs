@@ -6,10 +6,12 @@ public class BoomerangWeaponScript : WeaponScript
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public override void OnBirth(GameObject player)
     {
+
         myPlayer = player;
         endingpointDistanceFromStart = new Vector2(0, -2);
         weaponDirection = player.GetComponent<PlayerScript>().myDirection;
-        arcHeight = 2;
+        arcHeight = 7;
+        Debug.Log($"{arcHeight}");
         thisWeaponCooldown = 5;
     }
     
