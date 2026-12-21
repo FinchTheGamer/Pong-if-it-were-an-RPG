@@ -50,7 +50,7 @@ public class BossScript : MonoBehaviour
     } //I wasn't sure to have the phase change here or have a special function
 
     //should everything be protected??
-
+    protected GameManagerScript GAME;
     
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -60,6 +60,8 @@ public class BossScript : MonoBehaviour
     }
     protected virtual void StartBehavior()
     {
+        GAME = GameObject.FindGameObjectWithTag("GameController").GetComponent<GameManagerScript>();
+        
         enemySpawnLocation = GenerateRandomSpawnLocation();
         WHEREMYPROJECTILESSPAWN = new Vector2(2, 0); //RISKY RISKY RISKY RISKY?
         transform.position = enemySpawnLocation;
@@ -188,9 +190,18 @@ public class BossScript : MonoBehaviour
     }
     protected void BestowWeaponToAllPlayers(int index)
     {
-        for (int i = 0; i < GameObject.FindGameObjectWithTag("GameController").GetComponent<GameManagerScript>().players.Length; i++)
+        for (int i = 0; i < GAME.players.Length; i++)
         {
-            OnBestowWeapon.Invoke(index, GameObject.FindGameObjectWithTag("GameController").GetComponent<GameManagerScript>().players[i]);
+            if (GAME.players[i].GetComponent<PlayerScript>().myAvailableWeapons.Contains(GameManagerScript.allWeaponsInGame[index].name))
+            {
+                //if the current player's availabe weapon include this weapon
+                break;
+            }
+            else 
+            {
+                OnBestowWeapon.Invoke(index, GameObject.FindGameObjectWithTag("GameController").GetComponent<GameManagerScript>().players[i]);
+            }
+            
         }
     }
     protected virtual void ShootProjectile(GameObject projectile, Vector2 at)

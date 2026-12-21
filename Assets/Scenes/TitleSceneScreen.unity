@@ -549,6 +549,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 6662644043389324644, guid: 416fda25bad179d41bfce5f12ac04194, type: 3}
   m_PrefabInstance: {fileID: 119088606}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &119088608 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8935693547252385605, guid: 416fda25bad179d41bfce5f12ac04194, type: 3}
+  m_PrefabInstance: {fileID: 119088606}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bd7603c3c60242a9e97a8322b7338, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1 &221524355
 GameObject:
   m_ObjectHideFlags: 0
@@ -1663,6 +1674,7 @@ MonoBehaviour:
   InventoryScreenPanel: {fileID: 1259617467}
   weaponSelectDropdownScripts:
   - {fileID: 2004370843553919885}
+  - {fileID: 119088608}
 --- !u!1 &1259617467
 GameObject:
   m_ObjectHideFlags: 0

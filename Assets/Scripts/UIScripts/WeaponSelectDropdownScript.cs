@@ -21,7 +21,8 @@ public class WeaponSelectDropdownScript : MonoBehaviour
     {
         dropdown = gameObject.GetComponent<Dropdown>();
         myPlayer = GameObject.Find(RISKYNameOfMyPlayer);
-        startGameCanvasScript.OnUpdateWeaponsAvailableToAPlayer += UpdateWeaponsAvailable;
+        //startGameCanvasScript.OnUpdateWeaponsAvailableToAPlayer += UpdateWeaponsAvailable;
+        /*Already subscribed to in StartCanvasScript*/
     }
     void Start()
     {
@@ -46,6 +47,7 @@ public class WeaponSelectDropdownScript : MonoBehaviour
         if (myPlayer == null)
         {
             Debug.Log("My Player is null!");
+            myPlayer = GameObject.Find(RISKYNameOfMyPlayer);
         }
         if (who == myPlayer)
         {

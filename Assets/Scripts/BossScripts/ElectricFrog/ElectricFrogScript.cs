@@ -16,7 +16,7 @@ public class ElectricFrogScript : BossScript
     {
         enemySpawnLocation = GenerateRandomSpawnLocation();
         WHEREMYPROJECTILESSPAWN = new Vector2(2, 0);
-        
+        GAME = GameObject.FindGameObjectWithTag("GameController").GetComponent<GameManagerScript>();
         transform.position = enemySpawnLocation;
         attackCooldownDuration = 3;
         EnemyHealth = 9;
@@ -205,6 +205,7 @@ public class ElectricFrogScript : BossScript
         StartCoroutine(SpinAround(360));
         yield return new WaitForSeconds(0.5f);
         Die();
+        BestowWeaponToAllPlayers(1);
         
     }
 }
