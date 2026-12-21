@@ -186,6 +186,13 @@ public class BossScript : MonoBehaviour
         Debug.Log("I'm trying to bestow score");
         OnBestowScore.Invoke(scoreThisEnemyBestows * damage, playerToGive);
     }
+    protected void BestowWeaponToAllPlayers(int index)
+    {
+        for (int i = 0; i < GameObject.FindGameObjectWithTag("GameController").GetComponent<GameManagerScript>().players.Length; i++)
+        {
+            OnBestowWeapon.Invoke(index, GameObject.FindGameObjectWithTag("GameController").GetComponent<GameManagerScript>().players[i]);
+        }
+    }
     protected virtual void ShootProjectile(GameObject projectile, Vector2 at)
     {
         Debug.Log($"Spawned {projectile} at {at}");

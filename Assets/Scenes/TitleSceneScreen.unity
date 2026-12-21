@@ -528,9 +528,17 @@ PrefabInstance:
       value: Weapon Select (1)
       objectReference: {fileID: 0}
     - target: {fileID: 8935693547252385605, guid: 416fda25bad179d41bfce5f12ac04194, type: 3}
+      propertyPath: startGameCanvas
+      value: 
+      objectReference: {fileID: 1008041887}
+    - target: {fileID: 8935693547252385605, guid: 416fda25bad179d41bfce5f12ac04194, type: 3}
       propertyPath: RISKYNameOfMyPlayer
       value: Player 2
       objectReference: {fileID: 0}
+    - target: {fileID: 8935693547252385605, guid: 416fda25bad179d41bfce5f12ac04194, type: 3}
+      propertyPath: startGameCanvasScript
+      value: 
+      objectReference: {fileID: 1008041892}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2628,9 +2636,17 @@ PrefabInstance:
       value: Weapon Select
       objectReference: {fileID: 0}
     - target: {fileID: 8935693547252385605, guid: 416fda25bad179d41bfce5f12ac04194, type: 3}
+      propertyPath: startGameCanvas
+      value: 
+      objectReference: {fileID: 1008041887}
+    - target: {fileID: 8935693547252385605, guid: 416fda25bad179d41bfce5f12ac04194, type: 3}
       propertyPath: RISKYNameOfMyPlayer
       value: Player 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8935693547252385605, guid: 416fda25bad179d41bfce5f12ac04194, type: 3}
+      propertyPath: startGameCanvasScript
+      value: 
+      objectReference: {fileID: 1008041892}
     - target: {fileID: 8935693547252385605, guid: 416fda25bad179d41bfce5f12ac04194, type: 3}
       propertyPath: weaponsAvailable.Array.size
       value: 1

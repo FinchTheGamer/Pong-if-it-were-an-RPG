@@ -10,8 +10,8 @@ public class WeaponSelectDropdownScript : MonoBehaviour
     public List<string> weaponsAvailable = new List<string>();
     [SerializeField] string RISKYNameOfMyPlayer;
     [SerializeField] GameObject myPlayer;
-    GameObject startGameCanvas;
-    StartGameCanvasScript startGameCanvasScript;
+    [SerializeField] GameObject startGameCanvas;
+    [SerializeField] StartGameCanvasScript startGameCanvasScript;
     Dropdown dropdown;
     int lastDropdownValue = 0;
     public delegate void SetPlayerWeaponAction(GameObject player, int weaponID);
@@ -21,15 +21,15 @@ public class WeaponSelectDropdownScript : MonoBehaviour
     {
         dropdown = gameObject.GetComponent<Dropdown>();
         myPlayer = GameObject.Find(RISKYNameOfMyPlayer);
+        startGameCanvasScript.OnUpdateWeaponsAvailableToAPlayer += UpdateWeaponsAvailable;
     }
     void Start()
     {
         
-        startGameCanvas = GameObject.FindGameObjectWithTag("StartGameCanvasTag");
-        startGameCanvasScript = startGameCanvas.GetComponent<StartGameCanvasScript>();
+
         dropdown.onValueChanged.AddListener(DropdownSelectionMade);
         Debug.Log($"Start Game Canvas: {startGameCanvas.name}; Start Game Canvas Script: {startGameCanvasScript.name}");
-        startGameCanvasScript.OnUpdateWeaponsAvailableToAPlayer += UpdateWeaponsAvailable;
+        
         Debug.Log($"Subscribed to {startGameCanvasScript.OnUpdateWeaponsAvailableToAPlayer}");
         ////DEBUG
         //UpdateWeaponsAvailable(myPlayer, weaponsAvailable);

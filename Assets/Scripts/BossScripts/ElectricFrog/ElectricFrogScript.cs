@@ -205,5 +205,6 @@ public class ElectricFrogScript : BossScript
         StartCoroutine(SpinAround(360));
         yield return new WaitForSeconds(0.5f);
         Die();
+        
     }
 }
