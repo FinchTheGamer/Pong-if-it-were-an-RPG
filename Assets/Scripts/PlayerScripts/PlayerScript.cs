@@ -56,13 +56,14 @@ public class PlayerScript : MonoBehaviour
         {
             Debug.Log("WHy? I thought I set it to something?");
         }
-        MyAvailableWeapons = new List<string>() { "Basic Sword", "Boomerang" };
+        MyAvailableWeapons = new List<string>() { "Basic Sword"};
         DontDestroyOnLoad(gameObject);
         ConnectReferences();
         
         GAME.OnNewGame += NewGame;
 
         BossScript.OnBestowScore += AddOrSubtractToScore;
+        BossScript.OnBestowWeapon += ReceiveWeapon;
         GoalScript.OnDamagePlayer += AddOrSubtractToHealth;
         HealthPowerup.OnPlayerGetHealthBoost += AddOrSubtractToHealth;
         WeaponSelectDropdownScript.OnSetPlayerWeaponAction += UpdateEquippedWeapon;
@@ -151,10 +152,21 @@ public class PlayerScript : MonoBehaviour
         }
         
     }
+    void ReceiveWeapon(int index, GameObject intendedRecipient)
+    {
+        MyAvailableWeapons.Add(GameManagerScript.totalWeaponsInGame[index]);
+        string[] holdingList = new string[MyAvailableWeapons.Count];
+        for (int n = 0; n < MyAvailableWeapons.Count; n++)
+        {
+            holdingList[n] = MyAvailableWeapons[n];
+        }
+        //System.Array.Sort(holdingList, (a, b) => a.GetComponent<WeaponBase>().menuOrder.CompareTo(b.GetComponent<WeaponBase>().menuOrder));
+    }
     private void OnDestroy()
     {
         BossScript.OnBestowScore -= AddOrSubtractToScore;
         GoalScript.OnDamagePlayer -= AddOrSubtractToHealth;
+        BossScript.OnBestowWeapon -= ReceiveWeapon;
         GAME.OnNewGame -= NewGame;
     }
 }

@@ -32,6 +32,8 @@ public class BossScript : MonoBehaviour
     public static BestowScoreAction OnBestowScore;
     public delegate void GameHasBeenWon(GameManagerScript.WinCondition winOrLose); //LOSE, NONE, WIN
     public static GameHasBeenWon OnGameHasBeenWon;
+    public delegate void BestowWeaponAction(int weaponIndex, GameObject intendedRecipient);
+    public static BestowWeaponAction OnBestowWeapon;
     protected float ballSpeedIncrease = 1.06f;
     protected int currentPhase; //never call this directly
     public int CurrentPhase //I wasn't sure to have the phase change here or have a special function
