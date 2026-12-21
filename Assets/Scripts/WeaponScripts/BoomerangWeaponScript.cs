@@ -43,7 +43,7 @@ public class BoomerangWeaponScript : WeaponScript
             //this needs to be changed depending on the direction...
             
             //we also need to rotate a little
-            transform.rotation = Quaternion.Euler(transform.rotation.eulerAngles.x, transform.rotation.eulerAngles.y, transform.rotation.eulerAngles.z + 2);
+            transform.rotation = Quaternion.Euler(transform.rotation.eulerAngles.x, transform.rotation.eulerAngles.y, transform.rotation.eulerAngles.z + 840 * Time.deltaTime);
             //do we need to rotate this by 2 * Time.deltaTime?
             yield return null;
         }
