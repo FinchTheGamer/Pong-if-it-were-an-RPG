@@ -24,6 +24,18 @@ public class PlayerScript : MonoBehaviour
     public int PlayerScore { get; private set; } = 0;
     public GameObject weapon;
     public List<string> myAvailableWeapons = new List<string>() { "Basic Sword" };
+    public List<string> MyAvailableWeapons
+    {
+        get
+        {
+            return myAvailableWeapons;
+        }
+        set
+        {
+            Debug.Log($"someone set {gameObject.name} to {value}");
+            myAvailableWeapons = value;
+        }
+    }
     public bool inAfterLife = false;
     [SerializeField ]private Vector2 thisPlayerSpawnLocation = new Vector2(-8, 0);
     private Color playerTint;
@@ -39,6 +51,11 @@ public class PlayerScript : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        Debug.Log($"How many weapons do I have? The answer is {myAvailableWeapons.Count}");
+        if (myAvailableWeapons.Count == 0)
+        {
+            Debug.Log("WHy? I thought I set it to something?");
+        }
         DontDestroyOnLoad(gameObject);
         ConnectReferences();
         
@@ -65,6 +82,12 @@ public class PlayerScript : MonoBehaviour
         {
             Die();
         }
+        //DEBUG
+        //if (MyAvailableWeapons.Count == 0)
+        //{
+        //    Debug.Log("I'm zero! You better do something!");
+        //}
+        //DEBUG
     }
     private void ConnectReferences()
     {

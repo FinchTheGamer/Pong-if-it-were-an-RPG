@@ -38,7 +38,7 @@ public class StartGameCanvasScript : MonoBehaviour
     {
         StartScreenPanel.SetActive(false);
         InventoryScreenPanel.SetActive(false);
-        BossSelectScreenPanel.SetActive(true);
+        BossSelectScreenPanel.SetActive(true); //where is the issue?
     }
     void ChangeToStartScreen()
     {
@@ -54,6 +54,7 @@ public class StartGameCanvasScript : MonoBehaviour
         BossSelectScreenPanel.SetActive(false);
         Debug.Log("Running Change To Inventory Screen");
         UpdatePlayerStatBlocks();
+        Debug.Log($"Players.Length:{GAME.players.Length}.");
         for (int k = 0; k < GAME.players.Length; k++)
         {
             UpdateWeaponsAvailableToAPlayer(GAME.players[k]);
@@ -90,12 +91,17 @@ public class StartGameCanvasScript : MonoBehaviour
         //we need to change the weapons available to a player in the dropdown menu by grabbing their weapons available and updating their corresponding menu
         Debug.Log(OnUpdateWeaponsAvailableToAPlayer);
         //Null????? why is it null?? what does it even mean to be null??
-        Debug.Log(OnUpdateWeaponsAvailableToAPlayer.GetInvocationList().Length == 0);
-        foreach (System.Delegate thingThatIsListening in OnUpdateWeaponsAvailableToAPlayer.GetInvocationList())
+        //Debug.Log(OnUpdateWeaponsAvailableToAPlayer.GetInvocationList().Length == 0);
+        //foreach (System.Delegate thingThatIsListening in OnUpdateWeaponsAvailableToAPlayer.GetInvocationList())
+        //{
+        //    Debug.Log($"Listener: {thingThatIsListening.Target}");
+        //}
+        if (playerInQuestion.GetComponent<PlayerScript>().MyAvailableWeapons.Count == 0)
         {
-            Debug.Log($"Listener: {thingThatIsListening.Target}");
+            Debug.Log("Available weapons is... 0! Yayyyy");
         }
-        OnUpdateWeaponsAvailableToAPlayer.Invoke(playerInQuestion, playerInQuestion.GetComponent<PlayerScript>().myAvailableWeapons);
+        //the problem was that list is a reference type and it was being cleared
+        OnUpdateWeaponsAvailableToAPlayer.Invoke(playerInQuestion, new List<string>(playerInQuestion.GetComponent<PlayerScript>().MyAvailableWeapons));
         //for some reason its empty
 
 
@@ -104,9 +110,9 @@ public class StartGameCanvasScript : MonoBehaviour
     private void OnDisable()
     {
         ReturnToMenuButtonScript.OnReturnToMenuButtonPressed -= ChangeToStartScreen;
-        for (int m = 0; m < weaponSelectDropdownScripts.Length; m++)
-        {
-            OnUpdateWeaponsAvailableToAPlayer -= weaponSelectDropdownScripts[m].UpdateWeaponsAvailable;
-        }
+        //for (int m = 0; m < weaponSelectDropdownScripts.Length; m++)
+        //{
+        //    OnUpdateWeaponsAvailableToAPlayer -= weaponSelectDropdownScripts[m].UpdateWeaponsAvailable;
+        //}
     }
 }
