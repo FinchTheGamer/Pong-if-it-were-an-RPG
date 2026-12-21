@@ -23,6 +23,7 @@ public class WeaponScript : MonoBehaviour
     public float WeaponDamage { get; protected set; } = 1;
     public float thisWeaponCooldown = 2;
     public float WeaponSpeed { get; protected set; } = 520; //in this script it means rotation speed, but it can mean whatever is necessary
+    public int weaponID;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

@@ -2,6 +2,7 @@ using UnityEngine;
 using System.Collections.Generic;
 using NUnit.Framework.Internal;
 using JetBrains.Annotations;
+using System.Linq;
 public class GameManagerScript : MonoBehaviour
 {
     public GameObject[] players;
@@ -37,10 +38,14 @@ public class GameManagerScript : MonoBehaviour
         }
     }
     public static List<string> totalWeaponsInGame = new List<string>() {"Basic Sword", "Boomerang"};
+    //the above are names
+    public static List<GameObject> OBJECTSListOfWeaponsInGame = new List<GameObject>();
+
     // Start is called once before the first execution of Update after the MonoBehaviour is createdvo
     private void Awake()
     {
         DontDestroyOnLoad(gameObject);
+        BootListOfWeaponsInGame();
         PlayerScript.OnUpdatePlayerScoreOrHealth += UpdatePlayerUI;
         PlayerScript.OnDie += PlayerDies;
         BossLevelButtonScript.OnStartLevel += NEWGAME;
@@ -156,6 +161,25 @@ public class GameManagerScript : MonoBehaviour
             }
             
         }
+    }
+    void BootListOfWeaponsInGame()
+    {
+        OBJECTSListOfWeaponsInGame = new List<GameObject>(Resources.LoadAll<GameObject>("Weapons"));
+        GameObject[] OBJECTSArrayOfWeaponsInGAme = new GameObject[OBJECTSListOfWeaponsInGame.Count];
+        for (int ü = 0; ü < OBJECTSListOfWeaponsInGame.Count; ü++)
+        {
+            OBJECTSArrayOfWeaponsInGAme[ü] = OBJECTSListOfWeaponsInGame[ü];
+        }
+        System.Array.Sort(OBJECTSArrayOfWeaponsInGAme, (a,b) => a.GetComponent<WeaponScript>().weaponID.CompareTo(b.GetComponent<WeaponScript>().weaponID));
+        for(int ä = 0; ä < OBJECTSArrayOfWeaponsInGAme.Length; ä++)
+        {
+            OBJECTSListOfWeaponsInGame[ä] = OBJECTSArrayOfWeaponsInGAme[ä];
+        }
+        //should sort everything from least WeaponID to greatest
+        //I think this'll work?
+
+        /*This code is necessary for the Player to be able to sort through the list in an intended order, rather than through name, which would disrupt everything as more weapons are added.
+         It works by creating a temporary array, writing the contents of the List into the array, sorting the array, then writing the contents of the array back into the list*/
     }
     private PlayerEndGameScore[] GetAllTimePlayerScores()
     {

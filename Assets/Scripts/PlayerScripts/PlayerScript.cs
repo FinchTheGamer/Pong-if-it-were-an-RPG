@@ -64,6 +64,7 @@ public class PlayerScript : MonoBehaviour
         BossScript.OnBestowScore += AddOrSubtractToScore;
         GoalScript.OnDamagePlayer += AddOrSubtractToHealth;
         HealthPowerup.OnPlayerGetHealthBoost += AddOrSubtractToHealth;
+        WeaponSelectDropdownScript.OnSetPlayerWeaponAction += UpdateEquippedWeapon;
         transform.localScale = new Vector3(1.5f, 1, 1);
         if (playerID == 1)
         {
@@ -128,6 +129,25 @@ public class PlayerScript : MonoBehaviour
         PlayerScore = database.BASEPLAYERSCORE;
         inAfterLife = false;
 
+        
+    }
+    void UpdateEquippedWeapon(GameObject whichPlayerBecauseThisIsConnectedToAStaticEvent, int weaponID)
+    {
+        
+        if (whichPlayerBecauseThisIsConnectedToAStaticEvent == gameObject)
+
+        {
+            Debug.Log($"Equipped weapon of {whichPlayerBecauseThisIsConnectedToAStaticEvent} updated to {GameManagerScript.OBJECTSListOfWeaponsInGame[weaponID].name}");
+            try
+            {
+                weapon = GameManagerScript.OBJECTSListOfWeaponsInGame[weaponID];
+            }
+            catch 
+            {
+                Debug.Log("Weapon was not found in list");
+            }
+            Debug.Log($"After the operation happened, {whichPlayerBecauseThisIsConnectedToAStaticEvent}'s equipped weapon is {whichPlayerBecauseThisIsConnectedToAStaticEvent.GetComponent<PlayerScript>().weapon}");
+        }
         
     }
     private void OnDestroy()

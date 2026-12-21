@@ -1058,3 +1058,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eb46659f871052849824fbd86b34eb76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BoomerangWeaponScript
+  thisWeaponCooldown: 2
+  weaponID: 1
