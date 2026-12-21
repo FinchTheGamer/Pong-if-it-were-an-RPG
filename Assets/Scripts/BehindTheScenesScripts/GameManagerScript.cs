@@ -37,13 +37,27 @@ public class GameManagerScript : MonoBehaviour
             playerScore = score;
         }
     }
+    public class Weapon
+    {
+        public string name;
+        public GameObject prefab;
+        public int ID;
+        public Weapon(string n, GameObject p, int i)
+        {
+            name = n;
+            prefab = p;
+            ID = i;
+        }
+    }
     public static List<string> totalWeaponsInGame = new List<string>() {"Basic Sword", "Boomerang"};
     //the above are names
     public static List<GameObject> OBJECTSListOfWeaponsInGame = new List<GameObject>();
+    public static List<Weapon> allWeaponsInGame = new List<Weapon>(); //is therefore a reference type, so be careful passing it
 
     // Start is called once before the first execution of Update after the MonoBehaviour is createdvo
     private void Awake()
     {
+        
         DontDestroyOnLoad(gameObject);
         BootListOfWeaponsInGame();
         PlayerScript.OnUpdatePlayerScoreOrHealth += UpdatePlayerUI;
@@ -164,26 +178,58 @@ public class GameManagerScript : MonoBehaviour
     }
     void BootListOfWeaponsInGame()
     {
+        allWeaponsInGame = new List<Weapon>() { new Weapon("Basic Sword", null, 0), new Weapon("Boomerang", null, 1) };
         OBJECTSListOfWeaponsInGame = new List<GameObject>(Resources.LoadAll<GameObject>("Weapons"));
         GameObject[] OBJECTSArrayOfWeaponsInGAme = new GameObject[OBJECTSListOfWeaponsInGame.Count];
+
+        
         for (int ü = 0; ü < OBJECTSListOfWeaponsInGame.Count; ü++)
         {
             OBJECTSArrayOfWeaponsInGAme[ü] = OBJECTSListOfWeaponsInGame[ü];
+            //sets this array to equal all the objects in allWeapons
         }
+
         System.Array.Sort(OBJECTSArrayOfWeaponsInGAme, (a,b) => a.GetComponent<WeaponScript>().weaponID.CompareTo(b.GetComponent<WeaponScript>().weaponID));
+
+
         for(int ä = 0; ä < OBJECTSArrayOfWeaponsInGAme.Length; ä++)
         {
-            OBJECTSListOfWeaponsInGame[ä] = OBJECTSArrayOfWeaponsInGAme[ä];
+            allWeaponsInGame[ä].prefab = OBJECTSArrayOfWeaponsInGAme[ä];
         }
+        PrintList(allWeaponsInGame);
+        PrintList(OBJECTSListOfWeaponsInGame);
+        PrintList(OBJECTSArrayOfWeaponsInGAme);
         //should sort everything from least WeaponID to greatest
         //I think this'll work?
 
         /*This code is necessary for the Player to be able to sort through the list in an intended order, rather than through name, which would disrupt everything as more weapons are added.
-         It works by creating a temporary array, writing the contents of the List into the array, sorting the array, then writing the contents of the array back into the list*/
+         It works by creating a temporary array, writing the contents of allWeaponsInGame into the array, sorting the array, then writing the contents of the array back into the list*/
     }
     private PlayerEndGameScore[] GetAllTimePlayerScores()
     {
         Debug.Log("Returning all scores...");
         return playerAllTimeScores;
     }
+    void PrintList(List<GameObject> list)
+    {
+        for (int i = 0; i < list.Count; i++)
+        {
+            Debug.Log(list[i]);
+        }
+    }
+    void PrintList(List<Weapon> list)
+    {
+        for (int i = 0; i < list.Count; i++)
+        {
+            Debug.Log(list[i].name);
+        }
+    }
+    void PrintList(GameObject[] list)
+    {
+        for (int i = 0; i < list.Length; i++)
+        {
+            Debug.Log(list[i].name);
+        }
+    }
+
 }

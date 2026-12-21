@@ -139,10 +139,10 @@ public class PlayerScript : MonoBehaviour
         if (whichPlayerBecauseThisIsConnectedToAStaticEvent == gameObject)
 
         {
-            Debug.Log($"Equipped weapon of {whichPlayerBecauseThisIsConnectedToAStaticEvent} updated to {GameManagerScript.OBJECTSListOfWeaponsInGame[weaponID].name}");
+            Debug.Log($"Equipped weapon of {whichPlayerBecauseThisIsConnectedToAStaticEvent} updated to {GameManagerScript.allWeaponsInGame[weaponID].name}");
             try
             {
-                weapon = GameManagerScript.OBJECTSListOfWeaponsInGame[weaponID];
+                weapon = GameManagerScript.allWeaponsInGame[weaponID].prefab;
             }
             catch 
             {
