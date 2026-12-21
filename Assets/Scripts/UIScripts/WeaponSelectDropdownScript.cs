@@ -13,6 +13,7 @@ public class WeaponSelectDropdownScript : MonoBehaviour
     GameObject startGameCanvas;
     StartGameCanvasScript startGameCanvasScript;
     Dropdown dropdown;
+    int lastDropdownValue = 0;
     public delegate void SetPlayerWeaponAction(GameObject player, int weaponID);
     public static SetPlayerWeaponAction OnSetPlayerWeaponAction;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -30,9 +31,9 @@ public class WeaponSelectDropdownScript : MonoBehaviour
         Debug.Log($"Start Game Canvas: {startGameCanvas.name}; Start Game Canvas Script: {startGameCanvasScript.name}");
         startGameCanvasScript.OnUpdateWeaponsAvailableToAPlayer += UpdateWeaponsAvailable;
         Debug.Log($"Subscribed to {startGameCanvasScript.OnUpdateWeaponsAvailableToAPlayer}");
-        //DEBUG
-        UpdateWeaponsAvailable(myPlayer, weaponsAvailable);
-        //DEBUG
+        ////DEBUG
+        //UpdateWeaponsAvailable(myPlayer, weaponsAvailable);
+        ////DEBUG
     }
     public void UpdateWeaponsAvailable(GameObject who, List<string> wA)
     {
@@ -59,7 +60,7 @@ public class WeaponSelectDropdownScript : MonoBehaviour
             }
             dropdown.ClearOptions(); //first, get rid of all the old options.
             dropdown.AddOptions(wA); //add all the new items
-            dropdown.value = 0; //get to the first value
+            dropdown.value = lastDropdownValue; //get to the first value
             dropdown.RefreshShownValue(); //refreshed
             
         }
@@ -67,6 +68,7 @@ public class WeaponSelectDropdownScript : MonoBehaviour
     }
     private void DropdownSelectionMade(int index)//make sure index is consistent across all those things
     {
+        lastDropdownValue = index;
         Debug.Log($"DropdownSelectionMade called! Index passed: {index};");
         for (int ü = 0; ü < GameManagerScript.OBJECTSListOfWeaponsInGame.Count; ü++)
         {

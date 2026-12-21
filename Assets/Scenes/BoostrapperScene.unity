@@ -1681,7 +1681,7 @@ PrefabInstance:
     - target: {fileID: 994203505273984622, guid: 5ce51de4739eeef458765afe6bf3995b, type: 3}
       propertyPath: weapon
       value: 
-      objectReference: {fileID: 2369697845788569776, guid: f1e12f9ad53065348b68b92f2e09b101, type: 3}
+      objectReference: {fileID: 3279256779884857728, guid: e2c5e8f88df90b549b9ff3ec62e43543, type: 3}
     - target: {fileID: 994203505273984622, guid: 5ce51de4739eeef458765afe6bf3995b, type: 3}
       propertyPath: playerID
       value: 2
