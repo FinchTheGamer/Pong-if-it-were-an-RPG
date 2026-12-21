@@ -56,7 +56,7 @@ public class PlayerScript : MonoBehaviour
         {
             Debug.Log("WHy? I thought I set it to something?");
         }
-        MyAvailableWeapons = new List<string>() { "Basic Sword"};
+        MyAvailableWeapons = new List<string>() { "Basic Sword", "Boomerang" };
         DontDestroyOnLoad(gameObject);
         ConnectReferences();
         

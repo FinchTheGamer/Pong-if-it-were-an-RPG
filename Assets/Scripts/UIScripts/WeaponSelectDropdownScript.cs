@@ -70,10 +70,10 @@ public class WeaponSelectDropdownScript : MonoBehaviour
     {
         lastDropdownValue = index;
         Debug.Log($"DropdownSelectionMade called! Index passed: {index};");
-        for (int ü = 0; ü < GameManagerScript.allWeaponsInGame.Count; ü++)
+        for (int y = 0; y < GameManagerScript.allWeaponsInGame.Count; y++)
         {
             //POV You are using cool characters that your language doesn't normally use because its boring
-            Debug.Log($"Index {ü} of list of weapons in game is {GameManagerScript.allWeaponsInGame[ü].name}");
+            Debug.Log($"Index {y} of list of weapons in game is {GameManagerScript.allWeaponsInGame[y].name}");
         }
         Debug.Log($"Invoking an update to {myPlayer}'s weapon. Trying to update to {GameManagerScript.allWeaponsInGame[index].name}");
         OnSetPlayerWeaponAction.Invoke(myPlayer, index); //so we need to pass this... to who?

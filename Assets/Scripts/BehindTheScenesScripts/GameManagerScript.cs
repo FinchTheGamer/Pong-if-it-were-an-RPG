@@ -1,8 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
-using NUnit.Framework.Internal;
-using JetBrains.Annotations;
-using System.Linq;
+
 public class GameManagerScript : MonoBehaviour
 {
     public GameObject[] players;
@@ -183,18 +181,18 @@ public class GameManagerScript : MonoBehaviour
         GameObject[] OBJECTSArrayOfWeaponsInGAme = new GameObject[OBJECTSListOfWeaponsInGame.Count];
 
         
-        for (int ü = 0; ü < OBJECTSListOfWeaponsInGame.Count; ü++)
+        for (int x = 0; x < OBJECTSListOfWeaponsInGame.Count; x++)
         {
-            OBJECTSArrayOfWeaponsInGAme[ü] = OBJECTSListOfWeaponsInGame[ü];
+            OBJECTSArrayOfWeaponsInGAme[x] = OBJECTSListOfWeaponsInGame[x];
             //sets this array to equal all the objects in allWeapons
         }
 
         System.Array.Sort(OBJECTSArrayOfWeaponsInGAme, (a,b) => a.GetComponent<WeaponScript>().weaponID.CompareTo(b.GetComponent<WeaponScript>().weaponID));
 
 
-        for(int ä = 0; ä < OBJECTSArrayOfWeaponsInGAme.Length; ä++)
+        for(int u = 0; u < OBJECTSArrayOfWeaponsInGAme.Length; u++)
         {
-            allWeaponsInGame[ä].prefab = OBJECTSArrayOfWeaponsInGAme[ä];
+            allWeaponsInGame[u].prefab = OBJECTSArrayOfWeaponsInGAme[u];
         }
         PrintList(allWeaponsInGame);
         PrintList(OBJECTSListOfWeaponsInGame);
