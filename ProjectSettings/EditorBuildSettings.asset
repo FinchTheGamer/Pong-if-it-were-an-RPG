@@ -20,5 +20,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/ElectricFrogScene.unity
     guid: fc276170bd6ad454c9679a868528158e
+  - enabled: 1
+    path: Assets/Scenes/CookieKingdomScene.unity
+    guid: e222778985af5fa40974ee06dc5e45d0
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
