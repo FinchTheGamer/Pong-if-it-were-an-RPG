@@ -62,6 +62,12 @@ public class WeaponSelectDropdownScript : MonoBehaviour
             }
             dropdown.ClearOptions(); //first, get rid of all the old options.
             dropdown.AddOptions(wA); //add all the new items
+
+            if (dropdown.options.Count > 0)
+            {
+                lastDropdownValue = Mathf.Clamp(lastDropdownValue, 0, dropdown.options.Count - 1);
+                //protects against invalid last value
+            }
             dropdown.value = lastDropdownValue; //get to the first value
             dropdown.RefreshShownValue(); //refreshed
             
