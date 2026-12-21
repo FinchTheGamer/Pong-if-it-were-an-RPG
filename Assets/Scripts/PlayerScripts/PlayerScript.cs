@@ -154,13 +154,15 @@ public class PlayerScript : MonoBehaviour
     }
     void ReceiveWeapon(int index, GameObject intendedRecipient)
     {
-        MyAvailableWeapons.Add(GameManagerScript.totalWeaponsInGame[index]);
-        string[] holdingList = new string[MyAvailableWeapons.Count];
-        for (int n = 0; n < MyAvailableWeapons.Count; n++)
+        if(intendedRecipient == gameObject)
         {
-            holdingList[n] = MyAvailableWeapons[n];
+            MyAvailableWeapons.Add(GameManagerScript.totalWeaponsInGame[index]);
+            string[] holdingList = new string[MyAvailableWeapons.Count];
+            for (int n = 0; n < MyAvailableWeapons.Count; n++)
+            {
+                holdingList[n] = MyAvailableWeapons[n];
+            }
         }
-        //System.Array.Sort(holdingList, (a, b) => a.GetComponent<WeaponBase>().menuOrder.CompareTo(b.GetComponent<WeaponBase>().menuOrder));
     }
     private void OnDestroy()
     {

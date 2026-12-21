@@ -195,7 +195,7 @@ public class BossScript : MonoBehaviour
             if (GAME.players[i].GetComponent<PlayerScript>().myAvailableWeapons.Contains(GameManagerScript.allWeaponsInGame[index].name))
             {
                 //if the current player's availabe weapon include this weapon
-                break;
+                continue;
             }
             else 
             {
