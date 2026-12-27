@@ -51,11 +51,7 @@ public class PlayerScript : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        Debug.Log($"How many weapons do I have? The answer is {myAvailableWeapons.Count}");
-        if (myAvailableWeapons.Count == 0)
-        {
-            Debug.Log("WHy? I thought I set it to something?");
-        }
+        
         MyAvailableWeapons = new List<string>() { "Basic Sword"};
         DontDestroyOnLoad(gameObject);
         ConnectReferences();
