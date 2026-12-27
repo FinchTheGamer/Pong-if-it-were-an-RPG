@@ -15,13 +15,14 @@ public class PowerupScript : MonoBehaviour
 
     protected float SINESIZECONTROL = 3;
     protected Vector2 ORIGINALSCALE;
-    protected const float SCALEMINIMUM = 0.5f; //gotta tweak this to make it feel right
+    [SerializeField] protected float SCALEMINIMUM = 0.5f; //gotta tweak this to make it feel right
    // now that there is a limit, we can make powerups grow (maybe wiggle a lil)
     void Start()
     {
         Debug.Log("I'm alive!");
         RandomSpawn();
         ORIGINALSCALE = transform.localScale;
+        Debug.Log($"ORIGINAL SCALE = {ORIGINALSCALE};");
     }
     private void FixedUpdate()
     {

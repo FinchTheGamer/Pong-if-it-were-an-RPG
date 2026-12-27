@@ -70,7 +70,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2646622573167158328, guid: a47fbbd368664a64d9b10f3cb37e01c5, type: 3}
       propertyPath: m_IsTrigger
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3672827874713401973, guid: a47fbbd368664a64d9b10f3cb37e01c5, type: 3}
       propertyPath: m_Sprite
@@ -79,6 +79,10 @@ PrefabInstance:
     - target: {fileID: 3711263080808613771, guid: a47fbbd368664a64d9b10f3cb37e01c5, type: 3}
       propertyPath: m_Name
       value: Carrot Powerup Variant
+      objectReference: {fileID: 0}
+    - target: {fileID: 5633195209020524752, guid: a47fbbd368664a64d9b10f3cb37e01c5, type: 3}
+      propertyPath: SCALEMINIMUM
+      value: 0.2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

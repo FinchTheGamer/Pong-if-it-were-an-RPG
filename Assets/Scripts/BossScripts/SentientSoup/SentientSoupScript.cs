@@ -64,16 +64,17 @@ public class SentientSoupScript : BossScript
                 Vector3 middleProjectileLocation = new Vector2(WHEREMYPROJECTILESSPAWN.x * enemyDirection, WHEREMYPROJECTILESSPAWN.y + transform.position.y);
                 
                 ShootProjectile(myProjectiles[phase - 1], new Vector2(middleProjectileLocation.x, middleProjectileLocation.y));
-                yield return new WaitForSeconds(0.1f);
+                
                 if (WHEREMYPROJECTILESSPAWN.y + 1 < 5)
                 {
                     ShootProjectile(myProjectiles[phase - 1], new Vector2(middleProjectileLocation.x, middleProjectileLocation.y + 1));
-                    yield return new WaitForSeconds(0.1f);
+                    
                 }
                 if (WHEREMYPROJECTILESSPAWN.y -1 > -5)
                 {
                     ShootProjectile(myProjectiles[phase - 1], new Vector2(middleProjectileLocation.x, middleProjectileLocation.y - 1));
                 }
+                yield return null;
                 break;
         }
     }
