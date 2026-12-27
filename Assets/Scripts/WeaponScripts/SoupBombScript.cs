@@ -41,9 +41,9 @@ public class SoupBombScript : WeaponScript
     {
         hasExploded = true;
         Debug.Log("KABOOM");
-        OnSubLaunchWeaponWithPresetLinearVelocity.Invoke(chickenSoup[0], transform.position + new Vector3(0,1), myPlayer, new Vector2(0,-1));
-        OnSubLaunchWeaponWithPresetLinearVelocity.Invoke(chickenSoup[1], transform.position + new Vector3(1,-1), myPlayer, new Vector2(1, -1));
-        OnSubLaunchWeaponWithPresetLinearVelocity.Invoke(chickenSoup[2], transform.position + new Vector3(-1, -1), myPlayer, new Vector2(-1, -1));
+        OnSubLaunchWeaponWithPresetLinearVelocity.Invoke(chickenSoup[0], transform.position + new Vector3(0,1), myPlayer, new Vector2(0, (1 * WeaponSpeed * 1.5f) ));
+        OnSubLaunchWeaponWithPresetLinearVelocity.Invoke(chickenSoup[1], transform.position + new Vector3(1,-1), myPlayer, new Vector2((1 * WeaponSpeed * 1.5f), (-1 * WeaponSpeed * 1.5f)));
+        OnSubLaunchWeaponWithPresetLinearVelocity.Invoke(chickenSoup[2], transform.position + new Vector3(-1, -1), myPlayer, new Vector2((-1 * WeaponSpeed * 1.5f), (-1 * WeaponSpeed)));
         Destroy(gameObject);
     }
     //protected override void SubLaunchWeapon(GameObject what, Vector2 where)
