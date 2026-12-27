@@ -116,4 +116,14 @@ public class BallScript : MonoBehaviour
         ballRigidbody2D.linearVelocityX = 5;
         ballRigidbody2D.linearVelocityY = 0;
     }
+    [ContextMenu("Go away to clear field for debugging")] void GoAway()
+    {
+        ballRigidbody2D.linearVelocity = Vector3.zero;
+        transform.position = new Vector2(0, 20);
+    }
+    [ContextMenu("Return to test field for debugging")] void ImSorryComeBackPlease()
+    {
+        transform.position = Vector2.zero;
+        ballRigidbody2D.linearVelocity = new Vector2(1, 1);
+    }
 }

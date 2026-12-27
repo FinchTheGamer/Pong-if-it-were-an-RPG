@@ -34,9 +34,9 @@ public class SoupBombScript : WeaponScript
     void Explode()
     {
         hasExploded = true;
-        OnSubLaunchWeaponWithPresetLinearVelocity.Invoke(chickenSoup[0], new Vector2(0,-1), myPlayer, new Vector2(0,-1));
-        OnSubLaunchWeaponWithPresetLinearVelocity.Invoke(chickenSoup[1], new Vector2(1,-1), myPlayer, new Vector2(1, -1));
-        OnSubLaunchWeaponWithPresetLinearVelocity.Invoke(chickenSoup[2], new Vector2(-1, -1), myPlayer, new Vector2(-1, -1));
+        OnSubLaunchWeaponWithPresetLinearVelocity.Invoke(chickenSoup[0], transform.position + new Vector3(0,-1), myPlayer, new Vector2(0,-1));
+        OnSubLaunchWeaponWithPresetLinearVelocity.Invoke(chickenSoup[1], transform.position + new Vector3(1,-1), myPlayer, new Vector2(1, -1));
+        OnSubLaunchWeaponWithPresetLinearVelocity.Invoke(chickenSoup[2], transform.position + new Vector3(-1, -1), myPlayer, new Vector2(-1, -1));
     }
     //protected override void SubLaunchWeapon(GameObject what, Vector2 where)
     //{
