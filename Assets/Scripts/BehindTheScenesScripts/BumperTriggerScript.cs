@@ -21,12 +21,12 @@ public class BumperTriggerScript : MonoBehaviour
         {
             Debug.Log("The problem is that it is detecting itself");
         }
-        Debug.Log($"The trigger {gameObject.name} isn't touching the wall: {collision.gameObject.layer != 7}. It is also not touching the bumper: {!collision.gameObject.CompareTag("BumperTag")}. If both of these are true, then it'll move forward");
-        Debug.Log($"I did contact something, at least. Its called {collision.gameObject.name}");
+        //Debug.Log($"The trigger {gameObject.name} isn't touching the wall: {collision.gameObject.layer != 7}. It is also not touching the bumper: {!collision.gameObject.CompareTag("BumperTag")}. If both of these are true, then it'll move forward");
+        //Debug.Log($"I did contact something, at least. Its called {collision.gameObject.name}");
         OnBumperTrigger.Invoke(true);
         DEBUGtimesIveRan++;
-        Debug.Log($"Times i've ran equals: {DEBUGtimesIveRan} Who ran me? {collision.gameObject.name}"); //why five times in a row??
-        Debug.Log($"{gameObject.name} called OnBumperTrigger to be {true}");
+        //Debug.Log($"Times i've ran equals: {DEBUGtimesIveRan} Who ran me? {collision.gameObject.name}"); //why five times in a row??
+        //Debug.Log($"{gameObject.name} called OnBumperTrigger to be {true}");
 
     }
     private void OnTriggerExit2D(Collider2D collision)

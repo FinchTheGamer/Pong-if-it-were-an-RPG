@@ -215,6 +215,7 @@ public class BossScript : MonoBehaviour
     protected virtual void ChangePhase(int newPhase)
     {
         CurrentPhase = newPhase;
+        Debug.Log($"Phase Change: {CurrentPhase}");
         StartCoroutine(PhaseChangeAnimation(CurrentPhase));
     }
     protected virtual IEnumerator PhaseChangeAnimation(int phase)
@@ -276,12 +277,12 @@ public class BossScript : MonoBehaviour
             {
                 if (EnemyHealth <= (BASEENEMYHEALTH / 3))
                 {
-                    Debug.Log("Third Phase");
+                    Debug.Log($"Third Phase; Enemy Health = {EnemyHealth} and the prerequisite to be less than is {BASEENEMYHEALTH/ 3}");
                     ChangePhase(3);
                 }
                 else
                 {
-                    Debug.Log("Second Phase");
+                    Debug.Log($"Second Phase; Enemy Health = {EnemyHealth} and the prerequisite to be less than is {BASEENEMYHEALTH / 2}");
                     ChangePhase(2);
                 }
             } //time for overload...

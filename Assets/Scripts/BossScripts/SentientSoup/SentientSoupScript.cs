@@ -55,6 +55,7 @@ public class SentientSoupScript : BossScript
     }
     protected IEnumerator Attack(int phase)
     {
+        Debug.Log($"Phase: {phase}");
         switch (phase)
         {
             case 0:
@@ -80,6 +81,19 @@ public class SentientSoupScript : BossScript
                 ShootProjectile(myProjectiles[phase - 1], new Vector2(WHEREMYPROJECTILESSPAWN.x * enemyDirection, WHEREMYPROJECTILESSPAWN.y + transform.position.y));
                 yield return null;
                 break;
+            case 3:
+                ShootProjectile(myProjectiles[phase - 1], new Vector2(WHEREMYPROJECTILESSPAWN.x * enemyDirection, WHEREMYPROJECTILESSPAWN.y + transform.position.y));
+                yield return null;
+                break;
         }
     }
+    protected override void ChangePhase(int newPhase)
+    {
+        CurrentPhase = newPhase;
+        Debug.Log($"Phase Change: {CurrentPhase}");
+        StartCoroutine(PhaseChangeAnimation(CurrentPhase));
+        StopCoroutine(Attack(CurrentPhase));
+        StartCoroutine(Attack(CurrentPhase));
+    }
 }
+

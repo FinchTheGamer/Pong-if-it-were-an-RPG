@@ -13,8 +13,8 @@ public class BumperScript : MonoBehaviour
     void ReceiveAndSendOnTrigger(bool isInTrigger)
     {
         //I can't name a function for my life
-        Debug.Log($"{gameObject}, {isInTrigger}, {myDirectionID}");        
-        Debug.Log($"Received OnBumperTrigger! Details: {gameObject}, {isInTrigger}, {myDirectionID}");
+        //Debug.Log($"{gameObject}, {isInTrigger}, {myDirectionID}");        
+        //Debug.Log($"Received OnBumperTrigger! Details: {gameObject}, {isInTrigger}, {myDirectionID}");
         OnBumperTriggered.Invoke(gameObject, isInTrigger, myDirectionID);
 
     }

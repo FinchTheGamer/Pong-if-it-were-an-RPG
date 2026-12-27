@@ -138,7 +138,7 @@ public class SafetyBumpersScript : MonoBehaviour
         }
         //Debug.Log($"North bumper's moves ran: {DEBUGnorthbumpermovesran}; is the bumper already moving {bumper.isMoving}"); //ugh its just not... who is running it again and again?
         //haha! We found the reason why its failing at least! this is running over... and over... and over
-        Debug.Log($"Move Bumper {bumper.bumperGameObject.name} started!");
+        //Debug.Log($"Move Bumper {bumper.bumperGameObject.name} started!");
         if (!bumper.isMoving) //if the bumper isn't moving...
         {
             bumper.isMoving = true;
@@ -147,7 +147,7 @@ public class SafetyBumpersScript : MonoBehaviour
             Vector3 snapshotOfCurrentPosition = bumper.startingPosition; //do we really need to snapshot?
             //I'm pretty lazy. so... DEBUG I'll just create snapshot unnecessarily due to its prevalence in debug.... even though its not necessary.
             //It was previously set to bumper.bumperGameObject.transform.position;
-            Debug.Log($"Beginning move {bumper.bumperGameObject.name} {toOrFro} (true for to and false for fro)");
+            //Debug.Log($"Beginning move {bumper.bumperGameObject.name} {toOrFro} (true for to and false for fro)");
             if (toOrFro)
             {
 
@@ -188,7 +188,7 @@ public class SafetyBumpersScript : MonoBehaviour
                 bumper.bumperGameObject.transform.position = goalPosition;
             }
             
-            Debug.Log($"I cease... bumper.isMoving shall be false now. Watch! Its false now: {bumper.isMoving}");
+            //Debug.Log($"I cease... bumper.isMoving shall be false now. Watch! Its false now: {bumper.isMoving}");
             
         }
         
@@ -196,7 +196,7 @@ public class SafetyBumpersScript : MonoBehaviour
     }
     IEnumerator ReturnBumper(Bumper bumper)
     {
-        Debug.Log("Returning bumper...");
+        //Debug.Log("Returning bumper...");
         Vector3 snapshotOfCurrentPosition = bumper.bumperGameObject.transform.position; 
         var goalPosition = snapshotOfCurrentPosition - (Vector3)bumper.directionToShow;
         while (Vector3.Distance(bumper.bumperGameObject.transform.position, goalPosition) > 0.01f)
