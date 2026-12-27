@@ -101,5 +101,33 @@ public class SentientSoupScript : BossScript
         StopCoroutine(Attack(CurrentPhase));
         StartCoroutine(Attack(CurrentPhase));
     }
+    protected override void CheckPhase(int damage, GameObject player)
+    {
+        Debug.Log("Running Check Phase");
+
+        if (EnemyHealth <= 0)
+        {
+            BestowScore(player, damage * 2);
+            BestowWeaponToAllPlayers(2);
+            Die();
+        }
+        else
+        {
+            BestowScore(player, damage);
+            if ((EnemyHealth <= (BASEENEMYHEALTH / 2)))
+            {
+                if (EnemyHealth <= (BASEENEMYHEALTH / 3))
+                {
+
+                    ChangePhase(3);
+                }
+                else
+                {
+
+                    ChangePhase(2);
+                }
+            } 
+        }
+    }
 }
 

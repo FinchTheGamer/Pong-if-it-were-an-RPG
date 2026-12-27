@@ -110,6 +110,7 @@ public class PlayerScript : MonoBehaviour
         {
             Debug.Log($"{gameObject.name} was damaged/healed! By how much you ask? I believe by {howMuch} (if negative, damage; if positive, heal).");
             PlayerHealth += howMuch;
+            
             OnUpdatePlayerScoreOrHealth.Invoke(gameObject, PlayerHealth, PlayerScore);
         }
     }

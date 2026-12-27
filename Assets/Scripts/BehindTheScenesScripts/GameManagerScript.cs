@@ -47,7 +47,7 @@ public class GameManagerScript : MonoBehaviour
             ID = i;
         }
     }
-    public static List<string> totalWeaponsInGame = new List<string>() {"Basic Sword", "Boomerang"};
+    public static List<string> totalWeaponsInGame = new List<string>() {"Basic Sword", "Boomerang", "Soup Bomb"};
     //the above are names
     public static List<GameObject> OBJECTSListOfWeaponsInGame = new List<GameObject>();
     public static List<Weapon> allWeaponsInGame = new List<Weapon>(); //is therefore a reference type, so be careful passing it
@@ -176,7 +176,7 @@ public class GameManagerScript : MonoBehaviour
     }
     void BootListOfWeaponsInGame()
     {
-        allWeaponsInGame = new List<Weapon>() { new Weapon("Basic Sword", null, 0), new Weapon("Boomerang", null, 1) };
+        allWeaponsInGame = new List<Weapon>() { new Weapon("Basic Sword", null, 0), new Weapon("Boomerang", null, 1), new Weapon("Soup Bomb", null, 2) };
         OBJECTSListOfWeaponsInGame = new List<GameObject>(Resources.LoadAll<GameObject>("Weapons"));
         GameObject[] OBJECTSArrayOfWeaponsInGAme = new GameObject[OBJECTSListOfWeaponsInGame.Count];
 
