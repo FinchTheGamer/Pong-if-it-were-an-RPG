@@ -170,14 +170,14 @@ public class ElectricFrogScript : BossScript
         if(EnemyHealth <= (BASEENEMYHEALTH *0.3f) && CurrentPhase < 3)
         {
             Debug.Log("Third Phase");
-            attackCooldownDuration = 1;
+            attackCooldownDuration = 1 * cooldownModifier;
             BestowScore(player, damage);
             ChangePhase(3);
         }
         else if (EnemyHealth <= (BASEENEMYHEALTH * 0.6f) && CurrentPhase < 2)
         {
             Debug.Log("Second Phase");
-            attackCooldownDuration = 5;
+            attackCooldownDuration = 5 * cooldownModifier;
             BestowScore(player, damage);
             ChangePhase(2);
         }

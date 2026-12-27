@@ -88,7 +88,7 @@ public class FaeQueenScript : BossScript
     protected override void ChangePhase(int newPhase)
     {
         base.ChangePhase(newPhase);
-        attackCooldownDuration = 3;
+        attackCooldownDuration = 3 * cooldownModifier;
         StartCoroutine(Taunt());
     }
 }

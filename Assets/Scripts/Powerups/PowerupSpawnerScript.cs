@@ -4,6 +4,7 @@ using System.Linq.Expressions;
 public class PowerupSpawnerScript : MonoBehaviour
 {
     [SerializeField] float cooldownBetweenPowerupSpawns = 1f;
+    float powerupCooldownModifier = 1f;
     [SerializeField] GameObject[] powerupSpawned;
     [SerializeField] int maxPowerupsInScene = 3;
     //might be a little dangeorus to listen for CollectPowerup
@@ -34,6 +35,27 @@ public class PowerupSpawnerScript : MonoBehaviour
         PowerupScript.OnCollectPowerup += PowerupCollected;
         StartCoroutine(DoSpawnPowerups());
         
+    }
+    void SetDifficultyDependentValues(GameManagerScript.Difficulty difficulty)
+    {
+        switch((int)difficulty)
+        {
+            case 0:
+                break;
+            case 1:
+                //easy
+                powerupCooldownModifier = 1.5f;
+                break;
+            case 2:
+                powerupCooldownModifier = 0.5f;
+                break;
+            case 3:
+
+                powerupCooldownModifier = 0f;
+                break;
+                
+        }
+        powerupCooldownModifier *= powerupCooldownModifier;
     }
     protected virtual void SpawnPowerup()
     {

@@ -3,6 +3,7 @@ using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 using System.Security.Cryptography;
+using UnityEditor.ShaderGraph;
 
 public class BossScript : MonoBehaviour
 {
@@ -99,19 +100,28 @@ public class BossScript : MonoBehaviour
             case 0:
                 break;
             case 1:
+                //Easy
                 BASEENEMYHEALTH = (int)Mathf.Floor(BASEENEMYHEALTH * 0.5f);
                 cooldownModifier = 1.25f;
+                enemySpeed = (int)Mathf.Floor(enemySpeed * 0.75f);
                 //DEBUG
                 enemySpriteRenderer.color = Color.red;
                 //DEBUG
                 break;
             case 2:
+                //Hard
                 BASEENEMYHEALTH = (int)Mathf.Ceil(BASEENEMYHEALTH * 1.5f);
                 cooldownModifier = 0.75f; //should be able to shoot 25% faster
+                enemySpeed = (int)Mathf.Ceil(enemySpeed * 1.25f);
                 break;
             case 3:
+                //Secret
                 BASEENEMYHEALTH = (int)Mathf.Ceil(BASEENEMYHEALTH * 3);
                 cooldownModifier = 0.5f;
+                enemySpeed = (int)Mathf.Ceil(enemySpeed * 1.75f);
+                //DEBUG
+                enemySpriteRenderer.color = Color.purple;
+                //DEBUG
                 break;
         }
         attackCooldownDuration *= cooldownModifier;
