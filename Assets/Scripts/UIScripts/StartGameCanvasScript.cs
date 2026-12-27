@@ -10,9 +10,11 @@ public class StartGameCanvasScript : MonoBehaviour
     public Button playButton;
     public Button BossSelectScreenActivate;
     public Button InventoryScreenActivate;
+    public Button GameOptionsScreenActivate;
     public GameObject StartScreenPanel;
     public GameObject BossSelectScreenPanel;
     public GameObject InventoryScreenPanel;
+    public GameObject GameOptionsScreenPanel;
     public delegate GameManagerScript.PlayerEndGameScore[] GetPlayerAllTimeScores();
     public static GetPlayerAllTimeScores OnGetPlayerAllTimeScores;
     public delegate void UpdateWeaponsAvailableToAPlayerAction(GameObject whichPlayer, List<string> availableWeapons);
@@ -26,6 +28,7 @@ public class StartGameCanvasScript : MonoBehaviour
         playButton.onClick.AddListener(GameObject.FindGameObjectWithTag("GameController").GetComponent<GameManagerScript>().NewGame);
         BossSelectScreenActivate.onClick.AddListener(ChangeToBossSelectScreen);
         InventoryScreenActivate.onClick.AddListener(ChangeToInventoryScreen);
+        GameOptionsScreenActivate.onClick.AddListener(ChangeToGameOptionsScreen);
         for (int m = 0; m < weaponSelectDropdownScripts.Length; m++)
         {
             OnUpdateWeaponsAvailableToAPlayer += weaponSelectDropdownScripts[m].UpdateWeaponsAvailable;   
@@ -39,12 +42,14 @@ public class StartGameCanvasScript : MonoBehaviour
         StartScreenPanel.SetActive(false);
         InventoryScreenPanel.SetActive(false);
         BossSelectScreenPanel.SetActive(true); //where is the issue?
+        GameOptionsScreenPanel.SetActive(false);
     }
     void ChangeToStartScreen()
     {
         StartScreenPanel.SetActive(true);
         InventoryScreenPanel.SetActive(false);
         BossSelectScreenPanel.SetActive(false);
+        GameOptionsScreenPanel.SetActive(false);
     }
     //wait do we update the panel's scores in here? might be safer in a new script
     void ChangeToInventoryScreen()
@@ -52,6 +57,7 @@ public class StartGameCanvasScript : MonoBehaviour
         StartScreenPanel.SetActive(false);
         InventoryScreenPanel.SetActive(true);
         BossSelectScreenPanel.SetActive(false);
+        GameOptionsScreenPanel.SetActive(false);
         Debug.Log("Running Change To Inventory Screen");
         UpdatePlayerStatBlocks();
         Debug.Log($"Players.Length:{GAME.players.Length}.");
@@ -59,6 +65,13 @@ public class StartGameCanvasScript : MonoBehaviour
         {
             UpdateWeaponsAvailableToAPlayer(GAME.players[k]);
         }
+    }
+    void ChangeToGameOptionsScreen()
+    {
+        StartScreenPanel.SetActive(false);
+        InventoryScreenPanel.SetActive(false);
+        BossSelectScreenPanel.SetActive(false);
+        GameOptionsScreenPanel.SetActive(true);
     }
     void UpdatePlayerStatBlocks()
     {
