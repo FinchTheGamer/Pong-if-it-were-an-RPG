@@ -373,10 +373,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 646370796}
+  - component: {fileID: 646370797}
   - component: {fileID: 646370795}
   - component: {fileID: 646370794}
   - component: {fileID: 646370793}
-  - component: {fileID: 646370797}
   m_Layer: 3
   m_Name: Ball
   m_TagString: BallTag
@@ -2098,6 +2098,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   players: []
+  indexOfWeaponToGetViaDebug: 2
   playersLeft: 2
 --- !u!114 &2102738053 stripped
 MonoBehaviour:

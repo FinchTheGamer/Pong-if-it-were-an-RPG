@@ -1,4 +1,5 @@
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class SoupBombScript : WeaponScript
@@ -7,6 +8,7 @@ public class SoupBombScript : WeaponScript
     bool hasExploded = false;
     void Start()
     {
+        Debug.Log($"Running Start() of {gameObject.name}");
         OnSubLaunchWeapon += SubLaunchWeapon;
         OnSubLaunchWeaponWithPresetLinearVelocity += SubLaunchWeapon;
     }
@@ -14,7 +16,11 @@ public class SoupBombScript : WeaponScript
     {
         myPlayer = player;
         WeaponSpeed = 2;
-        Debug.Log(myPlayer.name);
+        Debug.Log($"My name is {gameObject.name}. Do I have a player? {myPlayer != null}.");
+        if (myPlayer != null)
+        {
+            Debug.Log($"If so, their name is {myPlayer.name}");
+        }
         endingpointDistanceFromStart = new Vector2(0, 5);
         weaponDirection = player.GetComponent<PlayerScript>().myDirection;
         //gameObject.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Kinematic;
@@ -34,9 +40,11 @@ public class SoupBombScript : WeaponScript
     void Explode()
     {
         hasExploded = true;
-        OnSubLaunchWeaponWithPresetLinearVelocity.Invoke(chickenSoup[0], transform.position + new Vector3(0,-1), myPlayer, new Vector2(0,-1));
+        Debug.Log("KABOOM");
+        OnSubLaunchWeaponWithPresetLinearVelocity.Invoke(chickenSoup[0], transform.position + new Vector3(0,1), myPlayer, new Vector2(0,-1));
         OnSubLaunchWeaponWithPresetLinearVelocity.Invoke(chickenSoup[1], transform.position + new Vector3(1,-1), myPlayer, new Vector2(1, -1));
         OnSubLaunchWeaponWithPresetLinearVelocity.Invoke(chickenSoup[2], transform.position + new Vector3(-1, -1), myPlayer, new Vector2(-1, -1));
+        Destroy(gameObject);
     }
     //protected override void SubLaunchWeapon(GameObject what, Vector2 where)
     //{

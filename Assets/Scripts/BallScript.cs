@@ -52,7 +52,7 @@ public class BallScript : MonoBehaviour
         }
         if (collision2D.gameObject.CompareTag("WeaponTag"))
         {
-            playerWhoWasLastHit = collision2D.gameObject.GetComponent<WeaponScript>().MyPlayer;
+            playerWhoWasLastHit = collision2D.gameObject.GetComponent<WeaponScript>().MyPlayer; //right here it fails?
             ballSpriteRenderer.color = playerWhoWasLastHit.GetComponent<PlayerScript>().PlayerTint;
         }
     }
