@@ -95,7 +95,7 @@ public class BossScript : MonoBehaviour
     protected void SetDifficultyDependentValues(GameManagerScript.Difficulty difficulty)
     {
         currentDifficulty = difficulty;
-        switch((int)difficulty)
+        switch ((int)difficulty)
         {
             case 0:
                 break;
@@ -103,7 +103,7 @@ public class BossScript : MonoBehaviour
                 //Easy
                 BASEENEMYHEALTH = (int)Mathf.Floor(BASEENEMYHEALTH * 0.5f);
                 cooldownModifier = 1.25f;
-                enemySpeed = (int)Mathf.Floor(enemySpeed * 0.75f);
+                enemySpeed = (int)Mathf.Ceil(enemySpeed * 0.75f);
                 //DEBUG
                 enemySpriteRenderer.color = Color.red;
                 //DEBUG
@@ -124,6 +124,16 @@ public class BossScript : MonoBehaviour
                 //DEBUG
                 break;
         }
+        if (BASEENEMYHEALTH == 0)
+        {
+            //no
+            BASEENEMYHEALTH = 1;
+        }
+        if (enemySpeed == 0)
+        {
+            enemySpeed = 1;
+        }
+        
         attackCooldownDuration *= cooldownModifier;
         EnemyHealth = BASEENEMYHEALTH;
     }

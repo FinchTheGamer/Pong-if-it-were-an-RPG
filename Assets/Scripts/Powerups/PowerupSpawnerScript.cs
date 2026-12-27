@@ -34,6 +34,7 @@ public class PowerupSpawnerScript : MonoBehaviour
     {
         PowerupScript.OnCollectPowerup += PowerupCollected;
         StartCoroutine(DoSpawnPowerups());
+        SetDifficultyDependentValues(BossScript.OnGetCurrentDifficulty.Invoke()); //crazy that that might work
         
     }
     void SetDifficultyDependentValues(GameManagerScript.Difficulty difficulty)
@@ -44,6 +45,7 @@ public class PowerupSpawnerScript : MonoBehaviour
                 break;
             case 1:
                 //easy
+                Debug.Log("The powerup spawner knows its easy mode!");
                 powerupCooldownModifier = 1.5f;
                 break;
             case 2:
