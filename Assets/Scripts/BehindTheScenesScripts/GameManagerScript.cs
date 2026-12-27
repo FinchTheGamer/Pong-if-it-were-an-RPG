@@ -229,9 +229,9 @@ public class GameManagerScript : MonoBehaviour
             Debug.Log(list[i].name);
         }
     }
-    static IEnumerator MoveInCirclesForever(GameObject who, int direction, float speed, Vector3 rotateAround)
+    public static IEnumerator RotateInCirclesForever(GameObject who, int direction, float speed, Vector3 rotateAround)
     {
-        
+        //I don't really think that works
 
         float degreesRotated = 0;
         //Vector3 snapshotPlayerPosition = myPlayer.transform.position;
@@ -245,5 +245,30 @@ public class GameManagerScript : MonoBehaviour
             /* 30 is the speed, multiplying by direction reverses for player */
             yield return null;
         }
+    }
+    public static IEnumerator MoveInCirclesForever(GameObject who, int direction, float speed, Vector3 centerPoint, float radius)
+    {
+        float t = 0; 
+        float x, y;
+
+        while (true)
+        {
+            //Debug.Log($"Lerp: {Vector2.Lerp(new Vector2(centerPoint.x, centerPoint.y + radius), new Vector2(centerPoint.x, centerPoint.y - radius), t)}, t: {t}");
+            t += speed * Time.deltaTime;
+            x = Mathf.Cos(t) * radius;
+            y = Mathf.Sin(t) * radius; //I hate trignometry. Perhaps learning it would help
+            /* Really cool thing while learning: You can make a one line if else statement:
+             condition ? value_if_true : value_if_false is the same as 
+             bool variable
+             if (2+2 == 4)
+            { variable = true; // can also be false just an example}
+            else 
+            { variable = false; //again, can be set to anything}
+             
+             */
+            who.transform.position = centerPoint + new Vector3(x, y);
+            yield return null;
+        }
+        
     }
 }

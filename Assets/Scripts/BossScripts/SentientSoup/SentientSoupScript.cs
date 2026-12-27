@@ -1,4 +1,5 @@
 using System.Collections;
+using UnityEditor.Tilemaps;
 using UnityEngine;
 using UnityEngine.Android;
 
@@ -9,6 +10,7 @@ public class SentientSoupScript : BossScript
         GAME = GameObject.FindGameObjectWithTag("GameController").GetComponent<GameManagerScript>();
         enemyOriginalScale = transform.localScale;
         enemySpawnLocation = GenerateRandomSpawnLocation();
+        enemySpeed = 2;
         WHEREMYPROJECTILESSPAWN = new Vector2(3, 0); //RISKY RISKY RISKY RISKY?
         transform.position = enemySpawnLocation;
         ConnectReferences();
@@ -23,7 +25,13 @@ public class SentientSoupScript : BossScript
         {
             TurnAround();
         }
+        StartCoroutine(GameManagerScript.MoveInCirclesForever(gameObject, enemyDirection, enemySpeed, Vector2.zero, 2));
     }
+    protected override void UpdateBehavior()
+    {
+        
+    }
+
     protected override IEnumerator Taunt()
     {
         yield return new WaitForSeconds(1);
