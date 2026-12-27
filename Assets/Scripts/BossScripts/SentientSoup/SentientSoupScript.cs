@@ -9,7 +9,7 @@ public class SentientSoupScript : BossScript
         GAME = GameObject.FindGameObjectWithTag("GameController").GetComponent<GameManagerScript>();
         enemyOriginalScale = transform.localScale;
         enemySpawnLocation = GenerateRandomSpawnLocation();
-        WHEREMYPROJECTILESSPAWN = new Vector2(2, 0); //RISKY RISKY RISKY RISKY?
+        WHEREMYPROJECTILESSPAWN = new Vector2(3, 0); //RISKY RISKY RISKY RISKY?
         transform.position = enemySpawnLocation;
         ConnectReferences();
         StartCoroutine(Taunt());
@@ -26,10 +26,46 @@ public class SentientSoupScript : BossScript
     }
     protected override IEnumerator Taunt()
     {
-        yield return new WaitForSeconds(1);s
+        yield return new WaitForSeconds(1);
         transform.localScale = new Vector3(enemyOriginalScale.x * 1.5f, enemyOriginalScale.y * 1.5f);
         yield return new WaitForSeconds(2);
         transform.localScale = enemyOriginalScale;
         canBeginBattle = true;
+    }
+    protected override IEnumerator AttackCycle(int phase)
+    {
+        while (shouldAttack)
+        {
+            if (canBeginBattle)
+            {
+
+                StartCoroutine(Attack(phase));
+            }
+
+            yield return new WaitForSeconds(attackCooldownDuration);
+        }
+    }
+    protected IEnumerator Attack(int phase)
+    {
+        switch (phase)
+        {
+            case 0:
+                yield return null;
+                break;
+            case 1:
+                Vector3 middleProjectileLocation = new Vector2(WHEREMYPROJECTILESSPAWN.x * enemyDirection, WHEREMYPROJECTILESSPAWN.y + transform.position.y);
+                ShootProjectile(myProjectiles[phase - 1], new Vector2(middleProjectileLocation.x, middleProjectileLocation.y));
+                yield return new WaitForSeconds(0.1f);
+                if (WHEREMYPROJECTILESSPAWN.y + 1 < 5)
+                {
+                    ShootProjectile(myProjectiles[phase - 1], new Vector2(middleProjectileLocation.x, middleProjectileLocation.y + 1));
+                    yield return new WaitForSeconds(0.1f);
+                }
+                if (WHEREMYPROJECTILESSPAWN.y -1 > -5)
+                {
+                    ShootProjectile(myProjectiles[phase - 1], new Vector2(middleProjectileLocation.x, middleProjectileLocation.y - 1));
+                }
+                break;
+        }
     }
 }
