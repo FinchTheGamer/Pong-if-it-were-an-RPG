@@ -20,7 +20,7 @@ public class StartGameCanvasScript : MonoBehaviour
     public delegate void UpdateWeaponsAvailableToAPlayerAction(GameObject whichPlayer, List<string> availableWeapons);
     public UpdateWeaponsAvailableToAPlayerAction OnUpdateWeaponsAvailableToAPlayer;
     public delegate void UpdateDifficultyAction(GameManagerScript.Difficulty difficultyIndex);
-    public UpdateDifficultyAction OnUpdateDifficulty;
+    public static UpdateDifficultyAction OnUpdateDifficulty;
     [SerializeField] WeaponSelectDropdownScript[] weaponSelectDropdownScripts;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created

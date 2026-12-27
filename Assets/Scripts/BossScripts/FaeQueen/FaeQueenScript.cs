@@ -52,6 +52,7 @@ public class FaeQueenScript : BossScript
         {
             TurnAround();
         }
+        SetDifficultyDependentValues(OnGetCurrentDifficulty.Invoke());
     }
     protected override IEnumerator AttackCycle(int phase)
     {

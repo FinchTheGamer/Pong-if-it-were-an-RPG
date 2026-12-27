@@ -27,6 +27,7 @@ public class SentientSoupScript : BossScript
         {
             TurnAround();
         }
+        SetDifficultyDependentValues(OnGetCurrentDifficulty.Invoke());
         StartCoroutine(GameManagerScript.MoveInCirclesForever(gameObject, enemyDirection, enemySpeed, Vector2.zero, 2));
     }
     protected override void UpdateBehavior()

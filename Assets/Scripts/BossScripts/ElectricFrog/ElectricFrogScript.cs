@@ -33,7 +33,7 @@ public class ElectricFrogScript : BossScript
         {
             TurnAround(); //... what?
         }
-
+        SetDifficultyDependentValues(OnGetCurrentDifficulty.Invoke());
     }
     void Update()
     {

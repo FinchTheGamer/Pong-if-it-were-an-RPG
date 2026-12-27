@@ -56,7 +56,7 @@ public class GameManagerScript : MonoBehaviour
     public static List<Weapon> allWeaponsInGame = new List<Weapon>(); //is therefore a reference type, so be careful passing it
 
     // Start is called once before the first execution of Update after the MonoBehaviour is createdvo
-    public delegate void BroadcastUpdateDifficultyAction(Difficulty difficulty);
+    public delegate void BroadcastUpdateDifficultyAction(Difficulty difficulty); //these might not even be needed...
     public static BroadcastUpdateDifficultyAction OnBroadcastUpdateDifficulty;
     public Difficulty currentDifficulty = Difficulty.Normal;
     public enum Difficulty
@@ -76,7 +76,9 @@ public class GameManagerScript : MonoBehaviour
         BossLevelButtonScript.OnStartLevel += NEWGAME;
         BossScript.OnGameHasBeenWon += GameOver;
         StartGameCanvasScript.OnGetPlayerAllTimeScores += GetAllTimePlayerScores;
+        BossScript.OnGetCurrentDifficulty += GetDifficulty;
         Debug.Log(StartGameCanvasScript.OnGetPlayerAllTimeScores);
+        StartGameCanvasScript.OnUpdateDifficulty += BroadcastUpdateDifficulty;
     }
     void Start()
     {
@@ -84,6 +86,8 @@ public class GameManagerScript : MonoBehaviour
         players = GameObject.FindGameObjectsWithTag("Player");
         goals = GameObject.FindGameObjectsWithTag("GoalTag");
         GameObject.FindGameObjectWithTag("EndGameCanvasTag").GetComponent<EndGameCanvasScript>().OnGetPlayerScore += ReturnFinalPlayerScores;
+
+        
         Debug.Log($"{gameObject} has ran!");
         float[] temporaryHolderArray = new float[players.Length];
         for (int i = 0; i < players.Length; i++)
@@ -156,8 +160,10 @@ public class GameManagerScript : MonoBehaviour
     private void OnDisable()
     {
         GameObject.FindGameObjectWithTag("EndGameCanvasTag").GetComponent<EndGameCanvasScript>().OnGetPlayerScore -= ReturnFinalPlayerScores;
+        StartGameCanvasScript.OnUpdateDifficulty -= BroadcastUpdateDifficulty;
         BossScript.OnGameHasBeenWon -= GameOver;
         StartGameCanvasScript.OnGetPlayerAllTimeScores -= GetAllTimePlayerScores;
+        BossScript.OnGetCurrentDifficulty -= GetDifficulty;
     }
     private void PlayerDies(GameObject playerThatDied)
     {
@@ -325,6 +331,11 @@ public class GameManagerScript : MonoBehaviour
     void BroadcastUpdateDifficulty(Difficulty difficulty)
     {
         currentDifficulty = difficulty;
-        OnBroadcastUpdateDifficulty.Invoke(difficulty);
+        OnBroadcastUpdateDifficulty?.Invoke(difficulty); //we might not even need this
+    }
+    Difficulty GetDifficulty()
+    {
+        Debug.Log($"Returning current difficulty: {currentDifficulty}");
+        return currentDifficulty;
     }
 }

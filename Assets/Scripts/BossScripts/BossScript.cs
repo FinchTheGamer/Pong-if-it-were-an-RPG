@@ -37,6 +37,7 @@ public class BossScript : MonoBehaviour
     public static GameHasBeenWon OnGameHasBeenWon;
     public delegate void BestowWeaponAction(int weaponIndex, GameObject intendedRecipient);
     public static BestowWeaponAction OnBestowWeapon;
+   
     protected float ballSpeedIncrease = 1.06f;
     protected int currentPhase; //never call this directly
     public int CurrentPhase //I wasn't sure to have the phase change here or have a special function
@@ -54,7 +55,10 @@ public class BossScript : MonoBehaviour
 
     //should everything be protected??
     protected GameManagerScript GAME;
-    protected GameManagerScript.Difficulty currentDifficulty; 
+    public delegate GameManagerScript.Difficulty GetCurrentDifficulty();
+    public static GetCurrentDifficulty OnGetCurrentDifficulty;
+    protected GameManagerScript.Difficulty currentDifficulty;
+    protected float cooldownModifier = 1;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -80,6 +84,7 @@ public class BossScript : MonoBehaviour
         {
             TurnAround();
         }
+        SetDifficultyDependentValues(OnGetCurrentDifficulty.Invoke());
     }
     
     void Update()
@@ -88,7 +93,29 @@ public class BossScript : MonoBehaviour
     }
     protected void SetDifficultyDependentValues(GameManagerScript.Difficulty difficulty)
     {
-        BASEENEMYHEALTH = (int)Mathf.Ceil(BASEENEMYHEALTH * 1.5f);
+        currentDifficulty = difficulty;
+        switch((int)difficulty)
+        {
+            case 0:
+                break;
+            case 1:
+                BASEENEMYHEALTH = (int)Mathf.Floor(BASEENEMYHEALTH * 0.5f);
+                cooldownModifier = 1.25f;
+                //DEBUG
+                enemySpriteRenderer.color = Color.red;
+                //DEBUG
+                break;
+            case 2:
+                BASEENEMYHEALTH = (int)Mathf.Ceil(BASEENEMYHEALTH * 1.5f);
+                cooldownModifier = 0.75f; //should be able to shoot 25% faster
+                break;
+            case 3:
+                BASEENEMYHEALTH = (int)Mathf.Ceil(BASEENEMYHEALTH * 3);
+                cooldownModifier = 0.5f;
+                break;
+        }
+        attackCooldownDuration *= cooldownModifier;
+        EnemyHealth = BASEENEMYHEALTH;
     }
     protected IEnumerator SpinAround(int totalDegrees)
     {
