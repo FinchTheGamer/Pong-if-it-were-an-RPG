@@ -54,7 +54,7 @@ public class BossScript : MonoBehaviour
 
     //should everything be protected??
     protected GameManagerScript GAME;
-    
+    protected GameManagerScript.Difficulty currentDifficulty; 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -85,6 +85,10 @@ public class BossScript : MonoBehaviour
     void Update()
     {
         UpdateBehavior();
+    }
+    protected void SetDifficultyDependentValues(GameManagerScript.Difficulty difficulty)
+    {
+        BASEENEMYHEALTH = (int)Mathf.Ceil(BASEENEMYHEALTH * 1.5f);
     }
     protected IEnumerator SpinAround(int totalDegrees)
     {

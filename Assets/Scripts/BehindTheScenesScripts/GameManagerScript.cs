@@ -56,6 +56,16 @@ public class GameManagerScript : MonoBehaviour
     public static List<Weapon> allWeaponsInGame = new List<Weapon>(); //is therefore a reference type, so be careful passing it
 
     // Start is called once before the first execution of Update after the MonoBehaviour is createdvo
+    public delegate void BroadcastUpdateDifficultyAction(Difficulty difficulty);
+    public static BroadcastUpdateDifficultyAction OnBroadcastUpdateDifficulty;
+    public Difficulty currentDifficulty = Difficulty.Normal;
+    public enum Difficulty
+    {
+        Normal,
+        Easy,
+        Hard,
+        Lemion,
+    }
     private void Awake()
     {
         
@@ -311,5 +321,10 @@ public class GameManagerScript : MonoBehaviour
             }
 
         }
+    }
+    void BroadcastUpdateDifficulty(Difficulty difficulty)
+    {
+        currentDifficulty = difficulty;
+        OnBroadcastUpdateDifficulty.Invoke(difficulty);
     }
 }

@@ -19,7 +19,10 @@ public class StartGameCanvasScript : MonoBehaviour
     public static GetPlayerAllTimeScores OnGetPlayerAllTimeScores;
     public delegate void UpdateWeaponsAvailableToAPlayerAction(GameObject whichPlayer, List<string> availableWeapons);
     public UpdateWeaponsAvailableToAPlayerAction OnUpdateWeaponsAvailableToAPlayer;
+    public delegate void UpdateDifficultyAction(GameManagerScript.Difficulty difficultyIndex);
+    public UpdateDifficultyAction OnUpdateDifficulty;
     [SerializeField] WeaponSelectDropdownScript[] weaponSelectDropdownScripts;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -120,6 +123,12 @@ public class StartGameCanvasScript : MonoBehaviour
 
         
     }
+    public void UpdateDifficulty(int index)
+    {
+        Debug.Log($"Difficulty Set to: {(GameManagerScript.Difficulty)index}. Raw index: {index}");
+        OnUpdateDifficulty.Invoke((GameManagerScript.Difficulty)index);
+    }
+    
     private void OnDisable()
     {
         ReturnToMenuButtonScript.OnReturnToMenuButtonPressed -= ChangeToStartScreen;
