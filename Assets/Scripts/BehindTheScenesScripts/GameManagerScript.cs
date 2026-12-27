@@ -59,6 +59,7 @@ public class GameManagerScript : MonoBehaviour
     public delegate void BroadcastUpdateDifficultyAction(Difficulty difficulty); //these might not even be needed...
     public static BroadcastUpdateDifficultyAction OnBroadcastUpdateDifficulty;
     public Difficulty currentDifficulty = Difficulty.Normal;
+    public bool canSpawnPowerups = true;
     public enum Difficulty
     {
         Normal,
@@ -79,6 +80,8 @@ public class GameManagerScript : MonoBehaviour
         BossScript.OnGetCurrentDifficulty += GetDifficulty;
         Debug.Log(StartGameCanvasScript.OnGetPlayerAllTimeScores);
         StartGameCanvasScript.OnUpdateDifficulty += BroadcastUpdateDifficulty;
+        StartGameCanvasScript.OnUpdateCanSpawnPowerups += SetPowerupsAllowed;
+        PowerupSpawnerScript.OnGetCanSpawnPowerups += GetPowerupsAllowed;
     }
     void Start()
     {
@@ -164,6 +167,7 @@ public class GameManagerScript : MonoBehaviour
         BossScript.OnGameHasBeenWon -= GameOver;
         StartGameCanvasScript.OnGetPlayerAllTimeScores -= GetAllTimePlayerScores;
         BossScript.OnGetCurrentDifficulty -= GetDifficulty;
+        PowerupSpawnerScript.OnGetCanSpawnPowerups -= GetPowerupsAllowed;
     }
     private void PlayerDies(GameObject playerThatDied)
     {
@@ -175,7 +179,6 @@ public class GameManagerScript : MonoBehaviour
     }
     private void GameOver(WinCondition winOrLose)
     {
-        Debug.Log($"GameOver! {winOrLose}");
         if (canRunGameOver)
         {
             OnGameOver.Invoke(winOrLose);
@@ -337,5 +340,14 @@ public class GameManagerScript : MonoBehaviour
     {
         Debug.Log($"Returning current difficulty: {currentDifficulty}");
         return currentDifficulty;
+    }
+    void SetPowerupsAllowed(bool well)
+    {
+        canSpawnPowerups = well;
+    }
+    bool GetPowerupsAllowed()
+    {
+        Debug.Log("Getting if powerups allowed...");
+        return canSpawnPowerups;
     }
 }

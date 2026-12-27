@@ -22,6 +22,8 @@ public class StartGameCanvasScript : MonoBehaviour
     public delegate void UpdateDifficultyAction(GameManagerScript.Difficulty difficultyIndex);
     public static UpdateDifficultyAction OnUpdateDifficulty;
     [SerializeField] WeaponSelectDropdownScript[] weaponSelectDropdownScripts;
+    public delegate void UpdateCanSpawnPowerupsAction(bool canIt);
+    public static UpdateCanSpawnPowerupsAction OnUpdateCanSpawnPowerups;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -128,7 +130,11 @@ public class StartGameCanvasScript : MonoBehaviour
         Debug.Log($"Difficulty Set to: {(GameManagerScript.Difficulty)index}. Raw index: {index}");
         OnUpdateDifficulty.Invoke((GameManagerScript.Difficulty)index);
     }
-    
+    public void UpdateCanSpawnPowerups(bool well)
+    {
+        Debug.Log($"Can spawn powerups? {well}");
+        OnUpdateCanSpawnPowerups.Invoke(well);
+    }
     private void OnDisable()
     {
         ReturnToMenuButtonScript.OnReturnToMenuButtonPressed -= ChangeToStartScreen;

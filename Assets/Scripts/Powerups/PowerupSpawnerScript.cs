@@ -28,13 +28,17 @@ public class PowerupSpawnerScript : MonoBehaviour
             }
         }
     }
+    public delegate bool GetCanSpawnPowerupsAction();
+    public static GetCanSpawnPowerupsAction OnGetCanSpawnPowerups;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
     void Start()
     {
         PowerupScript.OnCollectPowerup += PowerupCollected;
-        StartCoroutine(DoSpawnPowerups());
+        shouldSpawnPowerups = OnGetCanSpawnPowerups.Invoke();
         SetDifficultyDependentValues(BossScript.OnGetCurrentDifficulty.Invoke()); //crazy that that might work
+        StartCoroutine(DoSpawnPowerups());
+        
         
     }
     void SetDifficultyDependentValues(GameManagerScript.Difficulty difficulty)
