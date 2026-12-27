@@ -1,0 +1,52 @@
+using System.Collections;
+using UnityEngine;
+
+public class SoupBombScript : WeaponScript
+{
+    [SerializeField] GameObject[] chickenSoup;
+    bool hasExploded = false;
+    void Start()
+    {
+        OnSubLaunchWeapon += SubLaunchWeapon;
+        OnSubLaunchWeaponWithPresetLinearVelocity += SubLaunchWeapon;
+    }
+    public override void OnBirth(GameObject player)
+    {
+        myPlayer = player;
+        WeaponSpeed = 2;
+        Debug.Log(myPlayer.name);
+        endingpointDistanceFromStart = new Vector2(0, 5);
+        weaponDirection = player.GetComponent<PlayerScript>().myDirection;
+        //gameObject.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Kinematic;
+        transform.rotation = Quaternion.Euler(0, 0, 0);
+        rigidbody2D = gameObject.GetComponent<Rigidbody2D>();
+        weaponDirection = 3;
+    }
+    protected override IEnumerator DoAttack()
+    {
+        rigidbody2D.linearVelocityX = WeaponSpeed * weaponDirection;
+        yield return new WaitForSeconds(3);
+        if (!hasExploded)
+        {
+            Explode();
+        }
+    }
+    void Explode()
+    {
+        hasExploded = true;
+        OnSubLaunchWeaponWithPresetLinearVelocity.Invoke(chickenSoup[0], new Vector2(0,-1), new Vector2(0,-1));
+        OnSubLaunchWeaponWithPresetLinearVelocity.Invoke(chickenSoup[1], new Vector2(1,-1), new Vector2(1, -1));
+        OnSubLaunchWeaponWithPresetLinearVelocity.Invoke(chickenSoup[2], new Vector2(-1, -1), new Vector2(-1, -1));
+    }
+    //protected override void SubLaunchWeapon(GameObject what, Vector2 where)
+    //{
+    //    GameObject createdWeapon = Instantiate(what, where, Quaternion.Euler(0, 0, 0));
+    //    createdWeapon.GetComponent<WeaponScript>().OnBirth(myPlayer);
+    //    //createdWeapon.GetComponent<WeaponScript>().OnAttack();
+    //}
+    private void OnDestroy()
+    {
+        OnSubLaunchWeapon -= SubLaunchWeapon;
+        OnSubLaunchWeaponWithPresetLinearVelocity -= SubLaunchWeapon;
+    }
+}

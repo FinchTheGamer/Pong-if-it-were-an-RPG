@@ -15,7 +15,8 @@ public class WeaponScript : MonoBehaviour
 
     }
     protected Vector2 endingpointDistanceFromStart;
-    protected Vector2 startingPosition = new Vector2(0,-1); //this is calculated in relative to the player
+    protected Vector2 startingPosition = new Vector2(0, -1); //this is calculated in relative to the player
+    //can actually mean different things depending on the weapon
     protected float goalDegreesRotated = 180;
     protected float arcHeight = 1f;
     protected float duration = 1;
@@ -24,19 +25,38 @@ public class WeaponScript : MonoBehaviour
     public float thisWeaponCooldown = 2;
     public float WeaponSpeed { get; protected set; } = 520; //in this script it means rotation speed, but it can mean whatever is necessary
     public int weaponID;
+    protected Rigidbody2D rigidbody2D;
+    public delegate void SublaunchWeapon(GameObject what, Vector2 where);
+    public SublaunchWeapon OnSubLaunchWeapon; //for when weapon launches a weapon
+    public delegate void SubLaunchWeaponWithPresetLinearVelocity(GameObject what, Vector2 where, Vector2 goingWhere);
+    public SubLaunchWeaponWithPresetLinearVelocity OnSubLaunchWeaponWithPresetLinearVelocity;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-       
+        OnSubLaunchWeapon += SubLaunchWeapon;
+        OnSubLaunchWeaponWithPresetLinearVelocity += SubLaunchWeapon;
     }
     public virtual void OnBirth(GameObject player)
     {
         myPlayer = player;
+        rigidbody2D = gameObject.GetComponent<Rigidbody2D>();
         Debug.Log(myPlayer.name);
         endingpointDistanceFromStart = new Vector2(0, 1);
         weaponDirection = player.GetComponent<PlayerScript>().myDirection;
-        gameObject.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Kinematic;
+        rigidbody2D.bodyType = RigidbodyType2D.Kinematic;
         transform.rotation = Quaternion.Euler(0, 0, -138);
+    }
+    public virtual void OnBirth(GameObject player, Vector2 goingWhere)
+    {
+        myPlayer = player;
+        rigidbody2D = gameObject.GetComponent<Rigidbody2D>();
+        Debug.Log(myPlayer.name);
+        endingpointDistanceFromStart = new Vector2(0, 1);
+        weaponDirection = player.GetComponent<PlayerScript>().myDirection;
+        rigidbody2D.bodyType = RigidbodyType2D.Kinematic;
+        transform.rotation = Quaternion.Euler(0, 0, -138);
+        rigidbody2D.linearVelocity = goingWhere;
     }
     public void OnAttack()
     {
@@ -68,5 +88,22 @@ public class WeaponScript : MonoBehaviour
         Destroy(gameObject);
         yield return null;
     }
-
+    protected virtual void SubLaunchWeapon(GameObject what, Vector2 where)
+    {
+        GameObject createdWeapon = Instantiate(what, where, Quaternion.Euler(0, 0, 0));
+        createdWeapon.GetComponent<WeaponScript>().OnBirth(myPlayer);
+        createdWeapon.GetComponent<WeaponScript>().OnAttack();
+    }
+    protected virtual void SubLaunchWeapon(GameObject what, Vector2 where, Vector2 goingWhere)
+    {
+        GameObject createdWeapon = Instantiate(what, where, Quaternion.Euler(0, 0, 0));
+        createdWeapon.GetComponent<WeaponScript>().OnBirth(myPlayer);
+        //.GetComponent<WeaponScript>().OnAttack();
+        createdWeapon.GetComponent<WeaponScript>().rigidbody2D.linearVelocity = goingWhere;
+    }
+    private void OnDestroy()
+    {
+        OnSubLaunchWeapon -= SubLaunchWeapon;
+        OnSubLaunchWeaponWithPresetLinearVelocity -= SubLaunchWeapon;
+    }
 }
