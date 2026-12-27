@@ -1091,9 +1091,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1648889625053522968, guid: bc1cbced009b413428ee59e9080298b3, type: 3}
     - target: {fileID: 2673691786803385555, guid: 02a5c1ed900d6b044a90fc17f0adb2d6, type: 3}
+      propertyPath: powerupSpawned.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2673691786803385555, guid: 02a5c1ed900d6b044a90fc17f0adb2d6, type: 3}
       propertyPath: cooldownBetweenPowerupSpawns
       value: 10
       objectReference: {fileID: 0}
+    - target: {fileID: 2673691786803385555, guid: 02a5c1ed900d6b044a90fc17f0adb2d6, type: 3}
+      propertyPath: 'powerupSpawned.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1648889625053522968, guid: bc1cbced009b413428ee59e9080298b3, type: 3}
     - target: {fileID: 5654507912314814316, guid: 02a5c1ed900d6b044a90fc17f0adb2d6, type: 3}
       propertyPath: m_Name
       value: PowerupSpawner

@@ -4,7 +4,7 @@ using System.Linq.Expressions;
 public class PowerupSpawnerScript : MonoBehaviour
 {
     [SerializeField] float cooldownBetweenPowerupSpawns = 1f;
-    [SerializeField] GameObject powerupSpawned;
+    [SerializeField] GameObject[] powerupSpawned;
     [SerializeField] int maxPowerupsInScene = 3;
     //might be a little dangeorus to listen for CollectPowerup
     bool shouldSpawnPowerups = true;
@@ -37,7 +37,14 @@ public class PowerupSpawnerScript : MonoBehaviour
     }
     protected virtual void SpawnPowerup()
     {
-        GameObject clone = Instantiate(powerupSpawned, new Vector2(0, 0), Quaternion.identity); //it doesn't matter where since each power up moves itself
+        if (powerupSpawned.Length == 1)
+        {
+            GameObject clone = Instantiate(powerupSpawned[0], new Vector2(0, 0), Quaternion.identity); //it doesn't matter where since each power up moves itself
+        }
+        else
+        {
+            GameObject clone = Instantiate(powerupSpawned[Random.Range(0, powerupSpawned.Length)], new Vector2(0, 0), Quaternion.identity);
+        }
         PowerupsInScene++;
     }
     protected IEnumerator DoSpawnPowerups()

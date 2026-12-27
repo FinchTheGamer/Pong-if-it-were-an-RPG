@@ -2805,10 +2805,10 @@ PrefabInstance:
     - target: {fileID: 2673691786803385555, guid: 02a5c1ed900d6b044a90fc17f0adb2d6, type: 3}
       propertyPath: powerupSpawned
       value: 
-      objectReference: {fileID: 8772335737309814399, guid: 074cd2dda8cee704e8bf1bcee59bce08, type: 3}
+      objectReference: {fileID: 1931832699920439543, guid: d55c38e9b7ad00642b9f5be5ae400375, type: 3}
     - target: {fileID: 2673691786803385555, guid: 02a5c1ed900d6b044a90fc17f0adb2d6, type: 3}
       propertyPath: maxPowerupsInScene
-      value: 5
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2673691786803385555, guid: 02a5c1ed900d6b044a90fc17f0adb2d6, type: 3}
       propertyPath: cooldownBetweenPowerupSpawns
@@ -2823,6 +2823,63 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 02a5c1ed900d6b044a90fc17f0adb2d6, type: 3}
+--- !u!1001 &4853408800036855794
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1053607813561499518, guid: 2024c48e928547b4fbe86f44a72dc070, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -5.359989
+      objectReference: {fileID: 0}
+    - target: {fileID: 1053607813561499518, guid: 2024c48e928547b4fbe86f44a72dc070, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.29317725
+      objectReference: {fileID: 0}
+    - target: {fileID: 1053607813561499518, guid: 2024c48e928547b4fbe86f44a72dc070, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1053607813561499518, guid: 2024c48e928547b4fbe86f44a72dc070, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1053607813561499518, guid: 2024c48e928547b4fbe86f44a72dc070, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1053607813561499518, guid: 2024c48e928547b4fbe86f44a72dc070, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1053607813561499518, guid: 2024c48e928547b4fbe86f44a72dc070, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1053607813561499518, guid: 2024c48e928547b4fbe86f44a72dc070, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1053607813561499518, guid: 2024c48e928547b4fbe86f44a72dc070, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1053607813561499518, guid: 2024c48e928547b4fbe86f44a72dc070, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2709648493030711136, guid: 2024c48e928547b4fbe86f44a72dc070, type: 3}
+      propertyPath: m_Name
+      value: Carrot Powerup
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 2024c48e928547b4fbe86f44a72dc070, type: 3}
 --- !u!1001 &8475564923293348786
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2892,3 +2949,4 @@ SceneRoots:
   - {fileID: 1549857753}
   - {fileID: 24105284}
   - {fileID: 255217270}
+  - {fileID: 4853408800036855794}

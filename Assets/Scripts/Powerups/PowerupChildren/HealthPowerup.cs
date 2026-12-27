@@ -6,6 +6,7 @@ public class HealthPowerup : PowerupScript
 {
     public delegate void PlayerGetHealthBoost(int healthBoon, GameObject player);
     public static PlayerGetHealthBoost OnPlayerGetHealthBoost;
+    
     public int HealthBoost { get; set; } = 1;
     private void OnTriggerEnter2D(Collider2D collider2D)
     {
