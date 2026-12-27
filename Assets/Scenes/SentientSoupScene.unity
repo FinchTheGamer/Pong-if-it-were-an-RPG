@@ -477,6 +477,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SentientSoupScript
   myProjectiles:
   - {fileID: 849713082388221388, guid: b67d06968b918ee44a9a118cd314462d, type: 3}
+  - {fileID: 3073635857488044297, guid: 3020b84cd5859bb44a274239ff4f90da, type: 3}
 --- !u!1001 &261444422
 PrefabInstance:
   m_ObjectHideFlags: 0

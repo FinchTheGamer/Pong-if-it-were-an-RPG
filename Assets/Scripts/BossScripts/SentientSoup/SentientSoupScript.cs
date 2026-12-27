@@ -76,6 +76,10 @@ public class SentientSoupScript : BossScript
                 }
                 yield return null;
                 break;
+            case 2:
+                ShootProjectile(myProjectiles[phase - 1], new Vector2(WHEREMYPROJECTILESSPAWN.x * enemyDirection, WHEREMYPROJECTILESSPAWN.y + transform.position.y));
+                yield return null;
+                break;
         }
     }
 }
