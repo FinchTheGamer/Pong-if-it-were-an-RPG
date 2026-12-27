@@ -9,8 +9,10 @@ public class ProjectileScript : MonoBehaviour
     protected int DAMAGE = 2; //temp
     protected int speed = 5;
     protected float lifespan = 6f;
+    protected float telegraphLength = 1f;
     public delegate void DamagePlayerFromBossAttack(int damageToBeDealt);
     public static DamagePlayerFromBossAttack OnDamagePlayerFromBossAttack;
+    protected Color originalColor;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -45,10 +47,19 @@ public class ProjectileScript : MonoBehaviour
     public virtual void OnBirth(int direction, GameObject summoner) //my own custom birth that can take stuff
     {
         StartBehavior();
+        originalColor = gameObject.GetComponent<SpriteRenderer>().color;
         Debug.Log($"{spriteRenderer}");
         speed *= direction;
         Flip(direction);
     }
+    protected virtual IEnumerator Telegraph()
+    {
+        spriteRenderer.color = Color.grey;
+        yield return new WaitForSeconds(telegraphLength);
+        spriteRenderer.color = originalColor;
+        StartCoroutine(lifespanCountdown());
+    }
+
     protected virtual IEnumerator lifespanCountdown()
     {
         yield return new WaitForSeconds(lifespan); //who knows? might make this a fully-fledged part of projectile script

@@ -23,11 +23,12 @@ public class RayOfSoupScript : ProjectileScript
         StartBehavior();
         mySummoner = summoner;
         mySummonerScript = summoner.GetComponent<BossScript>();
+        originalColor = gameObject.GetComponent<SpriteRenderer>().color;
         speed *= direction;
         lifespan = 1.5f;
         Flip(direction);
         //StartCoroutine()
-        StartCoroutine(lifespanCountdown());
+        StartCoroutine(Telegraph());
     }
     protected override void CollisionBehavior(Collision2D collision)
     {
