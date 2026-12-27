@@ -9,9 +9,11 @@ public class BossScript : MonoBehaviour
     protected float snapDistance = 0.1f;
     protected int enemySpeed = 1;
     protected int enemyDirection = 1;
+    public int EnemyDirection { get { return enemyDirection; } protected set { enemyDirection = value; } }
     protected Vector3 enemyOriginalScale;
     protected Color enemyOriginalColor;
     protected int scoreThisEnemyBestows = 100;
+    
     //This ^ is score PER HIT
     protected int lastPhase;
     protected Vector2 enemySpawnLocation = new Vector2(0, 3);

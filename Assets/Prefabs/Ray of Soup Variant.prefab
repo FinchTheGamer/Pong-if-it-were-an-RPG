@@ -78,12 +78,16 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 7760442377179667930, guid: b67d06968b918ee44a9a118cd314462d, type: 3}
+    - {fileID: 8098525041516208307, guid: b67d06968b918ee44a9a118cd314462d, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 849713082388221388, guid: b67d06968b918ee44a9a118cd314462d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8843785932337308827}
+    - targetCorrespondingSourceObject: {fileID: 849713082388221388, guid: b67d06968b918ee44a9a118cd314462d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -3591825979928177993}
   m_SourcePrefab: {fileID: 100100000, guid: b67d06968b918ee44a9a118cd314462d, type: 3}
 --- !u!1 &5758364943785814654 stripped
 GameObject:
@@ -136,3 +140,15 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 8, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &-3591825979928177993
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5758364943785814654}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08e02d1a401b1ef4eac25c6f684fe75d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RayOfSoupScript

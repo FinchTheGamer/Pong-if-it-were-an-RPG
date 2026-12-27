@@ -5,6 +5,8 @@ using UnityEngine.Android;
 
 public class SentientSoupScript : BossScript
 {
+    int maxRaysOnscreen = 1;
+    int currentRaysOnScreen = 0;
     protected override void StartBehavior()
     {
         GAME = GameObject.FindGameObjectWithTag("GameController").GetComponent<GameManagerScript>();
@@ -82,7 +84,11 @@ public class SentientSoupScript : BossScript
                 yield return null;
                 break;
             case 3:
-                ShootProjectile(myProjectiles[phase - 1], new Vector2(WHEREMYPROJECTILESSPAWN.x * enemyDirection, WHEREMYPROJECTILESSPAWN.y + transform.position.y));
+                if (currentRaysOnScreen < maxRaysOnscreen)
+                {
+                    ShootProjectile(myProjectiles[phase - 1], new Vector2(WHEREMYPROJECTILESSPAWN.x * enemyDirection, WHEREMYPROJECTILESSPAWN.y + transform.position.y));
+                    currentRaysOnScreen++;
+                }
                 yield return null;
                 break;
         }
