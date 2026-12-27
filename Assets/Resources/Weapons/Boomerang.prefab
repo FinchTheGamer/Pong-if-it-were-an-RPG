@@ -62,7 +62,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3279256779884857728, guid: e2c5e8f88df90b549b9ff3ec62e43543, type: 3}
       propertyPath: m_Name
-      value: Boomerang (Weapon) Variant
+      value: Boomerang
       objectReference: {fileID: 0}
     - target: {fileID: 4460761462698641196, guid: e2c5e8f88df90b549b9ff3ec62e43543, type: 3}
       propertyPath: m_Points.m_Paths.Array.size

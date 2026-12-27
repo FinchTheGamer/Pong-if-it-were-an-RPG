@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 7658701026902379566}
   - component: {fileID: 4460761462698641196}
   m_Layer: 0
-  m_Name: Weapon
+  m_Name: Basic Sword
   m_TagString: WeaponTag
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -48,6 +48,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   thisWeaponCooldown: 2
+  weaponID: 0
 --- !u!212 &1288379340558624898
 SpriteRenderer:
   serializedVersion: 3

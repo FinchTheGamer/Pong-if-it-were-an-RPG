@@ -77,14 +77,33 @@ public class WeaponSelectDropdownScript : MonoBehaviour
     private void DropdownSelectionMade(int index)//make sure index is consistent across all those things
     {
         lastDropdownValue = index;
+        bool tempFlag = false;
+        int trueIndex = -1;
         Debug.Log($"DropdownSelectionMade called! Index passed: {index};");
         for (int y = 0; y < GameManagerScript.allWeaponsInGame.Count; y++)
         {
-            //POV You are using cool characters that your language doesn't normally use because its boring
             Debug.Log($"Index {y} of list of weapons in game is {GameManagerScript.allWeaponsInGame[y].name}");
         }
-        Debug.Log($"Invoking an update to {myPlayer}'s weapon. Trying to update to {GameManagerScript.allWeaponsInGame[index].name}");
-        OnSetPlayerWeaponAction.Invoke(myPlayer, index); //so we need to pass this... to who?
+        Debug.Log($"ACTUAL WEAPON SELECTED: {dropdown.options[index].text}");
+        //Debug.Log($"Invoking an update to {myPlayer}'s weapon. Trying to update to {GameManagerScript.allWeaponsInGame[index].name}");
+        //the problem here is that it treats the options in the dropdown as equivalent to the weapon index!!!
+        for (int i = 0; i < GameManagerScript.allWeaponsInGame.Count; i++)
+        {
+            Debug.Log($"Iteration upon {i}");
+            Debug.Log($"Comparing values {GameManagerScript.allWeaponsInGame[i].name} and {dropdown.options[index].text}");
+            if (GameManagerScript.allWeaponsInGame[i].name == dropdown.options[index].text)
+            {
+                Debug.Log($"Found weapon in list: {GameManagerScript.allWeaponsInGame[i].name}. It's index is {GameManagerScript.allWeaponsInGame[i].ID}, which might be unlike what we were trying to grab, {index}");
+                trueIndex = GameManagerScript.allWeaponsInGame[i].ID;
+                tempFlag = true;
+                break;
+            }
+        }
+        if (tempFlag == false)
+        {
+            Debug.Log("Weapon not found");
+        }
+        OnSetPlayerWeaponAction.Invoke(myPlayer, trueIndex); //so we need to pass this... to who?
     }
 
 
