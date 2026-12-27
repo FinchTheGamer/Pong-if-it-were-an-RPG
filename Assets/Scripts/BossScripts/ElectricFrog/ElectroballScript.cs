@@ -26,7 +26,7 @@ public class ElectroballScript : ProjectileScript
         //hey! this is kind of like what I wrote in powerup!
         
     }
-    public override void OnBirth(int direction)
+    public override void OnBirth(int direction, GameObject summoner)
     {
         StartBehavior();
         speed *= direction;

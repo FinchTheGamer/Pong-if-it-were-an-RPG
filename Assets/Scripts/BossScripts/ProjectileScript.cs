@@ -42,7 +42,7 @@ public class ProjectileScript : MonoBehaviour
     {
         GoalScript.OnDamagePlayer.Invoke(DAMAGE * -1, who);
     }
-    public virtual void OnBirth(int direction) //my own custom birth that can take stuff
+    public virtual void OnBirth(int direction, GameObject summoner) //my own custom birth that can take stuff
     {
         StartBehavior();
         Debug.Log($"{spriteRenderer}");

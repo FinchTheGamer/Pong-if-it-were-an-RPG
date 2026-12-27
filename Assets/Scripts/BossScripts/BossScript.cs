@@ -209,7 +209,7 @@ public class BossScript : MonoBehaviour
     {
         Debug.Log($"Spawned {projectile} at {at}");
         GameObject newProjectile = Instantiate(projectile, at, Quaternion.identity);
-        newProjectile.GetComponent<ProjectileScript>().OnBirth(enemyDirection);
+        newProjectile.GetComponent<ProjectileScript>().OnBirth(enemyDirection, gameObject);
 
     }
     protected virtual void ChangePhase(int newPhase)

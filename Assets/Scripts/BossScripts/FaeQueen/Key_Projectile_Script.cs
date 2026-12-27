@@ -13,12 +13,13 @@ public class Key_Projectile_Script : ProjectileScript
     {
         this.UpdateBehavior(); //is this... is t his working?
     }
-    public override void OnBirth(int direction)
+    public override void OnBirth(int direction, GameObject summoner)
     {
         StartBehavior();
         speed *= direction;
         Flip(direction);
     }
+    
     protected override void UpdateBehavior()
     {
         BeFired();

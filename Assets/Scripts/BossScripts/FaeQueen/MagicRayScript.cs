@@ -24,7 +24,8 @@ public class MagicRayScript : ProjectileScript
     {
         
     }
-    public override void OnBirth(int direction)
+    
+        public override void OnBirth(int direction, GameObject summoner)
     {
         StartBehavior();
         speed *= direction;
@@ -33,6 +34,7 @@ public class MagicRayScript : ProjectileScript
         Launch(direction); //it's kind of inconsistent when we start lifespan coroutine
 
     }
+    
     protected override void Launch(int direction)
     {
         //we don't need to do anything!

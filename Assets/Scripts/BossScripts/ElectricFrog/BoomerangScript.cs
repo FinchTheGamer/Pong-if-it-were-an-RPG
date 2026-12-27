@@ -26,7 +26,7 @@ public class BoomerangScript : ProjectileScript
         base.CollisionBehavior(collision2D);
     }
     //how are we going to flip it...
-    public override void OnBirth(int direction)
+    public override void OnBirth(int direction, GameObject summoner)
     {
         StartBehavior();
         //speed *= direction;

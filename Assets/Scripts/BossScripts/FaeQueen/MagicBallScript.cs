@@ -22,7 +22,7 @@ public class MagicBallScript : ProjectileScript
         lifespan = 6f;
         StartCoroutine(lifespanCountdown());
     }
-    public override void OnBirth(int direction)
+    public override void OnBirth(int direction, GameObject summoner)
     {
         StartBehavior();
         speed *= direction;
