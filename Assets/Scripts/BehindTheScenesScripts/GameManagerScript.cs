@@ -1,6 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
-
+using System.Collections;
 public class GameManagerScript : MonoBehaviour
 {
     public GameObject[] players;
@@ -229,5 +229,21 @@ public class GameManagerScript : MonoBehaviour
             Debug.Log(list[i].name);
         }
     }
+    static IEnumerator MoveInCirclesForever(GameObject who, int direction, float speed, Vector3 rotateAround)
+    {
+        
 
+        float degreesRotated = 0;
+        //Vector3 snapshotPlayerPosition = myPlayer.transform.position;
+        while (degreesRotated < 360)
+        {
+            //who.transform.position += (myPlayer.transform.position - snapshotPlayerPosition); // the distance
+            //snapshotPlayerPosition = myPlayer.transform.position;
+
+            who.transform.RotateAround(rotateAround, Vector3.forward * direction, speed * Time.deltaTime);
+            degreesRotated += speed * Time.deltaTime;
+            /* 30 is the speed, multiplying by direction reverses for player */
+            yield return null;
+        }
+    }
 }

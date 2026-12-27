@@ -6,8 +6,18 @@ public class HealthPowerup : PowerupScript
 {
     public delegate void PlayerGetHealthBoost(int healthBoon, GameObject player);
     public static PlayerGetHealthBoost OnPlayerGetHealthBoost;
-    
-    public int HealthBoost { get; set; } = 1;
+    [SerializeField] int healthBoost = 1;
+    public int HealthBoost 
+    { 
+        get
+        {
+            return healthBoost;
+        }
+        set
+        {
+            healthBoost = value;
+        }
+    }
     private void OnTriggerEnter2D(Collider2D collider2D)
     {
         if (collider2D.gameObject.CompareTag("BallTag"))

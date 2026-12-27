@@ -18,7 +18,9 @@ public class PlayerScript : MonoBehaviour
         private set 
         {
             //someone is directly setting this to 3...
+            Debug.Log($"{gameObject.name} Health updated from {playerHealth} to {value}");
             playerHealth = value;
+            
         } 
     }
     public int PlayerScore { get; private set; } = 0;
