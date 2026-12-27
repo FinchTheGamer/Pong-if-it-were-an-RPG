@@ -10,11 +10,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1766746204797052821, guid: a47fbbd368664a64d9b10f3cb37e01c5, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.5
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 1766746204797052821, guid: a47fbbd368664a64d9b10f3cb37e01c5, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.5
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 1766746204797052821, guid: a47fbbd368664a64d9b10f3cb37e01c5, type: 3}
       propertyPath: m_LocalPosition.x
@@ -58,11 +58,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2646622573167158328, guid: a47fbbd368664a64d9b10f3cb37e01c5, type: 3}
       propertyPath: m_Size.x
-      value: 2.66
+      value: 0.8125
       objectReference: {fileID: 0}
     - target: {fileID: 2646622573167158328, guid: a47fbbd368664a64d9b10f3cb37e01c5, type: 3}
       propertyPath: m_Size.y
-      value: 1.9
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 2646622573167158328, guid: a47fbbd368664a64d9b10f3cb37e01c5, type: 3}
       propertyPath: m_Direction
@@ -75,7 +75,7 @@ PrefabInstance:
     - target: {fileID: 3672827874713401973, guid: a47fbbd368664a64d9b10f3cb37e01c5, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 8957324059118975939, guid: daa7a9d1bfb7daa43a614427ea1eee5e, type: 3}
+      objectReference: {fileID: 247386834542786437, guid: dfb7576179fa6db4c84f75114c2250f6, type: 3}
     - target: {fileID: 3711263080808613771, guid: a47fbbd368664a64d9b10f3cb37e01c5, type: 3}
       propertyPath: m_Name
       value: Celery Powerup Variant

@@ -50,11 +50,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2646622573167158328, guid: a47fbbd368664a64d9b10f3cb37e01c5, type: 3}
       propertyPath: m_Size.x
-      value: 1.77
+      value: 0.96875
       objectReference: {fileID: 0}
     - target: {fileID: 2646622573167158328, guid: a47fbbd368664a64d9b10f3cb37e01c5, type: 3}
       propertyPath: m_Size.y
-      value: 1.48
+      value: 0.75
       objectReference: {fileID: 0}
     - target: {fileID: 2646622573167158328, guid: a47fbbd368664a64d9b10f3cb37e01c5, type: 3}
       propertyPath: m_Direction
@@ -67,7 +67,7 @@ PrefabInstance:
     - target: {fileID: 3672827874713401973, guid: a47fbbd368664a64d9b10f3cb37e01c5, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 3573036208370857778, guid: 602a1abe082ba7d49a07f3983aee403b, type: 3}
+      objectReference: {fileID: 8678448789981272047, guid: 79b7ae3f427ae3c479bf0649fce63ba3, type: 3}
     - target: {fileID: 3711263080808613771, guid: a47fbbd368664a64d9b10f3cb37e01c5, type: 3}
       propertyPath: m_Name
       value: Chicken Powerup Variant

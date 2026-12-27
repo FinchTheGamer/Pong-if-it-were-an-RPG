@@ -365,120 +365,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 8405270760453393829, guid: 42fdebb75ffba2349aa50e34c898ce89, type: 3}
   m_PrefabInstance: {fileID: 220126775}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &255217270
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 2897815166530988066, guid: 09790bd8438e51940bd3d5105566a799, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: -2092518681296583629, guid: 9f83245c6cb9d344d89cc0bb77e6921d, type: 3}
-    - target: {fileID: 5130362201573671212, guid: 09790bd8438e51940bd3d5105566a799, type: 3}
-      propertyPath: m_Name
-      value: Sentient Soup
-      objectReference: {fileID: 0}
-    - target: {fileID: 6652600421970279366, guid: 09790bd8438e51940bd3d5105566a799, type: 3}
-      propertyPath: m_Size.x
-      value: 6.78
-      objectReference: {fileID: 0}
-    - target: {fileID: 6652600421970279366, guid: 09790bd8438e51940bd3d5105566a799, type: 3}
-      propertyPath: m_Size.y
-      value: 4.52
-      objectReference: {fileID: 0}
-    - target: {fileID: 6652600421970279366, guid: 09790bd8438e51940bd3d5105566a799, type: 3}
-      propertyPath: m_Offset.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6652600421970279366, guid: 09790bd8438e51940bd3d5105566a799, type: 3}
-      propertyPath: m_Offset.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6652600421970279366, guid: 09790bd8438e51940bd3d5105566a799, type: 3}
-      propertyPath: m_Direction
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6666425481441507631, guid: 09790bd8438e51940bd3d5105566a799, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 6666425481441507631, guid: 09790bd8438e51940bd3d5105566a799, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 6666425481441507631, guid: 09790bd8438e51940bd3d5105566a799, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0.49301
-      objectReference: {fileID: 0}
-    - target: {fileID: 6666425481441507631, guid: 09790bd8438e51940bd3d5105566a799, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 1.10007
-      objectReference: {fileID: 0}
-    - target: {fileID: 6666425481441507631, guid: 09790bd8438e51940bd3d5105566a799, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6666425481441507631, guid: 09790bd8438e51940bd3d5105566a799, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6666425481441507631, guid: 09790bd8438e51940bd3d5105566a799, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6666425481441507631, guid: 09790bd8438e51940bd3d5105566a799, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6666425481441507631, guid: 09790bd8438e51940bd3d5105566a799, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6666425481441507631, guid: 09790bd8438e51940bd3d5105566a799, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6666425481441507631, guid: 09790bd8438e51940bd3d5105566a799, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6666425481441507631, guid: 09790bd8438e51940bd3d5105566a799, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 7216782636725993115, guid: 09790bd8438e51940bd3d5105566a799, type: 3}
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 5130362201573671212, guid: 09790bd8438e51940bd3d5105566a799, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 255217272}
-  m_SourcePrefab: {fileID: 100100000, guid: 09790bd8438e51940bd3d5105566a799, type: 3}
---- !u!1 &255217271 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5130362201573671212, guid: 09790bd8438e51940bd3d5105566a799, type: 3}
-  m_PrefabInstance: {fileID: 255217270}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &255217272
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 255217271}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a1d2c0ae8565383478ef820b044fc892, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SentientSoupScript
-  myProjectiles:
-  - {fileID: 849713082388221388, guid: b67d06968b918ee44a9a118cd314462d, type: 3}
-  - {fileID: 3073635857488044297, guid: 3020b84cd5859bb44a274239ff4f90da, type: 3}
-  - {fileID: 5758364943785814654, guid: 61b396ae923a1f84e8b6951b89287fb2, type: 3}
 --- !u!1001 &261444422
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2837,6 +2723,63 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 02a5c1ed900d6b044a90fc17f0adb2d6, type: 3}
+--- !u!1001 &7467603143970210034
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3181763003766190589, guid: f339ce3862b449b459bb6082baa725ba, type: 3}
+      propertyPath: m_Name
+      value: Sentient Soup
+      objectReference: {fileID: 0}
+    - target: {fileID: 4005590138783238654, guid: f339ce3862b449b459bb6082baa725ba, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.49301
+      objectReference: {fileID: 0}
+    - target: {fileID: 4005590138783238654, guid: f339ce3862b449b459bb6082baa725ba, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.10007
+      objectReference: {fileID: 0}
+    - target: {fileID: 4005590138783238654, guid: f339ce3862b449b459bb6082baa725ba, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4005590138783238654, guid: f339ce3862b449b459bb6082baa725ba, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4005590138783238654, guid: f339ce3862b449b459bb6082baa725ba, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4005590138783238654, guid: f339ce3862b449b459bb6082baa725ba, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4005590138783238654, guid: f339ce3862b449b459bb6082baa725ba, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4005590138783238654, guid: f339ce3862b449b459bb6082baa725ba, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4005590138783238654, guid: f339ce3862b449b459bb6082baa725ba, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4005590138783238654, guid: f339ce3862b449b459bb6082baa725ba, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f339ce3862b449b459bb6082baa725ba, type: 3}
 --- !u!1001 &8475564923293348786
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2905,4 +2848,4 @@ SceneRoots:
   - {fileID: 4792699783810017306}
   - {fileID: 1549857753}
   - {fileID: 24105284}
-  - {fileID: 255217270}
+  - {fileID: 7467603143970210034}
