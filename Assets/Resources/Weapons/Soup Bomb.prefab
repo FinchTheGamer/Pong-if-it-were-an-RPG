@@ -152,7 +152,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoupBombScript
   thisWeaponCooldown: 2
-  weaponID: 2
+  weaponID: 4
   chickenSoup: []
 --- !u!1001 &4634015087003503008
 PrefabInstance:
@@ -322,7 +322,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoupBombScript
   thisWeaponCooldown: 2
-  weaponID: 2
+  weaponID: 5
   chickenSoup: []
 --- !u!1001 &7801809600348161790
 PrefabInstance:
@@ -479,7 +479,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoupBombScript
   thisWeaponCooldown: 2
-  weaponID: 2
+  weaponID: 3
   chickenSoup: []
 --- !u!4 &4900767505697526024 stripped
 Transform:

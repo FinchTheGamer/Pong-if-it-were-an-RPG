@@ -62,6 +62,7 @@ public class PlayerScript : MonoBehaviour
 
         BossScript.OnBestowScore += AddOrSubtractToScore;
         BossScript.OnBestowWeapon += ReceiveWeapon;
+        GameManagerScript.OnDEBUG_GetWeapon += ReceiveWeapon;
         GoalScript.OnDamagePlayer += AddOrSubtractToHealth;
         HealthPowerup.OnPlayerGetHealthBoost += AddOrSubtractToHealth;
         WeaponSelectDropdownScript.OnSetPlayerWeaponAction += UpdateEquippedWeapon;
@@ -168,6 +169,7 @@ public class PlayerScript : MonoBehaviour
         BossScript.OnBestowScore -= AddOrSubtractToScore;
         GoalScript.OnDamagePlayer -= AddOrSubtractToHealth;
         BossScript.OnBestowWeapon -= ReceiveWeapon;
+        GameManagerScript.OnDEBUG_GetWeapon -= ReceiveWeapon;
         GAME.OnNewGame -= NewGame;
     }
 }

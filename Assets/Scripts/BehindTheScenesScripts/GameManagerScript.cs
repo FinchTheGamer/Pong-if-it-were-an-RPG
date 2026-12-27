@@ -13,6 +13,9 @@ public class GameManagerScript : MonoBehaviour
     public NewGameAction OnNewGame;
     public delegate void GameOverAction(WinCondition DIDWINORLOSE);
     public GameOverAction OnGameOver;
+    public delegate void DEBUG_GetWeaponAction(int index, GameObject who);
+    public static DEBUG_GetWeaponAction OnDEBUG_GetWeapon;
+    [SerializeField] int indexOfWeaponToGetViaDebug = 2;
     private const int TOTALPLAYERS = 2;
     public int playersLeft = TOTALPLAYERS;
     private bool canRunGameOver = false;
@@ -290,6 +293,23 @@ public class GameManagerScript : MonoBehaviour
             who.transform.position = centerPoint + new Vector3(x, y);
             yield return null;
         }
-        
+
+    }
+    [ContextMenu("GetWeapon")]public void DEBUG_GetWeapon()
+    {
+         //can be changed
+        for (int i = 0; i < players.Length; i++)
+        {
+            if (players[i].GetComponent<PlayerScript>().myAvailableWeapons.Contains(GameManagerScript.allWeaponsInGame[indexOfWeaponToGetViaDebug].name))
+            {
+                //if the current player's availabe weapon include this weapon
+                continue;
+            }
+            else
+            {
+                OnDEBUG_GetWeapon.Invoke(indexOfWeaponToGetViaDebug, GameObject.FindGameObjectWithTag("GameController").GetComponent<GameManagerScript>().players[i]);
+            }
+
+        }
     }
 }

@@ -26,9 +26,9 @@ public class WeaponScript : MonoBehaviour
     public float WeaponSpeed { get; protected set; } = 520; //in this script it means rotation speed, but it can mean whatever is necessary
     public int weaponID;
     protected Rigidbody2D rigidbody2D;
-    public delegate void SublaunchWeapon(GameObject what, Vector2 where);
+    public delegate void SublaunchWeapon(GameObject what, Vector2 where, GameObject originalPlayer);
     public SublaunchWeapon OnSubLaunchWeapon; //for when weapon launches a weapon
-    public delegate void SubLaunchWeaponWithPresetLinearVelocity(GameObject what, Vector2 where, Vector2 goingWhere);
+    public delegate void SubLaunchWeaponWithPresetLinearVelocity(GameObject what, Vector2 where, GameObject originalPlayer, Vector2 goingWhere);
     public SubLaunchWeaponWithPresetLinearVelocity OnSubLaunchWeaponWithPresetLinearVelocity;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -50,6 +50,7 @@ public class WeaponScript : MonoBehaviour
     public virtual void OnBirth(GameObject player, Vector2 goingWhere)
     {
         myPlayer = player;
+        Debug.Log($"My name is {gameObject.name}. My player is {myPlayer}.");
         rigidbody2D = gameObject.GetComponent<Rigidbody2D>();
         Debug.Log(myPlayer.name);
         endingpointDistanceFromStart = new Vector2(0, 1);
@@ -88,16 +89,16 @@ public class WeaponScript : MonoBehaviour
         Destroy(gameObject);
         yield return null;
     }
-    protected virtual void SubLaunchWeapon(GameObject what, Vector2 where)
+    protected virtual void SubLaunchWeapon(GameObject what, Vector2 where, GameObject originalPlayer)
     {
         GameObject createdWeapon = Instantiate(what, where, Quaternion.Euler(0, 0, 0));
-        createdWeapon.GetComponent<WeaponScript>().OnBirth(myPlayer);
+        createdWeapon.GetComponent<WeaponScript>().OnBirth(originalPlayer);
         createdWeapon.GetComponent<WeaponScript>().OnAttack();
     }
-    protected virtual void SubLaunchWeapon(GameObject what, Vector2 where, Vector2 goingWhere)
+    protected virtual void SubLaunchWeapon(GameObject what, Vector2 where, GameObject originalPlayer, Vector2 goingWhere)
     {
         GameObject createdWeapon = Instantiate(what, where, Quaternion.Euler(0, 0, 0));
-        createdWeapon.GetComponent<WeaponScript>().OnBirth(myPlayer);
+        createdWeapon.GetComponent<WeaponScript>().OnBirth(originalPlayer);
         //.GetComponent<WeaponScript>().OnAttack();
         createdWeapon.GetComponent<WeaponScript>().rigidbody2D.linearVelocity = goingWhere;
     }
