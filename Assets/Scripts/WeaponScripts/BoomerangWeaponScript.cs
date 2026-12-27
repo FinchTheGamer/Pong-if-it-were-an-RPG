@@ -4,7 +4,7 @@ using UnityEngine;
 public class BoomerangWeaponScript : WeaponScript
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    public override void OnBirth(GameObject player)
+    public override void OnBirth(GameObject player, bool isSubWeapon)
     {
 
         myPlayer = player;

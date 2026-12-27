@@ -40,7 +40,7 @@ public class PlayerAttackScript : MonoBehaviour
         {
             //we need to start an attack here...
             GameObject createdWeapon = Instantiate(playerScript.weapon, player.transform.position + (Vector3)weaponSpawnOffset, Quaternion.Euler(0,0,0));
-            createdWeapon.GetComponent<WeaponScript>().OnBirth(player);
+            createdWeapon.GetComponent<WeaponScript>().OnBirth(player, false);
             createdWeapon.GetComponent<WeaponScript>().OnAttack();
             canAttack = false;
             StartCoroutine(Cooldown());

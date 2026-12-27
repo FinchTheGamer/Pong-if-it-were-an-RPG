@@ -12,10 +12,11 @@ public class SoupBombScript : WeaponScript
         OnSubLaunchWeapon += SubLaunchWeapon;
         OnSubLaunchWeaponWithPresetLinearVelocity += SubLaunchWeapon;
     }
-    public override void OnBirth(GameObject player)
+    public override void OnBirth(GameObject player, bool isSubWeapon)
     {
         myPlayer = player;
         WeaponSpeed = 2;
+        amISubWeapon = isSubWeapon;
         Debug.Log($"My name is {gameObject.name}. Do I have a player? {myPlayer != null}.");
         if (myPlayer != null)
         {
@@ -56,5 +57,20 @@ public class SoupBombScript : WeaponScript
     {
         OnSubLaunchWeapon -= SubLaunchWeapon;
         OnSubLaunchWeaponWithPresetLinearVelocity -= SubLaunchWeapon;
+    }
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject != myPlayer)
+        {
+            if (!amISubWeapon)
+            {
+                Explode();
+            }
+            else
+            {
+                Destroy(gameObject);
+            }
+        }
+        
     }
 }
