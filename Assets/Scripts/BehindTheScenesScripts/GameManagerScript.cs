@@ -176,27 +176,46 @@ public class GameManagerScript : MonoBehaviour
     }
     void BootListOfWeaponsInGame()
     {
-        allWeaponsInGame = new List<Weapon>() { new Weapon("Basic Sword", null, 0), new Weapon("Boomerang", null, 1), new Weapon("Soup Bomb", null, 2) };
+        //allWeaponsInGame = new List<Weapon>() { new Weapon("Basic Sword", null, 0), new Weapon("Boomerang", null, 1), new Weapon("Soup Bomb", null, 2) };
         OBJECTSListOfWeaponsInGame = new List<GameObject>(Resources.LoadAll<GameObject>("Weapons"));
-        GameObject[] OBJECTSArrayOfWeaponsInGAme = new GameObject[OBJECTSListOfWeaponsInGame.Count];
-
+        //GameObject[] OBJECTSArrayOfWeaponsInGAme = new GameObject[OBJECTSListOfWeaponsInGame.Count];
         
-        for (int x = 0; x < OBJECTSListOfWeaponsInGame.Count; x++)
+
+        foreach (GameObject weapon in OBJECTSListOfWeaponsInGame)
         {
-            OBJECTSArrayOfWeaponsInGAme[x] = OBJECTSListOfWeaponsInGame[x];
-            //sets this array to equal all the objects in allWeapons
+            Debug.Log(weapon.name); //it can't get weapon?
+            Debug.Log(weapon.GetComponent<WeaponScript>().weaponID);
+            allWeaponsInGame.Add(new Weapon(weapon.name, weapon, weapon.GetComponent<WeaponScript>().weaponID));
         }
-
-        System.Array.Sort(OBJECTSArrayOfWeaponsInGAme, (a,b) => a.GetComponent<WeaponScript>().weaponID.CompareTo(b.GetComponent<WeaponScript>().weaponID));
-
-
-        for(int u = 0; u < OBJECTSArrayOfWeaponsInGAme.Length; u++)
+        allWeaponsInGame.Sort((a, b) => a.ID.CompareTo(b.ID)); 
+        foreach (Weapon weapon in allWeaponsInGame)
         {
-            allWeaponsInGame[u].prefab = OBJECTSArrayOfWeaponsInGAme[u];
+            if (weapon.ID != weapon.prefab.GetComponent<WeaponScript>().weaponID)
+            {
+                Debug.Log($"{weapon.name}'s ID, {weapon.ID}, doesn't match their weaponID, {weapon.prefab.GetComponent<WeaponScript>().weaponID}");
+            }
+            else
+            {
+                Debug.Log($"{weapon.name}'s identification numbers are in order.");
+            }
         }
-        PrintList(allWeaponsInGame);
+        //for (int x = 0; x < OBJECTSListOfWeaponsInGame.Count; x++)
+        //{
+        //    OBJECTSArrayOfWeaponsInGAme[x] = OBJECTSListOfWeaponsInGame[x];
+        //    //sets this array to equal all the objects in allWeapons
+        //}
+
+        //System.Array.Sort(OBJECTSArrayOfWeaponsInGAme, (a,b) => a.GetComponent<WeaponScript>().weaponID.CompareTo(b.GetComponent<WeaponScript>().weaponID));
+
+
+        //for(int u = 0; u < OBJECTSArrayOfWeaponsInGAme.Length; u++)
+        //{
+        //    allWeaponsInGame[u].prefab = OBJECTSArrayOfWeaponsInGAme[u];
+        //}
+
+        PrintList(allWeaponsInGame); //sooo for some reason this is like... empty
         PrintList(OBJECTSListOfWeaponsInGame);
-        PrintList(OBJECTSArrayOfWeaponsInGAme);
+        //PrintList(OBJECTSArrayOfWeaponsInGAme);
         //should sort everything from least WeaponID to greatest
         //I think this'll work?
 
@@ -210,6 +229,7 @@ public class GameManagerScript : MonoBehaviour
     }
     void PrintList(List<GameObject> list)
     {
+        Debug.Log("Printing GameObject List:");
         for (int i = 0; i < list.Count; i++)
         {
             Debug.Log(list[i]);
@@ -217,9 +237,10 @@ public class GameManagerScript : MonoBehaviour
     }
     void PrintList(List<Weapon> list)
     {
+        Debug.Log("Printing Weapon List");
         for (int i = 0; i < list.Count; i++)
         {
-            Debug.Log(list[i].name);
+            Debug.Log($"{list[i].name}, because its ID is {list[i].ID}");
         }
     }
     void PrintList(GameObject[] list)
