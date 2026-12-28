@@ -45,6 +45,6 @@ public class RayOfSoupScript : ProjectileScript
     }
     private void OnDestroy()
     {
-        OnUpdateProjectilesOnScreenCount.Invoke();
+        OnUpdateProjectilesOnScreenCount?.Invoke();
     }
 }
