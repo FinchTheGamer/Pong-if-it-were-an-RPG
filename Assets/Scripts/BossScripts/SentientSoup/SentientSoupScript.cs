@@ -1,14 +1,19 @@
 using System.Collections;
-using UnityEditor.Tilemaps;
+
 using UnityEngine;
 using UnityEngine.Android;
 
 public class SentientSoupScript : BossScript
 {
+    int p = 0;
+    int q = 0;
     int maxRaysOnscreen = 1;
     int currentRaysOnScreen = 0;
     protected override void StartBehavior()
     {
+        currentPhase = 1;
+        p = currentPhase;
+        RayOfSoupScript.OnUpdateProjectilesOnScreenCount += DecreaseProjectilesOnScreenCountByOne;
         GAME = GameObject.FindGameObjectWithTag("GameController").GetComponent<GameManagerScript>();
         enemyOriginalScale = transform.localScale;
         enemySpawnLocation = GenerateRandomSpawnLocation();
@@ -17,7 +22,7 @@ public class SentientSoupScript : BossScript
         transform.position = enemySpawnLocation;
         ConnectReferences();
         StartCoroutine(Taunt());
-        StartCoroutine(AttackCycle(1)); //phase isn't used for now
+        StartCoroutine(AlternateAttackCycle(currentPhase)); //phase isn't used for now
         CurrentPhase = 1;
         if (Random.Range(0, 2) == 0)
         {
@@ -32,9 +37,15 @@ public class SentientSoupScript : BossScript
     }
     protected override void UpdateBehavior()
     {
-        
+        //Debug.Log($"Current Phase: {currentPhase}; Spawned Projectile: {myProjectiles[currentPhase -1].name}");
+        //Debug.Log($"p = {p} q = {q}");
     }
 
+    protected void DecreaseProjectilesOnScreenCountByOne()
+    {
+        currentRaysOnScreen--;
+        Debug.Log("Current rays on screen decreased");
+    }
     protected override IEnumerator Taunt()
     {
         yield return new WaitForSeconds(1);
@@ -49,22 +60,37 @@ public class SentientSoupScript : BossScript
         {
             if (canBeginBattle)
             {
-
+                Debug.Log(phase); //from up here, we know that something is passing 1 into attackcycle as well. What if we try
+                q = phase;
                 StartCoroutine(Attack(phase));
             }
 
             yield return new WaitForSeconds(attackCooldownDuration);
         }
     }
-    protected IEnumerator Attack(int phase)
+    protected IEnumerator AlternateAttackCycle(int relic)
     {
-        Debug.Log($"Phase: {phase}");
+        while (shouldAttack)
+        {
+            if (canBeginBattle)
+            {
+                StartCoroutine(Attack(currentPhase));
+            }
+            yield return new WaitForSeconds(attackCooldownDuration);
+        }
+    }
+    protected IEnumerator Attack(int phase) //something is passing 1 into phase.
+    {
+
+        p = phase; //something is passing 0, 1, and 2, but never 3 a
         switch (phase)
         {
             case 0:
                 yield return null;
+                Debug.Log("Phase... 0???");
                 break;
             case 1:
+                Debug.Log($"Phase = 1. See: {phase}");
                 Vector3 middleProjectileLocation = new Vector2(WHEREMYPROJECTILESSPAWN.x * enemyDirection, WHEREMYPROJECTILESSPAWN.y + transform.position.y);
                 
                 ShootProjectile(myProjectiles[phase - 1], new Vector2(middleProjectileLocation.x, middleProjectileLocation.y));
@@ -81,10 +107,12 @@ public class SentientSoupScript : BossScript
                 yield return null;
                 break;
             case 2:
+                Debug.Log($"Phase = 2. See: {phase}");
                 ShootProjectile(myProjectiles[phase - 1], new Vector2(WHEREMYPROJECTILESSPAWN.x * enemyDirection, WHEREMYPROJECTILESSPAWN.y + transform.position.y));
                 yield return null;
                 break;
             case 3:
+                Debug.Log( $"Phase is 3! See: {phase}");
                 if (currentRaysOnScreen < maxRaysOnscreen)
                 {
                     ShootProjectile(myProjectiles[phase - 1], new Vector2(WHEREMYPROJECTILESSPAWN.x * enemyDirection, WHEREMYPROJECTILESSPAWN.y + transform.position.y));
@@ -129,6 +157,10 @@ public class SentientSoupScript : BossScript
                 }
             } 
         }
+    }
+    private void OnDisable()
+    {
+        RayOfSoupScript.OnUpdateProjectilesOnScreenCount -= DecreaseProjectilesOnScreenCountByOne;
     }
 }
 

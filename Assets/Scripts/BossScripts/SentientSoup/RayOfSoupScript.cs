@@ -4,6 +4,8 @@ public class RayOfSoupScript : ProjectileScript
 {
     GameObject mySummoner;
     BossScript mySummonerScript;
+    public delegate void UpdateProjectilesOnScreenCountAction();
+    public static UpdateProjectilesOnScreenCountAction OnUpdateProjectilesOnScreenCount;
     protected override void StartBehavior()
     {
         rigidbody2D = gameObject.GetComponent<Rigidbody2D>();
@@ -16,7 +18,11 @@ public class RayOfSoupScript : ProjectileScript
     protected override void UpdateBehavior()
     {
         //how do we grab our creator to follow them?
-        transform.position = new Vector3(mySummoner.transform.position.x + (4 * mySummonerScript.EnemyDirection), mySummoner.transform.position.y);
+        if (mySummoner != null)
+        {
+            transform.position = new Vector3(mySummoner.transform.position.x + (4 * mySummonerScript.EnemyDirection), mySummoner.transform.position.y);
+        }
+        
     }
     public override void OnBirth(int direction, GameObject summoner)
     {
@@ -36,5 +42,9 @@ public class RayOfSoupScript : ProjectileScript
         {
             Hit(collision.gameObject);
         }
+    }
+    private void OnDestroy()
+    {
+        OnUpdateProjectilesOnScreenCount.Invoke();
     }
 }

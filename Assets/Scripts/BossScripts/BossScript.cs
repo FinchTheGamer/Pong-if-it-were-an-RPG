@@ -3,7 +3,7 @@ using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 using System.Security.Cryptography;
-using UnityEditor.ShaderGraph;
+
 
 public class BossScript : MonoBehaviour
 {
@@ -49,8 +49,10 @@ public class BossScript : MonoBehaviour
             return currentPhase; 
         }
         protected set
-        { 
-            currentPhase = value; 
+        {
+            Debug.Log($"Phase changed! Who? Not sure, but someone set phase from {currentPhase} to {value}");
+            currentPhase = value;
+            
         } 
     } //I wasn't sure to have the phase change here or have a special function
 
@@ -104,9 +106,7 @@ public class BossScript : MonoBehaviour
                 BASEENEMYHEALTH = (int)Mathf.Floor(BASEENEMYHEALTH * 0.5f);
                 cooldownModifier = 1.25f;
                 enemySpeed = (int)Mathf.Ceil(enemySpeed * 0.75f);
-                //DEBUG
-                enemySpriteRenderer.color = Color.red;
-                //DEBUG
+                
                 break;
             case 2:
                 //Hard
@@ -119,9 +119,7 @@ public class BossScript : MonoBehaviour
                 BASEENEMYHEALTH = (int)Mathf.Ceil(BASEENEMYHEALTH * 3);
                 cooldownModifier = 0.5f;
                 enemySpeed = (int)Mathf.Ceil(enemySpeed * 1.75f);
-                //DEBUG
-                enemySpriteRenderer.color = Color.purple;
-                //DEBUG
+                
                 break;
         }
         if (BASEENEMYHEALTH == 0)
