@@ -14,7 +14,7 @@ I used the Unity game engine to construct this project, using the C# programming
 
 ## Picture:
 
-<img width="965" height="603" alt="Screenshot 2026-12-20 201639" src="https://github.com/user-attachments/assets/446dd4cc-96be-4b4f-acd4-d141d5b3891b" />
+<img width="906" height="514" alt="Screenshot 2026-12-28 101022" src="https://github.com/user-attachments/assets/96792fc2-b617-434d-8294-1df8d0fc3130" />
 
 ## Game:
 
