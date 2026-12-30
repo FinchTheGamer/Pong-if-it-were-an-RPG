@@ -135,6 +135,21 @@ public class StartGameCanvasScript : MonoBehaviour
         Debug.Log($"Can spawn powerups? {well}");
         OnUpdateCanSpawnPowerups.Invoke(well);
     }
+    public void UpdateGameMode(int index)
+    {
+        //Convert index to GameMode
+        //doesn't currently support values above 1
+        if (index == 0)
+        {
+            GameManagerScript.OnSetCurrentGameMode(GameManagerScript.GameMode._1v1);
+        }
+        if (index == 1)
+        {
+            GameManagerScript.OnSetCurrentGameMode(GameManagerScript.GameMode.Singleplayer);
+        }
+            
+    }
+    
     private void OnDisable()
     {
         ReturnToMenuButtonScript.OnReturnToMenuButtonPressed -= ChangeToStartScreen;

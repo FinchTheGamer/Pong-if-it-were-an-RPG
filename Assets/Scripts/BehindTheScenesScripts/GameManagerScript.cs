@@ -65,6 +65,8 @@ public class GameManagerScript : MonoBehaviour
     public static BroadcastUpdateDifficultyAction OnBroadcastUpdateDifficulty;
     public delegate GameMode GetCurrentGameModeAction();
     public static GetCurrentGameModeAction OnGetCurrentGameMode;
+    public delegate void SetCurrentGameModeAction(GameMode newGameMode);
+    public static SetCurrentGameModeAction OnSetCurrentGameMode;
     //public delegate void SetCurrentGameModeAction();
     //public static SetCurrentGameModeAction OnSetCurrentGameMode;
     public Difficulty currentDifficulty = Difficulty.Normal;
@@ -93,6 +95,7 @@ public class GameManagerScript : MonoBehaviour
         StartGameCanvasScript.OnUpdateCanSpawnPowerups += SetPowerupsAllowed;
         PowerupSpawnerScript.OnGetCanSpawnPowerups += GetPowerupsAllowed;
         OnGetCurrentGameMode += GetGameMode;
+        OnSetCurrentGameMode += SetGameMode;
     }
     void Start()
     {
@@ -179,7 +182,9 @@ public class GameManagerScript : MonoBehaviour
         StartGameCanvasScript.OnGetPlayerAllTimeScores -= GetAllTimePlayerScores;
         BossScript.OnGetCurrentDifficulty -= GetDifficulty;
         PowerupSpawnerScript.OnGetCanSpawnPowerups -= GetPowerupsAllowed;
+        //GAMEMODE
         OnGetCurrentGameMode -= GetGameMode;
+        OnSetCurrentGameMode -= SetGameMode;
     }
     private void PlayerDies(GameObject playerThatDied)
     {
@@ -362,8 +367,15 @@ public class GameManagerScript : MonoBehaviour
         Debug.Log("Getting if powerups allowed...");
         return canSpawnPowerups;
     }
+    void SetGameMode(GameMode gm)
+    {
+        Debug.Log($"Game mode set from {currentGameMode} to {gm}");
+        currentGameMode = gm;
+        
+    }
     GameMode GetGameMode()
     {
+        Debug.Log($"Returning Game Mode: {currentGameMode}");
         return currentGameMode;
     }
 }
