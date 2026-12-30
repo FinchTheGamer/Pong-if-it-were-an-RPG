@@ -26,7 +26,12 @@ public class GameManagerScript : MonoBehaviour
         NONE,
         WIN
     }
-
+    public enum GameMode
+    {
+        None,
+        Singleplayer,
+        _1v1
+    }
 
     public struct PlayerEndGameScore
     {
@@ -58,7 +63,12 @@ public class GameManagerScript : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is createdvo
     public delegate void BroadcastUpdateDifficultyAction(Difficulty difficulty); //these might not even be needed...
     public static BroadcastUpdateDifficultyAction OnBroadcastUpdateDifficulty;
+    public delegate GameMode GetCurrentGameModeAction();
+    public static GetCurrentGameModeAction OnGetCurrentGameMode;
+    //public delegate void SetCurrentGameModeAction();
+    //public static SetCurrentGameModeAction OnSetCurrentGameMode;
     public Difficulty currentDifficulty = Difficulty.Normal;
+    public GameMode currentGameMode = GameMode.None;
     public bool canSpawnPowerups = true;
     public enum Difficulty
     {
@@ -82,6 +92,7 @@ public class GameManagerScript : MonoBehaviour
         StartGameCanvasScript.OnUpdateDifficulty += BroadcastUpdateDifficulty;
         StartGameCanvasScript.OnUpdateCanSpawnPowerups += SetPowerupsAllowed;
         PowerupSpawnerScript.OnGetCanSpawnPowerups += GetPowerupsAllowed;
+        OnGetCurrentGameMode += GetGameMode;
     }
     void Start()
     {
@@ -122,7 +133,7 @@ public class GameManagerScript : MonoBehaviour
             goal.SetActive(true);
         }
     }
-    private void NEWGAME(string str)
+    private void NEWGAME(string str, GameMode gameMode)
     {
         //i love useless encapsulation someone gon hate me for this
         Debug.Log($"Useless encapsulation! NEWGAME, a simple wrapper for NewGame, was made and ran because BossLevelButton has a string args. This args is discarded here. Maybe fix it?");
@@ -168,6 +179,7 @@ public class GameManagerScript : MonoBehaviour
         StartGameCanvasScript.OnGetPlayerAllTimeScores -= GetAllTimePlayerScores;
         BossScript.OnGetCurrentDifficulty -= GetDifficulty;
         PowerupSpawnerScript.OnGetCanSpawnPowerups -= GetPowerupsAllowed;
+        OnGetCurrentGameMode -= GetGameMode;
     }
     private void PlayerDies(GameObject playerThatDied)
     {
@@ -349,5 +361,9 @@ public class GameManagerScript : MonoBehaviour
     {
         Debug.Log("Getting if powerups allowed...");
         return canSpawnPowerups;
+    }
+    GameMode GetGameMode()
+    {
+        return currentGameMode;
     }
 }
