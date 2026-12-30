@@ -29,8 +29,8 @@ public class GameManagerScript : MonoBehaviour
     public enum GameMode
     {
         None,
-        Singleplayer,
-        _1v1
+        _1v1,
+        Singleplayer
     }
 
     public struct PlayerEndGameScore
