@@ -15,11 +15,20 @@ public class GoalManagerScript : MonoBehaviour
         GAME = GameObject.FindGameObjectWithTag("GameController").GetComponent<GameManagerScript>();
         PlayerScript.OnDie += DisableGoalOfPlayer;
         GAME.OnNewGame += StartGame;
-
+        GAME.OnGameOver += EndGame;
     }
     void StartGame()
     {
         SetGameModeDependentValues(GAME.currentGameMode);
+    }
+    void EndGame(GameManagerScript.WinCondition wC)
+    {
+        //for now, wC is discarded
+        for (int p = 0; p < GAME.players.Length; p++)
+        {
+            GAME.players[p].SetActive(true);
+            EnableGoalOfPlayer(GAME.players[p]);
+        }
     }
     void SetGameModeDependentValues(GameManagerScript.GameMode gameMode)
     {
@@ -53,9 +62,24 @@ public class GoalManagerScript : MonoBehaviour
             }
         }
     }
+    private void EnableGoalOfPlayer(GameObject player)
+    {
+        if (player.GetComponent<PlayerScript>().myGoal.activeSelf != false)
+        {
+            try
+            {
+                player.GetComponent<PlayerScript>().myGoal.SetActive(true);
+            }
+            catch (NullReferenceException f)
+            {
+                Debug.Log($"Other Error! Tried to enable goal of {player}, but {player} isn't a player. {f}");
+            }
+        }
+    }
     private void OnDisable()
     {
         GAME.OnNewGame -= StartGame;
+        GAME.OnGameOver -= EndGame;
         PlayerScript.OnDie -= DisableGoalOfPlayer;
 
     }
