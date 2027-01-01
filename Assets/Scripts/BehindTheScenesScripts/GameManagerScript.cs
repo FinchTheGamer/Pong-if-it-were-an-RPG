@@ -190,8 +190,11 @@ public class GameManagerScript : MonoBehaviour
     {
         playersLeft = playersLeft - 1;
 
-        //this script is running twice per player for some reason
-        playerThatDied.GetComponent<PlayerScript>().myGoal.SetActive(false);
+        /*
+         *playerThatDied.GetComponent<PlayerScript>().myGoal.SetActive(false); 
+         *disabling goals is now controlled by the GoalManagerScript when PlayerScript.OnDie is called
+        */
+        
         
     }
     private void GameOver(WinCondition winOrLose)

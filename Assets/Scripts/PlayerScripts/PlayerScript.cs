@@ -117,7 +117,7 @@ public class PlayerScript : MonoBehaviour
     }
     private void Die()
     {
-
+        Debug.Log($"Die() ran; OnDie invoked by {gameObject.name}");
         OnDie.Invoke(gameObject);
         inAfterLife = true;
         transform.position = new Vector2(100, 100);
